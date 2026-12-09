@@ -28,15 +28,15 @@
   },
   "license": "Apache-2.0",
   "devDependencies": {
-    "@biomejs/biome": "2.6.4",
+    "@biomejs/biome": "2.6.10",
     "@types/node": "^22.0.0",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "tsx": "^4.23.0",
     "typescript": "6.0.3",
     "vitest": "4.1.10",
-    "turbo": "2.11.10"
+    "turbo": "2.11.14"
   },
   "version": "0.1.0-beta.1"
 }
