@@ -1,0 +1,40 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "fitness.routine",
+      "id": "corpus:fran-ladder",
+      "version": "1",
+      "name": "Fran 21-15-9",
+      "sport": "fitdata:functional_fitness",
+      "intent": "compete",
+      "structure": {
+        "kind": "blocks",
+        "blocks": [
+          {
+            "id": "fran",
+            "phase": "main",
+            "grouping": "fitdata:circuit",
+            "roundScheme": [21, 15, 9],
+            "scoring": { "scheme": "fitdata:for_time", "timeCapSeconds": 600 },
+            "steps": [
+              {
+                "id": "thruster",
+                "exercise": { "opaque": "Barbell Thruster", "facets": { "equipment": ["fitdata:barbell"], "laterality": "bilateral" } },
+                "targets": [{ "metric": "fitdata:repetitions", "target": { "kind": "exact", "value": 21, "unit": "1" } }],
+                "load": { "basis": "external_total", "amount": { "value": 43, "unit": "kg" } }
+              },
+              {
+                "id": "pullup",
+                "exercise": { "opaque": "Pull-Up" },
+                "targets": [{ "metric": "fitdata:repetitions", "target": { "kind": "stop_condition", "condition": "fitdata:to_failure" } }]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

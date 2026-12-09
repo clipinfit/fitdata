@@ -1,0 +1,89 @@
+---
+title: Introduction
+description: Open draft specification and TypeScript SDK for portable health, fitness, and nutrition data, including wearables, sleep, and lab results.
+---
+
+<Callout type="info" title="Beta specification — 0.1.0-beta.1 (Apache-2.0)">
+  FitData `0.1.0-beta.1` is the first public beta prerelease under the Apache-2.0 license. Schemas and APIs may still change across `0.1.0-beta.*` and `0.x` releases before `1.0.0`.
+</Callout>
+
+FitData defines portable, vendor-neutral data contracts for personal health, fitness, and nutrition records, including wearables, sleep, and laboratory results. It ships as a human-readable specification, generated JSON Schema files, typed TypeScript domain packages, semantic validators, JSON/JSONL serialization, and offline source mappers.
+
+## Workspace packages
+
+Every domain owns its structural schemas, semantic checks, and generated JSON Schema. All four domains compose directly into the unified `fitdata` document schema using uniform `domain.noun` record kinds and optional ownership metadata.
+
+| Package | Record kinds & scope |
+| --- | --- |
+| `@fitdata/core` | Shared values, IDs, time, provenance, units and conversions, optional-ownership envelopes, `core.measurement`, `core.series`, `core.summary`, `core.tombstone` |
+| `@fitdata/health` | `health.sleep`, `health.status`, `health.checkin`, `health.biomarker`, `health.lab_test`, `health.specimen`, `health.lab_result`, `health.lab_report`, and the 55-biomarker / 87-test LOINC registry |
+| `@fitdata/fitness` | `fitness.routine` (step-based and timeline-based), `fitness.workout` (wearable and structured), `fitness.threshold`, `fitness.program`, `fitness.assignment`, `fitness.profile` |
+| `@fitdata/nutrition` | `nutrition.food`, `nutrition.nutrient`, `nutrition.intake`, `nutrition.meal`, `nutrition.goal`, `nutrition.recipe`, `nutrition.profile`, and `createFoodIntake` serving calculations |
+| `fitdata` | Unified document composition of all four domains, profiles, JSON/JSONL, streaming I/O, history, and offline provider mappers |
+
+## Quick example
+
+Validate a FitData document or convert external provider exports offline:
+
+```ts
+import {
+  currentRecords,
+  parseDocument,
+  serializeJsonLines,
+  validateDocument,
+} from "fitdata";
+import { mapStravaActivities } from "fitdata/mappers";
+
+const mapped = mapStravaActivities(stravaPayload, {
+  subject: "example:athlete",
+  importedAt: "2026-11-29T10:00:00Z",
+  revision: 1,
+  mode: "strict",
+});
+
+if (mapped.status !== "rejected") {
+  const checked = validateDocument(mapped.document);
+  if (checked.ok) {
+    const active = currentRecords(checked.value);
+    const jsonl = serializeJsonLines(checked.value);
+    console.log({ activeCount: active.length, bytes: jsonl.length });
+  }
+}
+```
+
+## Explore FitData
+
+<Cards>
+  <Card
+    title="Entity Model & Naming"
+    description="Learn the domain.noun convention, optional ownership, and version vs revision lifecycles."
+    href="/docs/spec"
+  />
+  <Card
+    title="Health, Fitness & Nutrition Specs"
+    description="Read the full contracts for sleep, LOINC-mapped lab results, routines, workouts, and food snapshots."
+    href="/docs/spec/health"
+  />
+  <Card
+    title="SDK & Layered Validation"
+    description="Combine JSON Schema structure checks with TypeScript semantic and graph validators."
+    href="/docs/sdk/validation"
+  />
+  <Card
+    title="Live Validator"
+    description="Test real synthetic FitData documents and standalone entities directly in your browser."
+    href="/validator"
+  />
+</Cards>
+
+## Local workspace commands
+
+Use Node.js 22 or later inside the monorepo:
+
+```sh
+npm ci
+npm run check
+npm run dev:web
+```
+
+`npm run check` runs Biome linting, TypeScript builds and type checks, JSON Schema drift checks, Vitest suites, conformance vectors, browser bundle smoke tests, offline package install checks, and release alignment verification.

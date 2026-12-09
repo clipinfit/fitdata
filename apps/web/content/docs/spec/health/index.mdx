@@ -1,0 +1,48 @@
+---
+title: Overview
+description: The health domain covers vitals and body metrics, sleep, status periods, check-ins, and laboratory results in one package.
+---
+
+`@fitdata/health` owns every `health.*` record kind. It covers physiological state over time: what a wearable measures overnight, what a person reports in the morning, which condition they are in, and what a laboratory found in a sample.
+
+## Record kinds
+
+| Kind | Lifecycle | Meaning | Page |
+| --- | --- | --- | --- |
+| `health.sleep` | `revision` | One sleep period with stages and sleep metrics | [Sleep](/docs/spec/health/sleep) |
+| `health.status` | `revision` | A physiological state over a period (injury, illness, cycle phase, pregnancy) | [Status & check-ins](/docs/spec/health/status) |
+| `health.checkin` | `revision` | A subjective questionnaire answer set (readiness, mood, symptoms) | [Status & check-ins](/docs/spec/health/status) |
+| `health.biomarker` | `version` | Analyte concept with names and aliases | [Lab & biomarkers](/docs/spec/health/lab) |
+| `health.lab_test` | `version` | Measurable assay with specimen, property, units, and LOINC mappings | [Lab & biomarkers](/docs/spec/health/lab) |
+| `health.specimen` | `revision` | Collected biological sample | [Lab & biomarkers](/docs/spec/health/lab) |
+| `health.lab_result` | `revision` | One laboratory test result with source text, typed value, and ranges | [Lab & biomarkers](/docs/spec/health/lab) |
+| `health.lab_report` | `revision` | A laboratory report that groups specimens and results | [Lab & biomarkers](/docs/spec/health/lab) |
+
+Vitals and body metrics have no `health.*` kind. They use the domain-neutral `core.measurement`, `core.series`, and `core.summary` records. See [Vitals & body](/docs/spec/health/vitals).
+
+## Naming
+
+Kinds use a `lab_` qualifier only where the bare noun would be ambiguous inside the health domain. `health.lab_result` and `health.lab_report` cannot be confused with a check-in result or a sleep report. `health.biomarker` and `health.specimen` are unambiguous and carry no qualifier.
+
+## Validation
+
+```ts
+import { validateHealthRecord } from "@fitdata/health";
+import { canonicalLabRegistry } from "@fitdata/health/lab-registry";
+
+// Sleep, status, and check-in records need no registry.
+validateHealthRecord(sleepRecord);
+
+// Identified lab tests and results are checked against a registry.
+validateHealthRecord(labResult, { labRegistry: canonicalLabRegistry });
+```
+
+The package root does not load the packaged lab registry. Import it from `@fitdata/health/lab-registry` only when you validate identified lab tests or results. Without a registry, those records fail with `lab_registry_required` instead of passing unchecked.
+
+`validateDocument` and `validateRecord` from `fitdata` use the canonical registry by default.
+
+## Profile and schema
+
+- Document profile: `fitdata:health`.
+- Structural JSON Schema: `@fitdata/health/schema.json`, published at [/schemas/health.schema.json](/schemas/health.schema.json).
+- Lab registry JSON: `@fitdata/health/lab-registry.json`, published at [/schemas/lab-registry.json](/schemas/lab-registry.json).

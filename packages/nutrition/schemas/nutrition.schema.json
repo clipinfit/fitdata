@@ -1,0 +1,1750 @@
+{
+  "$id": "https://fitdata.dev/schemas/0.1.0-beta.1/nutrition.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/__schema0"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "version": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "subject": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "provenance": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "links": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "media": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "tags": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "extensions": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "kind": {
+          "type": "string",
+          "const": "nutrition.nutrient"
+        },
+        "schemaVersion": {
+          "type": "string",
+          "const": "0.1.0-beta.1"
+        },
+        "names": {
+          "$ref": "#/$defs/__schema21"
+        },
+        "definition": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "quantityKind": {
+          "type": "string",
+          "enum": [
+            "mass",
+            "energy",
+            "activity",
+            "fraction",
+            "other"
+          ]
+        },
+        "preferredUnit": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "externalCodes": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema23"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "names",
+        "definition",
+        "quantityKind",
+        "preferredUnit",
+        "externalCodes"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "revision": {
+          "$ref": "#/$defs/__schema34"
+        },
+        "subject": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "provenance": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "links": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "media": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "tags": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "extensions": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "kind": {
+          "type": "string",
+          "const": "nutrition.intake"
+        },
+        "schemaVersion": {
+          "type": "string",
+          "const": "0.1.0-beta.1"
+        },
+        "time": {
+          "$ref": "#/$defs/__schema35"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema24"
+        },
+        "meal": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "intake": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "food"
+                },
+                "snapshot": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "compositionId": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "consumed": {
+                  "$ref": "#/$defs/__schema30"
+                },
+                "nutrition": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "calculated"
+                        },
+                        "method": {
+                          "type": "string",
+                          "const": "fitdata:food_scaling@1"
+                        },
+                        "resolvedAmount": {
+                          "$ref": "#/$defs/__schema30"
+                        },
+                        "totals": {
+                          "$ref": "#/$defs/__schema31"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "method",
+                        "resolvedAmount",
+                        "totals"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "reported"
+                        },
+                        "totals": {
+                          "$ref": "#/$defs/__schema31"
+                        },
+                        "source": {
+                          "$ref": "#/$defs/__schema24"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "totals",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "unavailable"
+                        },
+                        "reason": {
+                          "$ref": "#/$defs/__schema1"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "reason"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "snapshot",
+                "compositionId",
+                "consumed",
+                "nutrition"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "nutrients"
+                },
+                "name": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "totals": {
+                  "$ref": "#/$defs/__schema31"
+                }
+              },
+              "required": [
+                "kind",
+                "name",
+                "totals"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "capture": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "evidence": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema24"
+              }
+            },
+            "algorithm": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "review": {
+              "type": "string",
+              "enum": [
+                "unreviewed",
+                "confirmed",
+                "corrected"
+              ]
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "reviewFlags": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "components": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema36"
+              }
+            }
+          },
+          "required": [
+            "method",
+            "evidence",
+            "review"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "kind",
+        "time",
+        "intake"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "revision": {
+          "$ref": "#/$defs/__schema34"
+        },
+        "subject": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "provenance": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "links": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "media": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "tags": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "extensions": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "kind": {
+          "type": "string",
+          "const": "nutrition.meal"
+        },
+        "schemaVersion": {
+          "type": "string",
+          "const": "0.1.0-beta.1"
+        },
+        "time": {
+          "$ref": "#/$defs/__schema35"
+        },
+        "source": {
+          "$ref": "#/$defs/__schema24"
+        },
+        "name": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "category": {
+          "$ref": "#/$defs/__schema23"
+        },
+        "entries": {
+          "minItems": 1,
+          "maxItems": 1000,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema11"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "kind",
+        "time",
+        "name",
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "revision": {
+          "$ref": "#/$defs/__schema34"
+        },
+        "subject": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "provenance": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "links": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "media": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "tags": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "extensions": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "kind": {
+          "type": "string",
+          "const": "nutrition.goal"
+        },
+        "schemaVersion": {
+          "type": "string",
+          "const": "0.1.0-beta.1"
+        },
+        "effectiveDate": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+        },
+        "timezone": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "focus": {
+          "type": "string",
+          "enum": [
+            "fat_loss",
+            "maintain",
+            "muscle_gain",
+            "performance",
+            "clinical"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "confirmed"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "inferred",
+            "manual",
+            "coach"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "targets": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema37"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "kind",
+        "effectiveDate",
+        "targets"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "version": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "subject": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "provenance": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "links": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "media": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "tags": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "extensions": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "kind": {
+          "type": "string",
+          "const": "nutrition.recipe"
+        },
+        "schemaVersion": {
+          "type": "string",
+          "const": "0.1.0-beta.1"
+        },
+        "names": {
+          "$ref": "#/$defs/__schema21"
+        },
+        "servingsYield": {
+          "$ref": "#/$defs/__schema26"
+        },
+        "cookedYield": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/__schema27"
+            },
+            {
+              "$ref": "#/$defs/__schema28"
+            }
+          ]
+        },
+        "yieldFactor": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "ingredients": {
+          "minItems": 1,
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema38"
+          }
+        },
+        "compositions": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema29"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "names",
+        "servingsYield",
+        "ingredients"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "revision": {
+          "$ref": "#/$defs/__schema34"
+        },
+        "subject": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "provenance": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "links": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "media": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "tags": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "extensions": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "kind": {
+          "type": "string",
+          "const": "nutrition.profile"
+        },
+        "schemaVersion": {
+          "type": "string",
+          "const": "0.1.0-beta.1"
+        },
+        "dietPattern": {
+          "type": "string",
+          "enum": [
+            "none",
+            "omnivore",
+            "vegetarian",
+            "vegan",
+            "pescatarian",
+            "other"
+          ]
+        },
+        "restrictions": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema39"
+          }
+        },
+        "customAvoids": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema40"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "kind",
+        "restrictions"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "version": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "subject": {
+          "$ref": "#/$defs/__schema3"
+        },
+        "recordedAt": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "provenance": {
+          "$ref": "#/$defs/__schema6"
+        },
+        "links": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "media": {
+          "$ref": "#/$defs/__schema15"
+        },
+        "tags": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "extensions": {
+          "$ref": "#/$defs/__schema19"
+        },
+        "kind": {
+          "type": "string",
+          "const": "nutrition.food"
+        },
+        "schemaVersion": {
+          "type": "string",
+          "const": "0.1.0-beta.1"
+        },
+        "names": {
+          "$ref": "#/$defs/__schema21"
+        },
+        "foodType": {
+          "type": "string",
+          "enum": [
+            "generic",
+            "branded",
+            "restaurant",
+            "prepared_dish",
+            "custom"
+          ]
+        },
+        "brand": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "derivedFrom": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "identifiers": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema23"
+          }
+        },
+        "sources": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema24"
+          }
+        },
+        "servings": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema25"
+          }
+        },
+        "compositions": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema29"
+          }
+        },
+        "allergens": {
+          "type": "object",
+          "properties": {
+            "contains": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "mayContain": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            }
+          },
+          "required": [
+            "contains"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "kind",
+        "names",
+        "foodType",
+        "identifiers",
+        "sources",
+        "servings",
+        "compositions"
+      ],
+      "additionalProperties": false
+    },
+    "__schema1": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[a-z][a-z0-9.-]*:[A-Za-z0-9_.-]+$"
+    },
+    "__schema2": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "__schema3": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "__schema4": {
+      "$ref": "#/$defs/__schema5"
+    },
+    "__schema5": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "__schema6": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "manual"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "actor": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "confidence": {
+              "$ref": "#/$defs/__schema9"
+            }
+          },
+          "required": [
+            "kind",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "sensor"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "actor": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "confidence": {
+              "$ref": "#/$defs/__schema9"
+            }
+          },
+          "required": [
+            "kind",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "imported"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "mapper": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "actor": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "confidence": {
+              "$ref": "#/$defs/__schema9"
+            }
+          },
+          "required": [
+            "kind",
+            "source",
+            "mapper"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "estimated"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "algorithm": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "actor": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "confidence": {
+              "$ref": "#/$defs/__schema9"
+            }
+          },
+          "required": [
+            "kind",
+            "source"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "derived"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "algorithm": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "inputs": {
+              "minItems": 1,
+              "maxItems": 1000,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema11"
+              }
+            },
+            "actor": {
+              "$ref": "#/$defs/__schema8"
+            },
+            "confidence": {
+              "$ref": "#/$defs/__schema9"
+            }
+          },
+          "required": [
+            "kind",
+            "source",
+            "algorithm",
+            "inputs"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "externalId": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "device": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema2"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "manufacturer": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "model": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "softwareVersion": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "deviceType": {
+                  "$ref": "#/$defs/__schema2"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "originalSource": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "provider"
+      ],
+      "additionalProperties": false
+    },
+    "__schema8": {
+      "type": "string",
+      "enum": [
+        "self",
+        "human_coach",
+        "ai_coach",
+        "clinician",
+        "system"
+      ]
+    },
+    "__schema9": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "__schema10": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "version": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "__schema12": {
+      "maxItems": 1000,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema13"
+      }
+    },
+    "__schema13": {
+      "type": "object",
+      "properties": {
+        "relation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "part_of",
+                "same_activity_as",
+                "derived_from",
+                "measured_by",
+                "peer_sensor",
+                "performed_from",
+                "replaces",
+                "triggered_by"
+              ]
+            },
+            {
+              "$ref": "#/$defs/__schema1"
+            }
+          ]
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema11"
+            },
+            {
+              "$ref": "#/$defs/__schema14"
+            }
+          ]
+        }
+      },
+      "required": [
+        "relation",
+        "target"
+      ],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "version": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "__schema15": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema16"
+      }
+    },
+    "__schema16": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 2048,
+          "pattern": "^https?:\\/\\/\\S+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "photo",
+            "video",
+            "audio",
+            "document"
+          ]
+        },
+        "mimeType": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "label": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "rightsPolicy": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "__schema17": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema2"
+      }
+    },
+    "__schema18": {
+      "type": "string",
+      "maxLength": 10000
+    },
+    "__schema19": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/__schema1"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema20"
+      }
+    },
+    "__schema20": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema20"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema20"
+          }
+        }
+      ]
+    },
+    "__schema21": {
+      "minItems": 1,
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema22"
+      }
+    },
+    "__schema22": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 35
+        },
+        "text": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "language",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "__schema23": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "code": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "version": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "display": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "system",
+        "code"
+      ],
+      "additionalProperties": false
+    },
+    "__schema24": {
+      "type": "object",
+      "properties": {
+        "system": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "version": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "retrievedAt": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "system",
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "__schema25": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "names": {
+          "$ref": "#/$defs/__schema21"
+        },
+        "amount": {
+          "$ref": "#/$defs/__schema26"
+        },
+        "compositionIds": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema2"
+          }
+        },
+        "equivalent": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/__schema27"
+            },
+            {
+              "$ref": "#/$defs/__schema28"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "names",
+        "amount",
+        "compositionIds"
+      ],
+      "additionalProperties": false
+    },
+    "__schema26": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema27": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "mass"
+        },
+        "amount": {
+          "$ref": "#/$defs/__schema26"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "kg",
+            "g",
+            "mg",
+            "ug",
+            "[lb_av]",
+            "[oz_av]"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "amount",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "__schema28": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "volume"
+        },
+        "amount": {
+          "$ref": "#/$defs/__schema26"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "L",
+            "mL",
+            "[foz_us]",
+            "[cup_us]",
+            "[tbs_us]",
+            "[tsp_us]",
+            "[foz_br]",
+            "[cup_m]",
+            "[tbs_m]",
+            "[tsp_m]"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "amount",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "__schema29": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "raw",
+            "cooked",
+            "as_sold",
+            "prepared",
+            "unknown"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/__schema30"
+        },
+        "nutrients": {
+          "$ref": "#/$defs/__schema31"
+        },
+        "massVolumeEquivalent": {
+          "type": "object",
+          "properties": {
+            "mass": {
+              "$ref": "#/$defs/__schema27"
+            },
+            "volume": {
+              "$ref": "#/$defs/__schema28"
+            },
+            "source": {
+              "$ref": "#/$defs/__schema24"
+            }
+          },
+          "required": [
+            "mass",
+            "volume",
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "state",
+        "basis",
+        "nutrients"
+      ],
+      "additionalProperties": false
+    },
+    "__schema30": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/__schema27"
+        },
+        {
+          "$ref": "#/$defs/__schema28"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "serving"
+            },
+            "amount": {
+              "$ref": "#/$defs/__schema26"
+            },
+            "servingId": {
+              "$ref": "#/$defs/__schema2"
+            }
+          },
+          "required": [
+            "kind",
+            "amount",
+            "servingId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema31": {
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema32"
+      }
+    },
+    "__schema32": {
+      "type": "object",
+      "properties": {
+        "nutrient": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "quantity"
+                },
+                "comparator": {
+                  "type": "string",
+                  "enum": [
+                    "=",
+                    "<",
+                    "<=",
+                    ">",
+                    ">="
+                  ]
+                },
+                "value": {
+                  "$ref": "#/$defs/__schema33"
+                },
+                "unit": {
+                  "$ref": "#/$defs/__schema2"
+                }
+              },
+              "required": [
+                "kind",
+                "comparator",
+                "value",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "absent"
+                },
+                "reason": {
+                  "$ref": "#/$defs/__schema1"
+                }
+              },
+              "required": [
+                "kind",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "analytical",
+            "label",
+            "calculated",
+            "estimated",
+            "imported",
+            "unknown"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/__schema24"
+        }
+      },
+      "required": [
+        "nutrient",
+        "value",
+        "method"
+      ],
+      "additionalProperties": false
+    },
+    "__schema33": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+        }
+      ]
+    },
+    "__schema34": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema35": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "instant"
+            },
+            "at": {
+              "$ref": "#/$defs/__schema5"
+            }
+          },
+          "required": [
+            "kind",
+            "at"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "interval"
+            },
+            "start": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "durationSeconds": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 31536000
+            }
+          },
+          "required": [
+            "kind",
+            "start",
+            "durationSeconds"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "date"
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "timezone": {
+              "$ref": "#/$defs/__schema2"
+            }
+          },
+          "required": [
+            "kind",
+            "date"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema36": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "quantity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "totals": {
+          "$ref": "#/$defs/__schema31"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "title",
+        "totals"
+      ],
+      "additionalProperties": false
+    },
+    "__schema37": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "value": {
+          "$ref": "#/$defs/__schema33"
+        },
+        "unit": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "metric",
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "__schema38": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "food": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "compositionId": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "amount": {
+          "$ref": "#/$defs/__schema30"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "id",
+        "amount"
+      ],
+      "additionalProperties": false
+    },
+    "__schema39": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "label": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "preference",
+            "intolerance",
+            "allergy",
+            "medical",
+            "suspected_trigger"
+          ]
+        },
+        "strictness": {
+          "type": "string",
+          "enum": [
+            "avoid",
+            "limit",
+            "notice_only"
+          ]
+        },
+        "diagnosedByProfessional": {
+          "type": "boolean"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "kind",
+        "strictness"
+      ],
+      "additionalProperties": false
+    },
+    "__schema40": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "label": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "notes": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "required": [
+        "key",
+        "label"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "title": "FitData nutrition schema",
+  "description": "Structural schema for FitData domain records. Also run semantic and document reference validation."
+}

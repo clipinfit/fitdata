@@ -1,0 +1,27 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "fitness.routine",
+      "id": "vec:cue-bad",
+      "version": "1",
+      "name": "Bad cue link",
+      "sport": "fitdata:indoor_cycling",
+      "structure": {
+        "kind": "timeline",
+        "durationSeconds": 300,
+        "segments": [
+          {
+            "id": "seg-1",
+            "startSeconds": 0,
+            "endSeconds": 300,
+            "targets": [{ "metric": "fitdata:cadence", "target": { "kind": "exact", "value": 85, "unit": "/min" } }]
+          }
+        ],
+        "cues": [{ "atSeconds": 60, "segmentId": "nonexistent", "text": "Stand up" }]
+      }
+    }
+  ]
+}

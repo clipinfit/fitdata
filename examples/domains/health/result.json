@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "0.1.0-beta.1",
+  "revision": 1,
+  "subject": "example:person",
+  "source": {
+    "system": "example:laboratory",
+    "id": "report-1",
+    "version": "1"
+  },
+  "kind": "health.lab_result",
+  "id": "example:observation-1",
+  "test": {
+    "kind": "identified",
+    "definition": {
+      "id": "fitdata:crp_serum_plasma_mass",
+      "version": "1"
+    }
+  },
+  "collected": {
+    "kind": "date",
+    "date": "2026-11-01"
+  },
+  "specimen": {
+    "id": "example:specimen-1",
+    "revision": 1
+  },
+  "status": "final",
+  "review": "unreviewed",
+  "raw": {
+    "label": "CRP",
+    "value": "< 0,10",
+    "unit": "mg/L",
+    "reference": "0.00–2.00 (synthetic example)"
+  },
+  "value": {
+    "kind": "quantity",
+    "comparator": "<",
+    "value": "0.10",
+    "unit": "mg/L"
+  },
+  "referenceRanges": [
+    {
+      "kind": "numeric",
+      "purpose": "reference",
+      "sourceKind": "laboratory",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-1",
+        "version": "1"
+      },
+      "applicability": "Invented range for schema tests only.",
+      "low": "0.00",
+      "high": "2.00",
+      "unit": "mg/L"
+    }
+  ]
+}

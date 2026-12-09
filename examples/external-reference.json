@@ -1,0 +1,59 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "producer": {
+    "name": "fitdata-examples",
+    "version": "0.1.0-beta.1"
+  },
+  "references": "external",
+  "records": [
+    {
+      "id": "demo:external-mean",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "derived",
+        "source": {
+          "provider": "example"
+        },
+        "algorithm": {
+          "id": "demo:sample_mean",
+          "version": "1"
+        },
+        "inputs": [
+          {
+            "id": "demo:hr",
+            "revision": 1
+          }
+        ]
+      },
+      "kind": "core.summary",
+      "scope": {
+        "kind": "interval"
+      },
+      "time": {
+        "kind": "interval",
+        "start": "2026-11-01T07:30:00Z",
+        "durationSeconds": 30
+      },
+      "statistic": "mean",
+      "weighting": "samples",
+      "metrics": [
+        {
+          "metric": "fitdata:heart_rate",
+          "value": 105,
+          "unit": "/min"
+        }
+      ],
+      "sampleCount": 2,
+      "coverage": 0.6666666666666666
+    }
+  ],
+  "externalReferences": [
+    {
+      "id": "demo:hr",
+      "revision": 1
+    }
+  ]
+}

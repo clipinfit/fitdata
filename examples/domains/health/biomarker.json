@@ -1,0 +1,23 @@
+{
+  "kind": "health.biomarker",
+  "schemaVersion": "0.1.0-beta.1",
+  "id": "fitdata:glucose",
+  "version": "1",
+  "names": [
+    {
+      "language": "en",
+      "text": "Glucose"
+    }
+  ],
+  "aliases": [
+    {
+      "language": "en",
+      "text": "Blood glucose"
+    },
+    {
+      "language": "en",
+      "text": "Blood sugar"
+    }
+  ],
+  "description": "Glucose as a measured substance. Specimen, measurement property, timing, and method belong to a test definition."
+}

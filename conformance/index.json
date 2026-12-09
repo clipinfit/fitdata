@@ -1,0 +1,179 @@
+{
+  "version": "0.1.0-beta.1",
+  "vectors": [
+    {
+      "group": "core",
+      "path": "vectors/unknown-required-profile.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["unknown_required_profile"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/closed-graph-profile.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["closed_graph_required"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/rollup-inverted-bounds.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["rollup_bounds"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/series-non-monotonic.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["series_order"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/tombstone-kind-mismatch.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["tombstone_kind_mismatch"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/tombstone-versioned-definition.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["tombstone_versioned_target"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/subject-order-permutation.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["identity_changed"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/food-derived-from-missing.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["missing_reference"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/nutrient-incompatible-unit.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["nutrient_unit"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/date-invalid-timezone.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["invalid_timezone"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/block-repeat-conflict.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["block_repeat_conflict"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/timeline-cue-missing-segment.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["cue_segment"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/checkin-scale-out-of-range.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["scale_range"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/lab-applicability-age-bounds.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["applicability_age_bounds"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/threshold-tested-estimation-conflict.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["tested_estimation_conflict"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/assignment-override-step-missing.invalid.json",
+      "expectedStructural": "valid",
+      "expected": "invalid",
+      "expectedCodes": ["missing_planned_step"]
+    },
+    {
+      "group": "core",
+      "path": "vectors/decimal-extensions-and-override.valid.json",
+      "expectedStructural": "valid",
+      "expected": "valid"
+    },
+    {
+      "group": "corpus",
+      "methodology": "Indoor cycling timed class (Pedalclass)",
+      "path": "corpus/pedalclass-cycling-timeline.valid.json",
+      "expectedStructural": "valid",
+      "expected": "valid"
+    },
+    {
+      "group": "corpus",
+      "methodology": "HYROX functional race",
+      "path": "corpus/hyrox-race-blocks.valid.json",
+      "expectedStructural": "valid",
+      "expected": "valid"
+    },
+    {
+      "group": "corpus",
+      "methodology": "CrossFit 21-15-9 rep ladder",
+      "path": "corpus/crossfit-fran-roundscheme.valid.json",
+      "expectedStructural": "valid",
+      "expected": "valid"
+    },
+    {
+      "group": "corpus",
+      "methodology": "Program, coach assignment override, workout, and fitness profile",
+      "path": "corpus/strength-program-assignment.valid.json",
+      "expectedStructural": "valid",
+      "expected": "valid"
+    },
+    {
+      "group": "corpus",
+      "methodology": "Wearable FIT workout with segments, zones, series, and multi-stat rollup",
+      "path": "corpus/wearable-fit-workout-zones-rollup.valid.json",
+      "expectedStructural": "valid",
+      "expected": "valid"
+    },
+    {
+      "group": "corpus",
+      "methodology": "Menstrual cycle, daily readiness, and gut symptom linked to nutrition",
+      "path": "corpus/womens-health-and-readiness.valid.json",
+      "expectedStructural": "valid",
+      "expected": "valid"
+    },
+    {
+      "group": "corpus",
+      "methodology": "Nutrition food allergens, recipe, AI photo capture components, and profile",
+      "path": "corpus/nutrition-meal-recipe-allergens.valid.json",
+      "expectedStructural": "valid",
+      "expected": "valid"
+    },
+    {
+      "group": "corpus",
+      "methodology": "Clinical lab panel with structured sex/age/fasting reference range applicability",
+      "path": "corpus/clinical-lab-panel-applicability.valid.json",
+      "expectedStructural": "valid",
+      "expected": "valid"
+    }
+  ]
+}

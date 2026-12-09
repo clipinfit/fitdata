@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "0.1.0-beta.1",
+  "revision": 1,
+  "subject": "example:person",
+  "source": {
+    "system": "example:laboratory",
+    "id": "report-1",
+    "version": "1"
+  },
+  "kind": "health.lab_report",
+  "id": "example:report-1",
+  "status": "final",
+  "specimens": [
+    {
+      "id": "example:specimen-1",
+      "revision": 1
+    }
+  ],
+  "issued": {
+    "kind": "instant",
+    "at": "2026-11-01T12:00:00Z"
+  },
+  "results": [
+    {
+      "id": "example:observation-1",
+      "revision": 1
+    }
+  ]
+}

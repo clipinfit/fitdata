@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "0.1.0-beta.1",
+  "revision": 1,
+  "subject": "example:person",
+  "source": {
+    "system": "example:laboratory",
+    "id": "report-1",
+    "version": "1"
+  },
+  "kind": "health.specimen",
+  "id": "example:specimen-1",
+  "type": {
+    "system": "urn:fitdata:specimen-type",
+    "code": "serum"
+  },
+  "collected": {
+    "kind": "date",
+    "date": "2026-11-01"
+  }
+}

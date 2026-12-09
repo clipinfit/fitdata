@@ -1,0 +1,32 @@
+---
+title: JSON Schemas & Agent Endpoints
+description: Download generated JSON Schema Draft 2020-12 files and LLM-friendly documentation bundles.
+---
+
+FitData generates JSON Schema Draft 2020-12 artifacts directly from the canonical Zod structural schemas in each package. Drift is checked automatically on every CI run via `npm run schema:check`.
+
+## Hosted JSON Schemas
+
+All schemas below are synced directly from the workspace packages on build:
+
+| Artifact | Hosted URL | Package export |
+| --- | --- | --- |
+| Unified FitData Document | [/schemas/fitdata.schema.json](/schemas/fitdata.schema.json) | `fitdata/schema.json` |
+| Core Domain | [/schemas/core.schema.json](/schemas/core.schema.json) | `@fitdata/core/schema.json` |
+| Health Domain | [/schemas/health.schema.json](/schemas/health.schema.json) | `@fitdata/health/schema.json` |
+| Fitness Domain | [/schemas/fitness.schema.json](/schemas/fitness.schema.json) | `@fitdata/fitness/schema.json` |
+| Nutrition Domain | [/schemas/nutrition.schema.json](/schemas/nutrition.schema.json) | `@fitdata/nutrition/schema.json` |
+| Canonical Lab LOINC Registry | [/schemas/lab-registry.json](/schemas/lab-registry.json) | `@fitdata/health/lab-registry.json` |
+
+Each published schema carries an immutable `$id` URI (`https://fitdata.dev/schemas/<version>/<name>.schema.json`) verified by `npm run check:release`.
+
+<Callout type="warn" title="Structure only">
+  JSON Schema validates object shape and types. Always pair structural validation with `validateDocument` (or the relevant domain validator) to enforce unit compatibility, reference resolution, timeline windows, and semantic invariants.
+</Callout>
+
+## Agent-friendly Markdown endpoints
+
+AI coding agents and documentation tools can consume the FitData specification directly in plain text:
+
+- [`/llms.txt`](/llms.txt) — concise index of schemas and documentation routes
+- [`/llms-full.txt`](/llms-full.txt) — full processed Markdown bundle of every documentation page

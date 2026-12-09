@@ -1,0 +1,19 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "nutrition.food",
+      "id": "demo:child-food",
+      "version": "1",
+      "derivedFrom": { "id": "demo:missing-parent-food", "version": "1" },
+      "names": [{ "language": "en", "text": "Derived food" }],
+      "foodType": "custom",
+      "identifiers": [],
+      "sources": [{ "system": "demo:source", "id": "1" }],
+      "servings": [],
+      "compositions": []
+    }
+  ]
+}

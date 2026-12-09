@@ -1,0 +1,53 @@
+{
+  "kind": "health.lab_result",
+  "schemaVersion": "0.1.0-beta.1",
+  "id": "example:glucose-result",
+  "revision": 1,
+  "subject": "example:person",
+  "source": {
+    "system": "example:laboratory",
+    "id": "glucose-report-1",
+    "version": "1"
+  },
+  "test": {
+    "kind": "identified",
+    "definition": {
+      "id": "fitdata:glucose_serum_plasma_mass",
+      "version": "1"
+    }
+  },
+  "collected": {
+    "kind": "date",
+    "date": "2026-11-01"
+  },
+  "status": "final",
+  "review": "unreviewed",
+  "raw": {
+    "label": "Glucose",
+    "value": "92",
+    "unit": "mg/dL",
+    "reference": "70–105 (invented example laboratory range)"
+  },
+  "value": {
+    "kind": "quantity",
+    "comparator": "=",
+    "value": "92",
+    "unit": "mg/dL"
+  },
+  "referenceRanges": [
+    {
+      "kind": "numeric",
+      "purpose": "reference",
+      "sourceKind": "laboratory",
+      "source": {
+        "system": "example:laboratory",
+        "id": "glucose-report-1",
+        "version": "1"
+      },
+      "low": "70",
+      "high": "105",
+      "unit": "mg/dL",
+      "applicability": "Invented for format demonstration; not a default or medical recommendation."
+    }
+  ]
+}

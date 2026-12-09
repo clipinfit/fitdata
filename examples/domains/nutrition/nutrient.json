@@ -1,0 +1,16 @@
+{
+  "kind": "nutrition.nutrient",
+  "schemaVersion": "0.1.0-beta.1",
+  "id": "fitdata:protein",
+  "version": "1",
+  "names": [
+    {
+      "language": "en",
+      "text": "Protein"
+    }
+  ],
+  "definition": "Mass of protein reported for the stated food basis. Source method remains separate.",
+  "quantityKind": "mass",
+  "preferredUnit": "g",
+  "externalCodes": []
+}

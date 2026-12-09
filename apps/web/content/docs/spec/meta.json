@@ -1,0 +1,12 @@
+{
+  "title": "Specification",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "document",
+    "core",
+    "health",
+    "fitness",
+    "nutrition"
+  ]
+}

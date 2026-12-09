@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: FitData Documentation
+    url: https://fitdata.dev
+    about: Specification, JSON Schemas, and live validator
+  - name: Security Advisories
+    url: https://github.com/clipinfit/fitdata/security/advisories/new
+    about: Privately report security vulnerabilities

@@ -1,0 +1,58 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "subject": "corpus:patient-1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "health.specimen",
+      "id": "corpus:spec-1",
+      "revision": 1,
+      "type": { "system": "http://terminology.hl7.org/CodeSystem/v2-0487", "code": "SER", "display": "Serum" },
+      "collected": { "kind": "date", "date": "2026-11-01" }
+    },
+    {
+      "kind": "health.lab_result",
+      "id": "corpus:res-glu-1",
+      "revision": 1,
+      "test": { "kind": "unresolved", "label": "Fasting Serum Glucose" },
+      "collected": { "kind": "date", "date": "2026-11-01" },
+      "specimen": { "id": "corpus:spec-1", "revision": 1 },
+      "status": "final",
+      "review": "accepted",
+      "raw": { "label": "Glucose", "value": "90", "unit": "mg/dL", "reference": "70-99" },
+      "value": { "kind": "quantity", "comparator": "=", "value": 90, "unit": "mg/dL" },
+      "normalized": { "comparator": "=", "value": "5.00", "unit": "mmol/L" },
+      "interpretation": "optimal",
+      "matching": { "method": "loinc_code", "confidence": 1 },
+      "pageNumber": 1,
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": { "system": "corpus:lab", "id": "lab-1" },
+          "applicability": { "sex": "all", "ageMinYears": 18, "ageMaxYears": 99, "fasting": true },
+          "low": 70,
+          "high": 99,
+          "lowInclusive": true,
+          "highInclusive": true,
+          "unit": "mg/dL"
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_report",
+      "id": "corpus:rep-1",
+      "revision": 1,
+      "laboratory": { "id": "corpus:lab-1", "name": "Example Diagnostics" },
+      "issued": { "kind": "date", "date": "2026-11-02" },
+      "status": "final",
+      "specimens": [{ "id": "corpus:spec-1", "revision": 1 }],
+      "results": [{ "id": "corpus:res-glu-1", "revision": 1 }],
+      "panels": [
+        { "id": "metabolic", "name": "Metabolic Panel", "results": [{ "id": "corpus:res-glu-1", "revision": 1 }] }
+      ]
+    }
+  ]
+}

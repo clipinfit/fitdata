@@ -1,0 +1,64 @@
+{
+  "kind": "health.lab_test",
+  "schemaVersion": "0.1.0-beta.1",
+  "id": "fitdata:glucose_serum_plasma_mass",
+  "version": "1",
+  "names": [
+    {
+      "language": "en",
+      "text": "Serum/plasma glucose, mass concentration"
+    }
+  ],
+  "aliases": [
+    {
+      "language": "en",
+      "text": "Serum glucose (mass concentration)"
+    }
+  ],
+  "biomarker": {
+    "id": "fitdata:glucose",
+    "version": "1"
+  },
+  "measurement": {
+    "property": "fitdata:mass_concentration",
+    "specimens": [
+      {
+        "system": "urn:fitdata:specimen-type",
+        "code": "serum"
+      },
+      {
+        "system": "urn:fitdata:specimen-type",
+        "code": "plasma"
+      }
+    ],
+    "timing": "fitdata:point_in_time",
+    "scale": "quantitative",
+    "method": {
+      "kind": "unspecified"
+    }
+  },
+  "resultKinds": [
+    "quantity"
+  ],
+  "supportedUnits": [
+    "mg/dL"
+  ],
+  "preferredUnit": "mg/dL",
+  "externalMappings": [
+    {
+      "coding": {
+        "system": "http://loinc.org",
+        "code": "2345-7",
+        "display": "Glucose SerPl-mCnc"
+      },
+      "relationship": "equivalent",
+      "review": {
+        "status": "source_verified",
+        "checkedAt": "2026-11-01",
+        "sources": [
+          "https://loinc.org/2345-7"
+        ]
+      }
+    }
+  ]
+}

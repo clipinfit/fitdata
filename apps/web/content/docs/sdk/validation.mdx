@@ -1,0 +1,68 @@
+---
+title: Layered Validation
+description: Combine structural JSON Schema checks with semantic record validators and full document graph validation.
+---
+
+JSON Schema validates object shapes and field types, but it cannot verify cross-record revisions, metric-unit compatibility, timeline overlap rules, or recalculated nutrition snapshots. FitData therefore validates in two explicit layers.
+
+## Layer 1: Standalone entity validation
+
+Use a domain validator when checking a single entity without loading a full document:
+
+```ts
+import { validateCoreRecord } from "@fitdata/core";
+import { validateHealthRecord, validateLabReportGraph } from "@fitdata/health";
+import { canonicalLabRegistry } from "@fitdata/health/lab-registry";
+import { validateFitnessRecord } from "@fitdata/fitness";
+import { validateNutritionRecord, validateMealEntries } from "@fitdata/nutrition";
+
+const res = validateFitnessRecord(unknownInput);
+if (res.ok) {
+  // res.value is a typed FitnessRecord
+  // res.issues may still contain warnings (e.g. references_unchecked)
+} else {
+  // res.issues contains one or more severity: "error" items
+}
+```
+
+Every validator returns a discriminated `ValidationResult<T>`:
+
+```ts
+type ValidationIssue = {
+  code: string;
+  path: string; // RFC 6901 JSON Pointer
+  message: string;
+  severity: "error" | "warning";
+};
+
+type ValidationResult<T> =
+  | { ok: true; value: T; issues: ValidationIssue[] }
+  | { ok: false; issues: ValidationIssue[] };
+```
+
+## Layer 2: Full document graph validation
+
+Call `validateDocument(input, options?)` from `fitdata` at every import or API boundary:
+
+```ts
+import { validateDocument } from "fitdata";
+
+const checked = validateDocument(rawDocument);
+if (!checked.ok) {
+  for (const issue of checked.issues) {
+    console.error(`[${issue.severity}] ${issue.code} at ${issue.path}: ${issue.message}`);
+  }
+}
+```
+
+`validateDocument` runs:
+
+1. **JSON preflight** (`inspectJson`) — rejects object cycles, non-finite numbers, unsafe integers, non-JSON values, depth `> 32`, node counts `> 1,000,000`, and `__proto__`/`constructor`/`prototype` keys.
+2. **Structural parsing** (`documentSchema`) — verifies all 25 canonical record kinds and envelope constraints.
+3. **Profile enforcement** — enforces `fitdata:profile.multi_subject` (effective subject required on personal records) and `fitdata:profile.audit` (document `producer` and provenance required).
+4. **Domain semantics** — delegates to `checkCoreRecord`, `checkHealthRecord`, `checkFitnessRecord`, and `checkNutritionRecord`.
+5. **Graph & history integrity** — verifies unique `{ id, revision }` / `{ id, version }` pairs, kind/subject consistency across revisions, closed vs external references, tombstone targeting, routine `plannedStepId` resolution, lab report panel/specimen consistency, and containment/derivation cycle detection.
+
+<Callout type="info" title="Warnings do not fail validation">
+  A valid document (`ok: true`) can still return warnings—for example when an unknown namespaced metric is preserved, or when a standalone record contains references that require document-level verification.
+</Callout>

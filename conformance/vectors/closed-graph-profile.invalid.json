@@ -1,0 +1,7 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "requiredProfiles": ["fitdata:profile.closed_graph"],
+  "references": "external",
+  "records": []
+}

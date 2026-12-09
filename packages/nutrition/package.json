@@ -1,0 +1,68 @@
+{
+  "name": "@fitdata/nutrition",
+  "version": "0.1.0-beta.1",
+  "description": "FitData food and nutrient definitions, historical intake snapshots, serving calculations, meals, recipes, and goals",
+  "license": "Apache-2.0",
+  "author": "CLIPIN FIT",
+  "keywords": [
+    "fitdata",
+    "nutrition",
+    "food",
+    "nutrients",
+    "meals",
+    "recipes",
+    "json-schema"
+  ],
+  "homepage": "https://fitdata.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clipinfit/fitdata.git",
+    "directory": "packages/nutrition"
+  },
+  "bugs": {
+    "url": "https://github.com/clipinfit/fitdata/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md",
+    "SPEC.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema.json": "./schemas/nutrition.schema.json",
+    "./calculations": {
+      "types": "./dist/calculations.d.ts",
+      "import": "./dist/calculations.js"
+    },
+    "./registry": {
+      "types": "./dist/registry.d.ts",
+      "import": "./dist/registry.js"
+    }
+  },
+  "dependencies": {
+    "zod": "^4.6.7",
+    "@fitdata/core": "0.1.0-beta.1"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "biome check src tests package.json tsconfig.json tsconfig.build.json",
+    "schema": "tsx ../../tools/domain-schemas.ts nutrition",
+    "schema:check": "tsx ../../tools/domain-schemas.ts nutrition --check"
+  }
+}

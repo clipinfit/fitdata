@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a bug in FitData schemas, validators, mappers, or docs
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected area
+      options:
+        - "fitdata (SDK / I/O / mappers)"
+        - "@fitdata/core"
+        - "@fitdata/health"
+        - "@fitdata/fitness"
+        - "@fitdata/nutrition"
+        - "JSON Schema / conformance vectors"
+        - "Documentation site (fitdata.dev)"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "e.g. 0.1.0-beta.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected behavior and actual behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Paste a minimal synthetic JSON/JSONL or TypeScript snippet. Never attach real personal health, lab, or location data.
+      render: json
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I confirm this report contains only synthetic data and no real personal health, laboratory, or location records.
+          required: true

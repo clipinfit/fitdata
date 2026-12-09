@@ -1,0 +1,94 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "core.measurement",
+      "id": "m-exact-decimal",
+      "revision": 1,
+      "metric": "fitdata:body_mass",
+      "time": { "kind": "date", "date": "2026-11-01", "timezone": "Europe/Madrid" },
+      "value": { "kind": "quantity", "value": "72.4500", "unit": "kg" },
+      "extensions": { "clipin:scale": { "model": "withings-body-plus", "raw": 72.45 } }
+    },
+    {
+      "kind": "core.series",
+      "id": "s-chunk-0",
+      "revision": 1,
+      "interval": { "start": "2026-11-01T08:00:00Z", "durationSeconds": 10 },
+      "channels": [{ "metric": "fitdata:heart_rate", "unit": "/min" }],
+      "timing": { "kind": "regular", "periodSeconds": 5 },
+      "samples": [[130], [135], [140]],
+      "resolution": "source",
+      "streamId": "demo:ride-2026-11-01",
+      "chunkIndex": 0,
+      "chunkCount": 2
+    },
+    {
+      "kind": "fitness.routine",
+      "id": "demo:rt-valid",
+      "version": "1",
+      "name": "Base",
+      "sport": "fitdata:strength",
+      "structure": {
+        "kind": "steps",
+        "steps": [
+          {
+            "id": "base-step",
+            "exercise": { "opaque": "Back Squat" },
+            "targets": [
+              {
+                "metric": "fitdata:repetitions",
+                "target": { "kind": "exact", "value": 5, "unit": "1" }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "fitness.assignment",
+      "id": "demo:asg-valid",
+      "revision": 1,
+      "routine": { "id": "demo:rt-valid", "version": "1" },
+      "status": "completed",
+      "overrideStructure": {
+        "kind": "steps",
+        "steps": [
+          {
+            "id": "override-step",
+            "exercise": { "opaque": "Front Squat" },
+            "targets": [
+              {
+                "metric": "fitdata:repetitions",
+                "target": { "kind": "exact", "value": 8, "unit": "1" }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "fitness.workout",
+      "id": "demo:wk-valid",
+      "revision": 1,
+      "routine": { "id": "demo:rt-valid", "version": "1" },
+      "assignment": { "id": "demo:asg-valid", "revision": 1 },
+      "sport": "fitdata:strength",
+      "interval": { "start": "2026-11-01T08:00:00Z", "durationSeconds": 1800 },
+      "status": "completed",
+      "steps": [
+        {
+          "id": "s-1",
+          "plannedStepId": "override-step",
+          "exercise": { "opaque": "Front Squat" },
+          "result": {
+            "kind": "completed",
+            "metrics": [{ "metric": "fitdata:repetitions", "value": 8, "unit": "1" }]
+          }
+        }
+      ]
+    }
+  ]
+}

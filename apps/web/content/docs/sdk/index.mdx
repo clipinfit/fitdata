@@ -1,0 +1,31 @@
+---
+title: Package Architecture
+description: Domain-owned TypeScript packages, strict dependency direction, and subpath exports.
+---
+
+FitData is organized as a Turborepo monorepo of domain-owned TypeScript packages. Each domain owns its Zod structural schemas, semantic validators, generated JSON Schema, and unit tests.
+
+## Dependency graph
+
+- **`@fitdata/core`** — zero FitData dependencies. Owns shared primitives, envelopes, units, decimal comparison, JSON preflight, and `core.*` records.
+- **`@fitdata/health`** → depends only on `@fitdata/core` and `zod`.
+- **`@fitdata/fitness`** → depends only on `@fitdata/core` and `zod`.
+- **`@fitdata/nutrition`** → depends only on `@fitdata/core` and `zod`.
+- **`fitdata`** (SDK) → composes `@fitdata/core`, `@fitdata/health`, `@fitdata/fitness`, and `@fitdata/nutrition`, plus document validation, JSON/JSONL I/O, history, and offline mappers.
+
+Domains never import each other or the SDK, and no package depends on a database, UI framework, or network client.
+
+## Public exports overview
+
+| Package | Main entry | Subpath exports |
+| --- | --- | --- |
+| `@fitdata/core` | Primitives, `core.*` schemas, `validateCoreRecord`, `convertQuantity` | — |
+| `@fitdata/health` | `health.*` schemas, `validateHealthRecord`, `validateLabReportGraph`, `findLabTestsByLoinc`, `convertLabConcentration` | `@fitdata/health/lab-registry` (`canonicalLabRegistry`), `@fitdata/health/lab-registry.json`, `@fitdata/health/schema.json` |
+| `@fitdata/fitness` | `fitness.*` schemas, `validateFitnessRecord`, `fitnessMetrics` | `@fitdata/fitness/schema.json` |
+| `@fitdata/nutrition` | `nutrition.*` schemas, `validateNutritionRecord`, `validateMealEntries`, `createFoodIntake` | `@fitdata/nutrition/calculations`, `@fitdata/nutrition/schema.json` |
+| `fitdata` | `validateDocument`, `parseDocument`, `parseJsonLines`, `serializeDocument`, `serializeJsonLines`, `currentRecords`, `convertQuantity`, `scaleNutrients` | `fitdata/mappers`, `fitdata/schema.json` |
+
+## Runtime compatibility
+
+- Targets Node.js 22+ and modern browsers (verified by `npm run smoke`, which bundles both `fitdata` and standalone `@fitdata/fitness` for browsers with esbuild).
+- All packages ship ESM with generated `.d.ts` TypeScript declarations and JSON Schema Draft 2020-12 files.

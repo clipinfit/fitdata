@@ -1,0 +1,36 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "nutrition.food",
+      "id": "demo:bad-unit-food",
+      "version": "1",
+      "names": [{ "language": "en", "text": "Bad unit food" }],
+      "foodType": "custom",
+      "identifiers": [],
+      "sources": [{ "system": "demo:source", "id": "1" }],
+      "servings": [],
+      "compositions": [
+        {
+          "id": "c1",
+          "state": "as_sold",
+          "basis": { "kind": "mass", "amount": 100, "unit": "g" },
+          "nutrients": [
+            {
+              "nutrient": { "id": "fitdata:protein", "version": "1" },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 10,
+                "unit": "km"
+              },
+              "method": "label"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

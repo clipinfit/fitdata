@@ -1,0 +1,107 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "subject": "corpus:athlete-1",
+  "requiredProfiles": ["fitdata:profile.multi_subject", "fitdata:profile.closed_graph"],
+  "references": "closed",
+  "records": [
+    {
+      "kind": "fitness.profile",
+      "id": "corpus:profile-1",
+      "revision": 1,
+      "primaryGoal": "fitdata:muscle_gain",
+      "experienceLevel": "fitdata:intermediate",
+      "preferredSessionDurationMinutes": 50,
+      "primarySetupKey": "commercial-gym",
+      "setups": [
+        {
+          "setupKey": "commercial-gym",
+          "environment": "commercial_gym",
+          "accessPreset": "full_gym",
+          "availableEquipment": ["fitdata:barbell", "fitdata:dumbbells", "fitdata:bench", "fitdata:rack"]
+        }
+      ]
+    },
+    {
+      "kind": "fitness.routine",
+      "id": "corpus:upper-a",
+      "version": "1",
+      "name": "Upper A",
+      "sport": "fitdata:strength",
+      "structure": {
+        "kind": "blocks",
+        "blocks": [
+          {
+            "id": "main-press",
+            "phase": "main",
+            "grouping": "fitdata:straight",
+            "steps": [
+              {
+                "id": "bench-1",
+                "exercise": { "opaque": "Barbell Bench Press" },
+                "sets": 3,
+                "restSeconds": 150,
+                "targets": [{ "metric": "fitdata:repetitions", "target": { "kind": "range", "min": 6, "max": 8, "unit": "1" } }],
+                "load": { "basis": "external_total", "amount": { "value": 80, "unit": "kg" } },
+                "tempo": [
+                  { "name": "fitdata:eccentric", "durationSeconds": 3 },
+                  { "name": "fitdata:pause", "durationSeconds": 1 },
+                  { "name": "fitdata:concentric", "qualifier": "fitdata:explosive" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "fitness.program",
+      "id": "corpus:hypertrophy-block",
+      "version": "1",
+      "name": "4-Week Hypertrophy",
+      "phases": [
+        { "name": "Accumulation", "weekStart": 1, "weekEnd": 4, "routines": [{ "id": "corpus:upper-a", "version": "1" }] }
+      ],
+      "progression": { "rule": "fitdata:double_progression", "params": { "stepKg": 2.5 } }
+    },
+    {
+      "kind": "fitness.assignment",
+      "id": "corpus:assign-1",
+      "revision": 1,
+      "routine": { "id": "corpus:upper-a", "version": "1" },
+      "program": { "id": "corpus:hypertrophy-block", "version": "1" },
+      "eligibleDate": "2026-11-02",
+      "status": "completed",
+      "reason": "Coach scheduled week 1 upper session.",
+      "workout": { "id": "corpus:workout-1", "revision": 1 },
+      "provenance": { "kind": "manual", "actor": "human_coach", "source": { "provider": "clipin" } }
+    },
+    {
+      "kind": "fitness.workout",
+      "id": "corpus:workout-1",
+      "revision": 1,
+      "sport": "fitdata:strength",
+      "name": "Upper A",
+      "status": "completed",
+      "interval": { "start": "2026-11-02T17:00:00Z", "durationSeconds": 2700 },
+      "routine": { "id": "corpus:upper-a", "version": "1" },
+      "assignment": { "id": "corpus:assign-1", "revision": 1 },
+      "sessionRpe": 8,
+      "steps": [
+        {
+          "id": "performed-1",
+          "plannedStepId": "bench-1",
+          "exercise": { "opaque": "Barbell Bench Press" },
+          "result": {
+            "kind": "completed",
+            "metrics": [{ "metric": "fitdata:repetitions", "value": 8, "unit": "1" }],
+            "load": { "basis": "external_total", "amount": { "value": 80, "unit": "kg" } },
+            "rpe": 8,
+            "rir": 2,
+            "actualRestSeconds": 165
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "title": "FitData Docs",
+  "pages": ["index", "spec", "sdk", "mappers", "examples"]
+}

@@ -1,0 +1,306 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "profiles": ["fitdata:core", "fitdata:fitness"],
+  "producer": {
+    "name": "fitdata-examples",
+    "version": "0.1.0-beta.1"
+  },
+  "references": "closed",
+  "records": [
+    {
+      "id": "demo:strength-routine",
+      "version": "1",
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "fitness.routine",
+      "name": "A short strength session",
+      "sport": "fitdata:strength",
+      "scheduled": {
+        "kind": "date",
+        "date": "2026-11-01",
+        "timezone": "Europe/Madrid"
+      },
+      "structure": {
+        "kind": "steps",
+        "steps": [
+          {
+            "id": "row-left",
+            "exercise": {
+              "id": "custom:one_arm_row",
+              "name": "One-arm row"
+            },
+            "side": "left",
+            "targets": [
+              {
+                "metric": "fitdata:repetitions",
+                "target": {
+                  "kind": "range",
+                  "min": 8,
+                  "max": 10,
+                  "unit": "1"
+                }
+              }
+            ],
+            "load": {
+              "basis": "external_per_hand",
+              "amount": {
+                "value": 18,
+                "unit": "kg"
+              }
+            },
+            "restSeconds": 60
+          },
+          {
+            "id": "assisted-pull",
+            "exercise": {
+              "id": "custom:assisted_pull_up"
+            },
+            "targets": [
+              {
+                "metric": "fitdata:repetitions",
+                "target": {
+                  "kind": "exact",
+                  "value": 6,
+                  "unit": "1"
+                }
+              }
+            ],
+            "load": {
+              "basis": "assisted",
+              "amount": {
+                "value": 15,
+                "unit": "kg"
+              }
+            }
+          },
+          {
+            "id": "hold",
+            "exercise": {
+              "id": "custom:side_plank"
+            },
+            "targets": [
+              {
+                "metric": "fitdata:duration",
+                "target": {
+                  "kind": "exact",
+                  "value": 30,
+                  "unit": "s"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "demo:workout",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "fitness.workout",
+      "sport": "fitdata:strength",
+      "interval": {
+        "start": "2026-11-01T08:00:00+01:00",
+        "durationSeconds": 900
+      },
+      "routine": {
+        "id": "demo:strength-routine",
+        "version": "1"
+      },
+      "status": "partial",
+      "sessionRpe": 7,
+      "steps": [
+        {
+          "id": "actual-1",
+          "plannedStepId": "row-left",
+          "exercise": {
+            "id": "custom:one_arm_row"
+          },
+          "side": "left",
+          "result": {
+            "kind": "completed",
+            "metrics": [
+              {
+                "metric": "fitdata:repetitions",
+                "value": 9,
+                "unit": "1"
+              }
+            ],
+            "load": {
+              "basis": "external_per_hand",
+              "amount": {
+                "value": 18,
+                "unit": "kg"
+              }
+            },
+            "rpe": 8
+          }
+        },
+        {
+          "id": "actual-2",
+          "plannedStepId": "assisted-pull",
+          "exercise": {
+            "id": "custom:assisted_pull_up"
+          },
+          "result": {
+            "kind": "skipped",
+            "reason": "Equipment unavailable"
+          }
+        },
+        {
+          "id": "actual-3",
+          "plannedStepId": "hold",
+          "exercise": {
+            "id": "custom:side_plank"
+          },
+          "result": {
+            "kind": "partial",
+            "metrics": [
+              {
+                "metric": "fitdata:duration",
+                "value": 20,
+                "unit": "s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "demo:ftp",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "fitness.threshold",
+      "basis": "fitdata:ftp",
+      "metric": "fitdata:power",
+      "quantity": {
+        "value": 240,
+        "unit": "W"
+      },
+      "effectiveAt": "2026-10-25T08:00:00Z",
+      "method": "tested"
+    },
+    {
+      "id": "demo:cycle-routine",
+      "version": "1",
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "fitness.routine",
+      "name": "Threshold reference example",
+      "sport": "fitdata:cycling",
+      "structure": {
+        "kind": "steps",
+        "steps": [
+          {
+            "id": "interval-1",
+            "exercise": {
+              "id": "custom:indoor_cycling"
+            },
+            "targets": [
+              {
+                "metric": "fitdata:power",
+                "target": {
+                  "kind": "relative",
+                  "fraction": 0.9,
+                  "basis": "fitdata:ftp",
+                  "threshold": {
+                    "id": "demo:ftp",
+                    "revision": 1
+                  }
+                }
+              },
+              {
+                "metric": "fitdata:heart_rate",
+                "target": {
+                  "kind": "range",
+                  "min": 120,
+                  "max": 150,
+                  "unit": "/min"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "example:five-minute-climb",
+      "version": "1",
+      "kind": "fitness.routine",
+      "name": "Five-minute climb",
+      "sport": "fitdata:indoor_cycling",
+      "structure": {
+        "kind": "timeline",
+        "durationSeconds": 300,
+        "segments": [
+          {
+            "id": "climb",
+            "startSeconds": 0,
+            "endSeconds": 300,
+            "label": "Steady climb",
+            "targets": [
+              {
+                "metric": "fitdata:power",
+                "target": {
+                  "kind": "ramp",
+                  "basis": "fitdata:ftp",
+                  "unit": "%",
+                  "start": 70,
+                  "end": 85,
+                  "interpolation": "linear"
+                }
+              },
+              {
+                "metric": "fitdata:cadence",
+                "target": {
+                  "kind": "range",
+                  "unit": "/min",
+                  "min": 75,
+                  "max": 85
+                }
+              }
+            ]
+          }
+        ],
+        "cues": [
+          {
+            "atSeconds": 0,
+            "posture": "seated",
+            "text": "Start seated."
+          },
+          {
+            "atSeconds": 180,
+            "posture": "standing",
+            "text": "Stand for the final two minutes."
+          }
+        ]
+      }
+    }
+  ]
+}

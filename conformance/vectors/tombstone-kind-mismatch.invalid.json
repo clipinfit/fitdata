@@ -1,0 +1,21 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "core.measurement",
+      "id": "vec:m-1",
+      "revision": 1,
+      "metric": "fitdata:steps",
+      "time": { "kind": "instant", "at": "2026-11-01T08:00:00Z" },
+      "value": { "kind": "quantity", "value": 500, "unit": "1" }
+    },
+    {
+      "kind": "core.tombstone",
+      "id": "vec:m-1",
+      "revision": 2,
+      "targetKind": "fitness.workout"
+    }
+  ]
+}

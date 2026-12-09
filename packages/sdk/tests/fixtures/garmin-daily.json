@@ -1,0 +1,13 @@
+[
+  {
+    "summaryId": "daily-001",
+    "calendarDate": "2026-11-01",
+    "startTimeInSeconds": 1793518200,
+    "durationInSeconds": 86400,
+    "steps": 9200,
+    "activeKilocalories": 400,
+    "bmrKilocalories": 1500,
+    "restingHeartRateInBeatsPerMinute": 52,
+    "averageStressLevel": 34
+  }
+]

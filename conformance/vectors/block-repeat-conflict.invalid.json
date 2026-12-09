@@ -1,0 +1,31 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "fitness.routine",
+      "id": "vec:block-bad",
+      "version": "1",
+      "name": "Conflicting block",
+      "sport": "fitdata:strength",
+      "structure": {
+        "kind": "blocks",
+        "blocks": [
+          {
+            "id": "b1",
+            "repetitions": 3,
+            "roundScheme": [21, 15, 9],
+            "steps": [
+              {
+                "id": "s1",
+                "exercise": { "opaque": "Air Squat" },
+                "targets": [{ "metric": "fitdata:repetitions", "target": { "kind": "exact", "value": 10, "unit": "1" } }]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
