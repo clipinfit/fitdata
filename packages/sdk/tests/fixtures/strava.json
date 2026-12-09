@@ -1,0 +1,51 @@
+[
+  {
+    "activity": {
+      "id": 91001,
+      "name": "Synthetic morning ride",
+      "sport_type": "Ride",
+      "start_date": "2026-11-01T07:30:00Z",
+      "start_date_local": "2026-11-01T08:30:00Z",
+      "timezone": "(GMT+01:00) Europe/Madrid",
+      "elapsed_time": 600,
+      "moving_time": 570,
+      "distance": 2400,
+      "average_heartrate": 134.5,
+      "average_watts": 160,
+      "kilojoules": 91.2,
+      "calories": 130,
+      "device_name": "Synthetic cycle computer",
+      "external_id": "example-ride.fit",
+      "device_watts": true,
+      "future_field": {
+        "retain": true
+      }
+    },
+    "streams": {
+      "time": {
+        "data": [0, 10, 25, 600],
+        "original_size": 601,
+        "resolution": "high",
+        "series_type": "time"
+      },
+      "heartrate": {
+        "data": [105, 110, null, 143],
+        "original_size": 601,
+        "resolution": "high",
+        "series_type": "time"
+      },
+      "latlng": {
+        "data": [[40.41, -3.7], [40.4101, -3.7001], null, [40.411, -3.701]],
+        "original_size": 601,
+        "resolution": "high",
+        "series_type": "time"
+      },
+      "moving": {
+        "data": [true, true, false, true],
+        "original_size": 601,
+        "resolution": "high",
+        "series_type": "time"
+      }
+    }
+  }
+]

@@ -1,0 +1,43 @@
+name: Specification / RFC proposal
+description: Propose a new record kind, field, canonical metric, registry entry, profile, or extension promotion
+title: "[spec]: "
+labels: ["spec"]
+body:
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options:
+        - Core
+        - Health
+        - Fitness
+        - Nutrition
+        - Cross-domain / Envelope / Profiles
+        - Conformance / Mappers
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and real-world use case
+      description: What portable health, fitness, or nutrition data cannot be represented cleanly today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed shape, units (UCUM), and invariants
+      description: Include concrete synthetic JSON examples, exact UCUM units, and any semantic validation rules.
+      render: json
+    validations:
+      required: true
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Compatibility and conformance impact
+      description: Is this additive or breaking? What valid and invalid conformance vectors should accompany it?
+    validations:
+      required: true

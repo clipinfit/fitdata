@@ -1,0 +1,17 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "core.series",
+      "id": "vec:series-bad",
+      "revision": 1,
+      "interval": { "start": "2026-11-01T08:00:00Z", "durationSeconds": 60 },
+      "channels": [{ "metric": "fitdata:heart_rate", "unit": "/min" }],
+      "timing": { "kind": "irregular", "offsetsSeconds": [0, 10, 5] },
+      "samples": [[120], [125], [130]],
+      "resolution": "source"
+    }
+  ]
+}

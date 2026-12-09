@@ -1,0 +1,71 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "subject": "corpus:athlete-1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "fitness.workout",
+      "id": "corpus:fit-ride-1",
+      "revision": 1,
+      "sport": "fitdata:cycling",
+      "interval": { "start": "2026-11-03T07:00:00Z", "durationSeconds": 1800 },
+      "movingSeconds": 1760,
+      "status": "completed",
+      "metrics": [
+        { "metric": "fitdata:distance", "value": 14800, "unit": "m" },
+        { "metric": "fitdata:power_mean", "value": 218, "unit": "W" }
+      ],
+      "segments": [
+        {
+          "kind": "lap",
+          "index": 0,
+          "elapsedSeconds": 900,
+          "timerSeconds": 880,
+          "metrics": [
+            { "metric": "fitdata:distance", "value": 7400, "unit": "m" },
+            { "metric": "fitdata:power_mean", "value": 215, "unit": "W" }
+          ]
+        }
+      ],
+      "zones": [
+        { "metric": "fitdata:power", "zone": 3, "label": "Tempo", "lowerBound": 195, "upperBound": 235, "unit": "W", "durationSeconds": 1240 }
+      ]
+    },
+    {
+      "kind": "core.series",
+      "id": "corpus:fit-series-1",
+      "revision": 1,
+      "interval": { "start": "2026-11-03T07:00:00Z", "durationSeconds": 1800 },
+      "channels": [
+        { "metric": "fitdata:heart_rate", "unit": "/min" },
+        { "metric": "fitdata:power", "unit": "W" }
+      ],
+      "timing": { "kind": "regular", "periodSeconds": 5 },
+      "samples": [[135, 200], [142, 220], [146, 225]],
+      "resolution": "source",
+      "chunkIndex": 0,
+      "links": [{ "relation": "part_of", "target": { "id": "corpus:fit-ride-1", "revision": 1 } }]
+    },
+    {
+      "kind": "core.summary",
+      "id": "corpus:hr-bucket-1",
+      "revision": 1,
+      "scope": { "kind": "interval" },
+      "time": { "kind": "interval", "start": "2026-11-03T07:00:00Z", "durationSeconds": 900 },
+      "rollups": [
+        {
+          "metric": "fitdata:heart_rate",
+          "unit": "/min",
+          "mean": 144.2,
+          "min": 128,
+          "max": 162,
+          "last": 150,
+          "lastAt": "2026-11-03T07:14:55Z",
+          "count": 180,
+          "weighting": "samples"
+        }
+      ]
+    }
+  ]
+}

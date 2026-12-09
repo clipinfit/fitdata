@@ -1,0 +1,145 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "subject": "corpus:athlete-1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "nutrition.food",
+      "id": "corpus:yogurt",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Plain Greek Yogurt"
+        }
+      ],
+      "foodType": "branded",
+      "brand": "Example Dairy",
+      "identifiers": [
+        {
+          "system": "urn:gs1:gtin",
+          "code": "8410000123456"
+        }
+      ],
+      "sources": [
+        {
+          "system": "example:catalog",
+          "id": "yogurt-1"
+        }
+      ],
+      "allergens": {
+        "contains": [
+          "fitdata:milk"
+        ],
+        "mayContain": [
+          "fitdata:tree_nuts"
+        ]
+      },
+      "servings": [
+        {
+          "id": "pot",
+          "names": [
+            {
+              "language": "en",
+              "text": "Small pot"
+            }
+          ],
+          "amount": 1,
+          "compositionIds": [
+            "c1"
+          ],
+          "equivalent": {
+            "kind": "mass",
+            "amount": 125,
+            "unit": "g"
+          }
+        }
+      ],
+      "compositions": [
+        {
+          "id": "c1",
+          "state": "as_sold",
+          "basis": {
+            "kind": "mass",
+            "amount": 100,
+            "unit": "g"
+          },
+          "nutrients": [
+            {
+              "nutrient": {
+                "id": "fitdata:protein",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 10,
+                "unit": "g"
+              },
+              "method": "label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "nutrition.recipe",
+      "id": "corpus:yogurt-bowl",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "High-Protein Yogurt Bowl"
+        }
+      ],
+      "servingsYield": 1,
+      "ingredients": [
+        {
+          "id": "ing-1",
+          "food": {
+            "id": "corpus:yogurt",
+            "version": "1"
+          },
+          "amount": {
+            "kind": "mass",
+            "amount": 200,
+            "unit": "g"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "nutrition.profile",
+      "id": "corpus:diet-profile",
+      "revision": 1,
+      "dietPattern": "omnivore",
+      "restrictions": [
+        {
+          "key": "fitdata:peanuts",
+          "label": "Peanuts",
+          "kind": "allergy",
+          "strictness": "avoid",
+          "diagnosedByProfessional": true
+        }
+      ]
+    },
+    {
+      "kind": "nutrition.goal",
+      "id": "corpus:goal-1",
+      "revision": 1,
+      "effectiveDate": "2026-11-01",
+      "timezone": "Europe/Madrid",
+      "focus": "muscle_gain",
+      "status": "confirmed",
+      "source": "coach",
+      "targets": [
+        {
+          "metric": "fitdata:protein",
+          "value": 160,
+          "unit": "g"
+        }
+      ]
+    }
+  ]
+}

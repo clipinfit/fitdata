@@ -1,0 +1,119 @@
+{
+  "kind": "nutrition.food",
+  "schemaVersion": "0.1.0-beta.1",
+  "id": "example:drink_mix",
+  "version": "1",
+  "names": [
+    {
+      "language": "en",
+      "text": "Example drink mix"
+    },
+    {
+      "language": "es",
+      "text": "Mezcla de bebida de ejemplo"
+    }
+  ],
+  "foodType": "generic",
+  "identifiers": [],
+  "sources": [
+    {
+      "system": "example:catalogue",
+      "id": "food-1",
+      "version": "2026-11-01"
+    }
+  ],
+  "servings": [
+    {
+      "id": "scoop",
+      "names": [
+        {
+          "language": "en",
+          "text": "Scoop"
+        }
+      ],
+      "amount": 1,
+      "equivalent": {
+        "kind": "mass",
+        "amount": 20,
+        "unit": "g"
+      },
+      "compositionIds": [
+        "dry-label"
+      ]
+    }
+  ],
+  "compositions": [
+    {
+      "id": "dry-label",
+      "state": "as_sold",
+      "basis": {
+        "kind": "mass",
+        "amount": 100,
+        "unit": "g"
+      },
+      "nutrients": [
+        {
+          "nutrient": {
+            "id": "fitdata:protein",
+            "version": "1"
+          },
+          "value": {
+            "kind": "quantity",
+            "comparator": "=",
+            "value": "0",
+            "unit": "g"
+          },
+          "method": "label"
+        },
+        {
+          "nutrient": {
+            "id": "fitdata:sugar",
+            "version": "1"
+          },
+          "value": {
+            "kind": "absent",
+            "reason": "fitdata:not_reported"
+          },
+          "method": "label"
+        },
+        {
+          "nutrient": {
+            "id": "fitdata:salt",
+            "version": "1"
+          },
+          "value": {
+            "kind": "quantity",
+            "comparator": "<",
+            "value": "0.1",
+            "unit": "g"
+          },
+          "method": "label"
+        }
+      ]
+    },
+    {
+      "id": "prepared-label",
+      "state": "prepared",
+      "basis": {
+        "kind": "volume",
+        "amount": 100,
+        "unit": "mL"
+      },
+      "nutrients": [
+        {
+          "nutrient": {
+            "id": "fitdata:protein",
+            "version": "1"
+          },
+          "value": {
+            "kind": "quantity",
+            "comparator": "=",
+            "value": "0",
+            "unit": "g"
+          },
+          "method": "label"
+        }
+      ]
+    }
+  ]
+}

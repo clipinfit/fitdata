@@ -1,0 +1,21 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "health.biomarker",
+      "id": "demo:biomarker",
+      "version": "1",
+      "names": [{ "language": "en", "text": "Demo biomarker" }],
+      "aliases": [],
+      "description": "Versioned definition that cannot be tombstoned."
+    },
+    {
+      "kind": "core.tombstone",
+      "id": "demo:biomarker",
+      "revision": 1,
+      "targetKind": "health.biomarker"
+    }
+  ]
+}

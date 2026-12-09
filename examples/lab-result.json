@@ -1,0 +1,48 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "profiles": ["fitdata:core", "fitdata:health"],
+  "producer": {
+    "name": "fitdata-examples",
+    "version": "0.1.0-beta.1"
+  },
+  "references": "closed",
+  "records": [
+    {
+      "id": "demo:lab",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "health.lab_result",
+      "test": {
+        "kind": "unresolved",
+        "label": "Marker X"
+      },
+      "collected": {
+        "kind": "date",
+        "date": "2026-10-29"
+      },
+      "status": "final",
+      "review": "accepted",
+      "raw": {
+        "label": "Marker X",
+        "value": "<0,2",
+        "unit": "mg/L",
+        "reference": "Laboratory supplied: <0.5 mg/L"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "0.2",
+        "unit": "mg/L",
+        "comparator": "<"
+      },
+      "referenceRanges": []
+    }
+  ]
+}

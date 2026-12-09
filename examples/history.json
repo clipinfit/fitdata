@@ -1,0 +1,75 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "producer": {
+    "name": "fitdata-examples",
+    "version": "0.1.0-beta.1"
+  },
+  "references": "closed",
+  "records": [
+    {
+      "kind": "core.tombstone",
+      "id": "demo:mass",
+      "revision": 3,
+      "recordedAt": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "demo:mass",
+      "revision": 2,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "core.measurement",
+      "metric": "fitdata:body_mass",
+      "time": {
+        "kind": "instant",
+        "at": "2026-11-01T07:00:00Z"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "72.4500",
+        "unit": "kg"
+      },
+      "extensions": {
+        "vendor:future": {
+          "quality": "unreviewed",
+          "precision": 4
+        }
+      }
+    },
+    {
+      "id": "demo:mass",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "core.measurement",
+      "metric": "fitdata:body_mass",
+      "time": {
+        "kind": "instant",
+        "at": "2026-11-01T07:00:00Z"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "72.4500",
+        "unit": "kg"
+      },
+      "extensions": {
+        "vendor:future": {
+          "quality": "unreviewed",
+          "precision": 4
+        }
+      }
+    }
+  ]
+}

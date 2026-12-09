@@ -1,0 +1,40 @@
+{
+  "kind": "nutrition.intake",
+  "schemaVersion": "0.1.0-beta.1",
+  "revision": 1,
+  "subject": "example:person",
+  "time": {
+    "kind": "instant",
+    "at": "2026-11-01T08:30:00+01:00"
+  },
+  "recordedAt": "2026-11-01T08:35:00+01:00",
+  "source": {
+    "system": "example:diary",
+    "id": "breakfast-1"
+  },
+  "id": "example:intake-quick",
+  "intake": {
+    "kind": "nutrients",
+    "name": "Quick nutrition entry",
+    "totals": [
+      {
+        "nutrient": {
+          "id": "example:energy",
+          "version": "1"
+        },
+        "value": {
+          "kind": "quantity",
+          "comparator": "=",
+          "value": "40",
+          "unit": "kcal"
+        },
+        "method": "estimated"
+      }
+    ]
+  },
+  "capture": {
+    "method": "fitdata:manual",
+    "evidence": [],
+    "review": "confirmed"
+  }
+}

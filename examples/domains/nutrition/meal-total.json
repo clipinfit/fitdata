@@ -1,0 +1,34 @@
+{
+  "kind": "core.summary",
+  "id": "example:meal-total-1",
+  "revision": 1,
+  "subject": "example:person",
+  "time": {
+    "kind": "date",
+    "date": "2026-11-01"
+  },
+  "source": {
+    "system": "example:meal-export",
+    "id": "row-1"
+  },
+  "scope": {
+    "kind": "meal",
+    "label": "Lunch"
+  },
+  "completeness": "unknown",
+  "totals": [
+    {
+      "definition": {
+        "id": "fitdata:protein",
+        "version": "1"
+      },
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "25",
+        "unit": "g"
+      },
+      "method": "imported"
+    }
+  ]
+}

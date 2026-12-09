@@ -1,0 +1,45 @@
+---
+title: Supported Providers
+description: Exact input dialects, emitted FitData record kinds, and explicit boundaries for offline mappers.
+---
+
+All offline mappers live under `fitdata/mappers` and emit canonical `domain.noun` records inside a validated FitData document.
+
+| Function | Input dialect | Emitted record kinds |
+| --- | --- | --- |
+| `mapStravaActivities` | `{ activity, streams? }` (Strava API + `key_by_type` streams) | `fitness.workout` + optional `core.series` |
+| `mapGarminActivities` | Flat summary or `{ activityId?, summary, samples? }` | `fitness.workout` + optional `core.series` |
+| `mapGarminDailies` | Daily summary with `summaryId`, `calendarDate`, UTC start/duration | `core.summary` (`scope: { kind: "day" }`) |
+| `mapFitMessages` | Decoded FIT message objects (sessions, laps, records) | `fitness.workout`, `core.series` |
+| `mapGpx` | GPX track/segment XML strings | `fitness.workout`, `core.series` |
+| `mapWearablesEvents` | `{ provider, dataSourceId, event }` | `health.sleep` or `fitness.workout` |
+| `mapWearablesPoints` | `{ provider, dataSourceId, seriesType, point }` | `core.measurement` or `core.summary` |
+| `mapWearablesMenstrualCycles` | Menstrual cycle records from wearables feeds | `health.status` |
+| `mapAppleHealth` | Normalized Apple HealthKit workouts, sleep, and samples | `core.measurement`, `health.sleep`, `fitness.workout` |
+| `mapHealthConnect` | Normalized Android Health Connect records | `core.measurement`, `health.sleep`, `fitness.workout` |
+| `mapHevyCsv` | Hevy workout export CSV text | `fitness.workout` |
+| `mapStrongCsv` | Strong workout export CSV text | `fitness.workout` |
+| `mapOpenFoodFactsProducts` | Pinned Open Food Facts v3.6 product payloads | `nutrition.food` |
+
+## Strava (`mapStravaActivities`)
+
+- Accepts Strava API activity JSON plus optional `key_by_type` streams. Not a Strava account-export CSV parser.
+- Uses absolute `start_date` (never `start_date_local`) and separates `moving_time` from `elapsed_time`.
+- Maps distance, elevation gain, mean/max HR, mean/max power, mean/max speed, and `kilojoules` (mechanical work). `calories` stays `strava:calories` rather than guessing active vs total energy.
+- Streams require a `time` stream and support heart rate, watts, cadence, distance, velocity, altitude, temperature, and `latlng` (paired latitude/longitude channels). Streams are conservatively labeled `downsampled`.
+
+## Garmin & FIT (`mapGarminActivities`, `mapGarminDailies`, `mapFitMessages`)
+
+- `mapGarminActivities` and `mapGarminDailies` accept the Garmin provider JSON payload dialect. `mapFitMessages` accepts decoded FIT session, lap, and record messages.
+- Converts UTC epoch seconds directly without double-applying `startTimeOffsetInSeconds`. Prefers `elapsedDurationInSeconds`; falls back to `durationInSeconds` with a `duration_assumption` warning.
+- Dailies require an explicit `calendarDate` and do not synthesize total energy or invent a timezone.
+
+## Wearables & Native Health (`mapWearables*`, `mapAppleHealth`, `mapHealthConnect`)
+
+- Events require explicit start and end timestamps. Sleep events map to `health.sleep` with visible stage gaps; menstrual cycles map to `health.status`; activity/workout events map to `fitness.workout`.
+- Raw points emit `core.measurement`; bucketed rollups emit sample-weighted mean `core.summary`.
+
+## Strength CSV & Nutrition (`mapHevyCsv`, `mapStrongCsv`, `mapOpenFoodFactsProducts`)
+
+- `mapHevyCsv` and `mapStrongCsv` parse exported strength-training CSV files into structured `fitness.workout` steps.
+- `mapOpenFoodFactsProducts` maps pinned Open Food Facts v3.6 product objects into versioned `nutrition.food` entities with source provenance.

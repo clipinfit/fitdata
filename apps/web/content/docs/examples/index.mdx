@@ -1,0 +1,30 @@
+---
+title: Synthetic Examples
+description: Real, test-verified synthetic FitData documents and standalone entities read directly from the repository.
+---
+
+Every example below is loaded directly from `examples/` in the monorepo and validated continuously by the Vitest conformance suite. Open any of them in the [Live Validator](/validator) to edit and inspect validation output interactively.
+
+## Fitness document (`examples/fitness.json`)
+
+A closed FitData document containing a step-based strength `fitness.routine`, an indoor cycling timeline `fitness.routine` with ramp targets and cues, a performed `fitness.workout`, and a `fitness.threshold`:
+
+<RepoExample path="examples/fitness.json" />
+
+## Standalone nutrition intake (`examples/domains/nutrition/food-intake.json`)
+
+A `nutrition.intake` record embedding an immutable yogurt `nutrition.food` snapshot, recording 1.5 small pots (resolved to 187.5 g, 112.5 kcal, 18.75 g protein):
+
+<RepoExample path="examples/domains/nutrition/food-intake.json" />
+
+## Standalone lab glucose result (`examples/domains/health/glucose-result.json`)
+
+A `health.lab_result` referencing the canonical LOINC glucose test (`fitdata:glucose_serum_plasma_mass`) with a result-owned laboratory reference range:
+
+<RepoExample path="examples/domains/health/glucose-result.json" />
+
+## Revision history and tombstones (`examples/history.json`)
+
+Demonstrates multiple revisions of a logical record and logical deletion via `core.tombstone`:
+
+<RepoExample path="examples/history.json" />

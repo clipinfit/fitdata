@@ -1,0 +1,6228 @@
+{
+  "kind": "health.lab_registry",
+  "schemaVersion": "0.1.0-beta.1",
+  "version": "0.1.0-beta.1",
+  "biomarkers": [
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:glucose",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Glucose"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Blood glucose"
+        },
+        {
+          "language": "en",
+          "text": "Blood sugar"
+        }
+      ],
+      "description": "Glucose as a measured substance. Specimen, measurement property, timing, and method belong to a test definition."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:creatinine",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Creatinine"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Creat"
+        },
+        {
+          "language": "en",
+          "text": "Serum creatinine"
+        }
+      ],
+      "description": "Creatinine as a measured substance. Different test definitions establish the specimen and measurement property."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:c_reactive_protein",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "C-reactive protein"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "CRP"
+        }
+      ],
+      "description": "C-reactive protein as a measured substance. High-sensitivity testing is a separate test definition, not a separate substance."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:cholesterol_total",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total cholesterol"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "TC"
+        },
+        {
+          "language": "en",
+          "text": "Cholesterol total"
+        }
+      ],
+      "description": "Total cholesterol as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:hdl_cholesterol",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "HDL cholesterol"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "HDL-C"
+        },
+        {
+          "language": "en",
+          "text": "HDL cholesterol"
+        }
+      ],
+      "description": "HDL cholesterol as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:ldl_cholesterol",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "LDL cholesterol"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LDL-C"
+        },
+        {
+          "language": "en",
+          "text": "LDL cholesterol"
+        }
+      ],
+      "description": "LDL cholesterol as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:triglycerides",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Triglycerides"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "TG"
+        },
+        {
+          "language": "en",
+          "text": "Triglyceride"
+        }
+      ],
+      "description": "Triglycerides as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vldl_cholesterol",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "VLDL cholesterol"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "VLDL-C"
+        }
+      ],
+      "description": "VLDL cholesterol as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:non_hdl_cholesterol",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Non-HDL cholesterol"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Non-HDL-C"
+        },
+        {
+          "language": "en",
+          "text": "Non HDL cholesterol"
+        }
+      ],
+      "description": "Non-HDL cholesterol as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:thyrotropin",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Thyrotropin"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "TSH"
+        },
+        {
+          "language": "en",
+          "text": "Thyroid-stimulating hormone"
+        }
+      ],
+      "description": "Thyrotropin as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:thyroxine_free",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Free thyroxine"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "FT4"
+        },
+        {
+          "language": "en",
+          "text": "Free T4"
+        }
+      ],
+      "description": "Free thyroxine as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:triiodothyronine_free",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Free triiodothyronine"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "FT3"
+        },
+        {
+          "language": "en",
+          "text": "Free T3"
+        }
+      ],
+      "description": "Free triiodothyronine as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:thyroxine_total",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total thyroxine"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "T4"
+        },
+        {
+          "language": "en",
+          "text": "Total T4"
+        },
+        {
+          "language": "en",
+          "text": "TT4"
+        }
+      ],
+      "description": "Total thyroxine as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:triiodothyronine_total",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total triiodothyronine"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "T3"
+        },
+        {
+          "language": "en",
+          "text": "Total T3"
+        },
+        {
+          "language": "en",
+          "text": "TT3"
+        }
+      ],
+      "description": "Total triiodothyronine as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:alanine_aminotransferase",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Alanine aminotransferase"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "ALT"
+        },
+        {
+          "language": "en",
+          "text": "ALAT"
+        },
+        {
+          "language": "en",
+          "text": "SGPT"
+        }
+      ],
+      "description": "Alanine aminotransferase as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:aspartate_aminotransferase",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Aspartate aminotransferase"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "AST"
+        },
+        {
+          "language": "en",
+          "text": "ASAT"
+        },
+        {
+          "language": "en",
+          "text": "SGOT"
+        }
+      ],
+      "description": "Aspartate aminotransferase as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:alkaline_phosphatase",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Alkaline phosphatase"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "ALP"
+        },
+        {
+          "language": "en",
+          "text": "Alk phos"
+        }
+      ],
+      "description": "Alkaline phosphatase as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:gamma_glutamyl_transferase",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Gamma-glutamyl transferase"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "GGT"
+        },
+        {
+          "language": "en",
+          "text": "Gamma-GT"
+        }
+      ],
+      "description": "Gamma-glutamyl transferase as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:bilirubin_total",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total bilirubin"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Total bili"
+        },
+        {
+          "language": "en",
+          "text": "TBIL"
+        }
+      ],
+      "description": "Total bilirubin as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:bilirubin_direct",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Direct-reacting bilirubin"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Direct bilirubin"
+        },
+        {
+          "language": "en",
+          "text": "DBIL"
+        }
+      ],
+      "description": "Direct-reacting bilirubin as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:albumin",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Albumin"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "ALB"
+        },
+        {
+          "language": "en",
+          "text": "Serum albumin"
+        }
+      ],
+      "description": "Albumin as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:protein_total",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total protein"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "TP"
+        },
+        {
+          "language": "en",
+          "text": "Protein total"
+        }
+      ],
+      "description": "Total protein as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:lactate_dehydrogenase",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Lactate dehydrogenase"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LDH"
+        },
+        {
+          "language": "en",
+          "text": "LD"
+        }
+      ],
+      "description": "Lactate dehydrogenase as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:urea_nitrogen",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Urea nitrogen"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "BUN"
+        },
+        {
+          "language": "en",
+          "text": "Blood urea nitrogen"
+        }
+      ],
+      "description": "Urea nitrogen as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:urea",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Urea"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum urea"
+        }
+      ],
+      "description": "Urea as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:glomerular_filtration_rate",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Glomerular filtration rate"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "GFR"
+        },
+        {
+          "language": "en",
+          "text": "eGFR"
+        }
+      ],
+      "description": "Glomerular filtration rate as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:sodium",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Sodium"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Na"
+        },
+        {
+          "language": "en",
+          "text": "Serum sodium"
+        }
+      ],
+      "description": "Sodium as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:potassium",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Potassium"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "K"
+        },
+        {
+          "language": "en",
+          "text": "Serum potassium"
+        }
+      ],
+      "description": "Potassium as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:chloride",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Chloride"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Cl"
+        },
+        {
+          "language": "en",
+          "text": "Serum chloride"
+        }
+      ],
+      "description": "Chloride as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:bicarbonate",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Bicarbonate"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "HCO3"
+        }
+      ],
+      "description": "Bicarbonate as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:carbon_dioxide",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Carbon dioxide"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "CO2"
+        }
+      ],
+      "description": "Carbon dioxide as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:calcium_total",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total calcium"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Ca"
+        },
+        {
+          "language": "en",
+          "text": "Calcium total"
+        }
+      ],
+      "description": "Total calcium as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:magnesium",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Magnesium"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Mg"
+        },
+        {
+          "language": "en",
+          "text": "Serum magnesium"
+        }
+      ],
+      "description": "Magnesium as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:phosphate",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Phosphate"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum phosphate"
+        }
+      ],
+      "description": "Phosphate as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vitamin_b12",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Vitamin B12 (cobalamins)"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "B12"
+        },
+        {
+          "language": "en",
+          "text": "Cobalamins"
+        }
+      ],
+      "description": "Vitamin B12 (cobalamins) as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:folate",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Folate"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Vitamin B9"
+        },
+        {
+          "language": "en",
+          "text": "Serum folate"
+        }
+      ],
+      "description": "Folate as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vitamin_d_25_hydroxy_total",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "25-hydroxyvitamin D total (D2 + D3)"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "25-OH D total"
+        },
+        {
+          "language": "en",
+          "text": "25(OH)D total"
+        }
+      ],
+      "description": "25-hydroxyvitamin D total (D2 + D3) as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vitamin_d_25_hydroxy_d3",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "25-hydroxyvitamin D3"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "25-OH D3"
+        },
+        {
+          "language": "en",
+          "text": "Calcidiol"
+        }
+      ],
+      "description": "25-hydroxyvitamin D3 as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:ferritin",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Ferritin"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum ferritin"
+        }
+      ],
+      "description": "Ferritin as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:iron",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Iron"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Fe"
+        },
+        {
+          "language": "en",
+          "text": "Serum iron"
+        }
+      ],
+      "description": "Iron as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:hemoglobin",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Hemoglobin"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Hb"
+        },
+        {
+          "language": "en",
+          "text": "Hgb"
+        }
+      ],
+      "description": "Hemoglobin as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:hematocrit",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Hematocrit"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Hct"
+        },
+        {
+          "language": "en",
+          "text": "PCV"
+        }
+      ],
+      "description": "Hematocrit as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:erythrocytes",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Red blood cells"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "RBC"
+        },
+        {
+          "language": "en",
+          "text": "Erythrocytes"
+        }
+      ],
+      "description": "Red blood cells as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:leukocytes",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "White blood cells"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "WBC"
+        },
+        {
+          "language": "en",
+          "text": "Leukocytes"
+        }
+      ],
+      "description": "White blood cells as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:platelets",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Platelets"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "PLT"
+        },
+        {
+          "language": "en",
+          "text": "Thrombocytes"
+        }
+      ],
+      "description": "Platelets as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:mean_corpuscular_volume",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Mean corpuscular volume"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MCV"
+        }
+      ],
+      "description": "Mean corpuscular volume as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:mean_corpuscular_hemoglobin",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Mean corpuscular hemoglobin"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MCH"
+        }
+      ],
+      "description": "Mean corpuscular hemoglobin as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:mean_corpuscular_hemoglobin_concentration",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Mean corpuscular hemoglobin concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MCHC"
+        }
+      ],
+      "description": "Mean corpuscular hemoglobin concentration as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:red_cell_distribution_width",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Red cell distribution width"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "RDW"
+        }
+      ],
+      "description": "Red cell distribution width as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:mean_platelet_volume",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Mean platelet volume"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MPV"
+        }
+      ],
+      "description": "Mean platelet volume as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:neutrophils",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Neutrophils"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "NEUT"
+        }
+      ],
+      "description": "Neutrophils as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:lymphocytes",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Lymphocytes"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LYMPH"
+        }
+      ],
+      "description": "Lymphocytes as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:monocytes",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Monocytes"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MONO"
+        }
+      ],
+      "description": "Monocytes as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:eosinophils",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Eosinophils"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "EOS"
+        }
+      ],
+      "description": "Eosinophils as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    },
+    {
+      "kind": "health.biomarker",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:basophils",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Basophils"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "BASO"
+        }
+      ],
+      "description": "Basophils as a measurement concept. The test definition specifies material, measurement property, timing, and method."
+    }
+  ],
+  "tests": [
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:glucose_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Serum/plasma glucose, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum glucose (mass concentration)"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:glucose",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2345-7",
+            "display": "Glucose SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2345-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:glucose_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Serum/plasma glucose, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum glucose (molar concentration)"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:glucose",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14749-6",
+            "display": "Glucose SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14749-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:creatinine_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Serum/plasma creatinine, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum creatinine (mass concentration)"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:creatinine",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2160-0",
+            "display": "Creat SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2160-0"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:creatinine_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Serum/plasma creatinine, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum creatinine (molar concentration)"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:creatinine",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["umol/L"],
+      "preferredUnit": "umol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14682-9",
+            "display": "Creat SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14682-9"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:crp_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Serum/plasma CRP, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "CRP, serum/plasma"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:c_reactive_protein",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/L"],
+      "preferredUnit": "mg/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "1988-5",
+            "display": "CRP SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/1988-5"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:crp_serum_plasma_mass_high_sensitivity",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Serum/plasma CRP, high-sensitivity measurement"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "hs-CRP"
+        },
+        {
+          "language": "en",
+          "text": "hsCRP"
+        },
+        {
+          "language": "en",
+          "text": "High-sensitivity CRP"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:c_reactive_protein",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:high_sensitivity"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/L"],
+      "preferredUnit": "mg/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "30522-7",
+            "display": "CRP SerPl HS-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/30522-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:cholesterol_total_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total cholesterol, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "TC, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:cholesterol_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2093-3",
+            "display": "Cholest SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2093-3"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:cholesterol_total_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total cholesterol, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "TC, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:cholesterol_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14647-2",
+            "display": "Cholest SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14647-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:hdl_cholesterol_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "HDL cholesterol, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "HDL-C, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:hdl_cholesterol",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2085-9",
+            "display": "HDLc SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2085-9"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:hdl_cholesterol_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "HDL cholesterol, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "HDL-C, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:hdl_cholesterol",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14646-4",
+            "display": "HDLc SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14646-4"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:ldl_cholesterol_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "LDL cholesterol, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LDL-C, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:ldl_cholesterol",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2089-1",
+            "display": "LDLc SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2089-1"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:ldl_cholesterol_serum_plasma_mass_calculated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "LDL cholesterol, serum/plasma, mass concentration, calculated"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LDL-C, mg/dL, calculated"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:ldl_cholesterol",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:calculated"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "13457-7",
+            "display": "LDLc SerPl Calc-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/13457-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:ldl_cholesterol_serum_plasma_substance_calculated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "LDL cholesterol, serum/plasma, molar concentration, calculated"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LDL-C, mmol/L, calculated"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:ldl_cholesterol",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:calculated"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "39469-2",
+            "display": "LDLc SerPl Calc-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/39469-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:ldl_cholesterol_serum_plasma_mass_direct",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "LDL cholesterol, serum/plasma, mass concentration, direct assay"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LDL-C, mg/dL, direct assay"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:ldl_cholesterol",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:direct_assay"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "18262-6",
+            "display": "LDLc SerPl Direct Assay-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/18262-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:ldl_cholesterol_serum_plasma_substance_direct",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "LDL cholesterol, serum/plasma, molar concentration, direct assay"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LDL-C, mmol/L, direct assay"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:ldl_cholesterol",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:direct_assay"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "69419-0",
+            "display": "LDLc SerPl Direct Assay-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/69419-0"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:triglycerides_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Triglycerides, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "TG, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:triglycerides",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2571-8",
+            "display": "Trigl SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2571-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:triglycerides_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Triglycerides, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "TG, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:triglycerides",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14927-8",
+            "display": "Trigl SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14927-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vldl_cholesterol_serum_plasma_mass_calculated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "VLDL cholesterol, serum/plasma, mass concentration, calculated"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "VLDL-C, mg/dL, calculated"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:vldl_cholesterol",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:calculated"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "13458-5",
+            "display": "VLDLc SerPl Calc-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/13458-5"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:non_hdl_cholesterol_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Non-HDL cholesterol, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Non-HDL-C, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:non_hdl_cholesterol",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "43396-1",
+            "display": "NonHDLc SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/43396-1"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:thyrotropin_serum_plasma_arbitrary",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Thyrotropin, serum/plasma, arbitrary concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "TSH, m[IU]/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:thyrotropin",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:arbitrary_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["m[IU]/L"],
+      "preferredUnit": "m[IU]/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "3016-3",
+            "display": "TSH SerPl-aCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/3016-3"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:thyroxine_free_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Free thyroxine, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "FT4, ng/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:thyroxine_free",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["ng/dL"],
+      "preferredUnit": "ng/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "3024-7",
+            "display": "T4 Free SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/3024-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:thyroxine_free_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Free thyroxine, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "FT4, pmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:thyroxine_free",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["pmol/L"],
+      "preferredUnit": "pmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14920-3",
+            "display": "T4 Free SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14920-3"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:triiodothyronine_free_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Free triiodothyronine, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "FT3, pg/mL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:triiodothyronine_free",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["pg/mL"],
+      "preferredUnit": "pg/mL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "3051-0",
+            "display": "T3Free SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/3051-0"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:triiodothyronine_free_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Free triiodothyronine, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "FT3, pmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:triiodothyronine_free",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["pmol/L"],
+      "preferredUnit": "pmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14928-6",
+            "display": "T3Free SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14928-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:thyroxine_total_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total thyroxine, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "T4, ug/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:thyroxine_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["ug/dL"],
+      "preferredUnit": "ug/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "3026-2",
+            "display": "T4 SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/3026-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:thyroxine_total_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total thyroxine, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "T4, nmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:thyroxine_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["nmol/L"],
+      "preferredUnit": "nmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14921-1",
+            "display": "T4 SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14921-1"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:triiodothyronine_total_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total triiodothyronine, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "T3, ng/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:triiodothyronine_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["ng/dL"],
+      "preferredUnit": "ng/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "3053-6",
+            "display": "T3 SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/3053-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:triiodothyronine_total_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total triiodothyronine, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "T3, nmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:triiodothyronine_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["nmol/L"],
+      "preferredUnit": "nmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14930-2",
+            "display": "T3 SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14930-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:alanine_aminotransferase_serum_plasma_catalytic",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Alanine aminotransferase, serum/plasma, catalytic concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "ALT, U/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:alanine_aminotransferase",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:catalytic_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["U/L"],
+      "preferredUnit": "U/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "1742-6",
+            "display": "ALT SerPl-cCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/1742-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:aspartate_aminotransferase_serum_plasma_catalytic",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Aspartate aminotransferase, serum/plasma, catalytic concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "AST, U/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:aspartate_aminotransferase",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:catalytic_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["U/L"],
+      "preferredUnit": "U/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "1920-8",
+            "display": "AST SerPl-cCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/1920-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:alkaline_phosphatase_serum_plasma_catalytic",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Alkaline phosphatase, serum/plasma, catalytic concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "ALP, U/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:alkaline_phosphatase",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:catalytic_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["U/L"],
+      "preferredUnit": "U/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "6768-6",
+            "display": "ALP SerPl-cCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/6768-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:gamma_glutamyl_transferase_serum_plasma_catalytic",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Gamma-glutamyl transferase, serum/plasma, catalytic concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "GGT, U/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:gamma_glutamyl_transferase",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:catalytic_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["U/L"],
+      "preferredUnit": "U/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2324-2",
+            "display": "GGT SerPl-cCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2324-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:bilirubin_total_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total bilirubin, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Total bili, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:bilirubin_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "1975-2",
+            "display": "Bilirub SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/1975-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:bilirubin_total_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total bilirubin, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Total bili, umol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:bilirubin_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["umol/L"],
+      "preferredUnit": "umol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14631-6",
+            "display": "Bilirub SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14631-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:bilirubin_direct_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Direct-reacting bilirubin, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Direct bilirubin, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:bilirubin_direct",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "1968-7",
+            "display": "Bilirub Direct SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/1968-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:bilirubin_direct_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Direct-reacting bilirubin, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Direct bilirubin, umol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:bilirubin_direct",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["umol/L"],
+      "preferredUnit": "umol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14629-0",
+            "display": "Bilirub Direct SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14629-0"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:albumin_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Albumin, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "ALB, g/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:albumin",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["g/dL"],
+      "preferredUnit": "g/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "1751-7",
+            "display": "Albumin SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/1751-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:protein_total_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total protein, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "TP, g/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:protein_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["g/dL"],
+      "preferredUnit": "g/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2885-2",
+            "display": "Prot SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2885-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:lactate_dehydrogenase_serum_plasma_catalytic_lactate_to_pyruvate",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Lactate dehydrogenase, serum/plasma, catalytic concentration, lactate-to-pyruvate reaction"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LDH, U/L, lactate-to-pyruvate reaction"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:lactate_dehydrogenase",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:catalytic_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:ldh_lactate_to_pyruvate"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["U/L"],
+      "preferredUnit": "U/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14804-9",
+            "display": "LDH SerPl L to P-cCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14804-9"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:lactate_dehydrogenase_serum_plasma_catalytic_pyruvate_to_lactate",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Lactate dehydrogenase, serum/plasma, catalytic concentration, pyruvate-to-lactate reaction"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LDH, U/L, pyruvate-to-lactate reaction"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:lactate_dehydrogenase",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:catalytic_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:ldh_pyruvate_to_lactate"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["U/L"],
+      "preferredUnit": "U/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14805-6",
+            "display": "LDH SerPl P to L-cCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14805-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:urea_nitrogen_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Urea nitrogen, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "BUN, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:urea_nitrogen",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "3094-0",
+            "display": "BUN SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/3094-0"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:urea_nitrogen_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Urea nitrogen, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "BUN, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:urea_nitrogen",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14937-7",
+            "display": "BUN SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14937-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:urea_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Urea, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum urea, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:urea",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "3091-6",
+            "display": "Urea SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/3091-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:urea_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Urea, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum urea, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:urea",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "22664-7",
+            "display": "Urea SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/22664-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:glomerular_filtration_rate_serum_plasma_blood_area_normalized_volume_rate_ckd_epi_2021_creatinine_1_73_m2",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Glomerular filtration rate, serum/plasma/blood, area-normalized volume rate, CKD-EPI 2021 creatinine equation, indexed to 1.73 m2"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "GFR, mL/min/{1.73_m2}, CKD-EPI 2021 creatinine equation, indexed to 1.73 m2"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:glomerular_filtration_rate",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:area_normalized_volume_rate",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:ckd_epi_2021_creatinine_1_73_m2"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mL/min/{1.73_m2}"],
+      "preferredUnit": "mL/min/{1.73_m2}",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "98979-8",
+            "display": "eGFRcr SerPlBld CKD-EPI 2021"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/98979-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:sodium_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Sodium, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Na, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:sodium",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2951-2",
+            "display": "Sodium SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2951-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:potassium_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Potassium, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "K, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:potassium",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2823-3",
+            "display": "Potassium SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2823-3"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:chloride_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Chloride, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Cl, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:chloride",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2075-0",
+            "display": "Chloride SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2075-0"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:bicarbonate_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Bicarbonate, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "HCO3, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:bicarbonate",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "1963-8",
+            "display": "HCO3 SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/1963-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:carbon_dioxide_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Carbon dioxide, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "CO2, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:carbon_dioxide",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2028-9",
+            "display": "CO2 SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2028-9"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:calcium_total_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total calcium, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Ca, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:calcium_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "17861-6",
+            "display": "Calcium SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/17861-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:calcium_total_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Total calcium, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Ca, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:calcium_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2000-8",
+            "display": "Calcium SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2000-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:magnesium_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Magnesium, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Mg, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:magnesium",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "19123-9",
+            "display": "Magnesium SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/19123-9"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:magnesium_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Magnesium, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Mg, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:magnesium",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2601-3",
+            "display": "Magnesium SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2601-3"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:phosphate_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Phosphate, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum phosphate, mg/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:phosphate",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mg/dL"],
+      "preferredUnit": "mg/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2777-1",
+            "display": "Phosphate SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2777-1"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:phosphate_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Phosphate, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum phosphate, mmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:phosphate",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["mmol/L"],
+      "preferredUnit": "mmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14879-1",
+            "display": "Phosphate SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14879-1"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vitamin_b12_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Vitamin B12 (cobalamins), serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "B12, pg/mL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:vitamin_b12",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["pg/mL"],
+      "preferredUnit": "pg/mL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2132-9",
+            "display": "Vit B12 SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2132-9"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vitamin_b12_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Vitamin B12 (cobalamins), serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "B12, pmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:vitamin_b12",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["pmol/L"],
+      "preferredUnit": "pmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14685-2",
+            "display": "Vit B12 SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14685-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:folate_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Folate, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Vitamin B9, ng/mL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:folate",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["ng/mL"],
+      "preferredUnit": "ng/mL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2284-8",
+            "display": "Folate SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2284-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:folate_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Folate, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Vitamin B9, nmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:folate",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["nmol/L"],
+      "preferredUnit": "nmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14732-2",
+            "display": "Folate SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14732-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vitamin_d_25_hydroxy_total_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "25-hydroxyvitamin D total (D2 + D3), serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "25-OH D total, ng/mL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:vitamin_d_25_hydroxy_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["ng/mL"],
+      "preferredUnit": "ng/mL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "62292-8",
+            "display": "25(OH)D3+25(OH)D2 SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/62292-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vitamin_d_25_hydroxy_total_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "25-hydroxyvitamin D total (D2 + D3), serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "25-OH D total, nmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:vitamin_d_25_hydroxy_total",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["nmol/L"],
+      "preferredUnit": "nmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "68438-1",
+            "display": "25(OH)D3+25(OH)D2 SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/68438-1"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vitamin_d_25_hydroxy_d3_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "25-hydroxyvitamin D3, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "25-OH D3, ng/mL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:vitamin_d_25_hydroxy_d3",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["ng/mL"],
+      "preferredUnit": "ng/mL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "1989-3",
+            "display": "25(OH)D3 SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/1989-3"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:vitamin_d_25_hydroxy_d3_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "25-hydroxyvitamin D3, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "25-OH D3, nmol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:vitamin_d_25_hydroxy_d3",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["nmol/L"],
+      "preferredUnit": "nmol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14635-7",
+            "display": "25(OH)D3 SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14635-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:ferritin_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Ferritin, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Serum ferritin, ng/mL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:ferritin",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["ng/mL"],
+      "preferredUnit": "ng/mL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2276-4",
+            "display": "Ferritin SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2276-4"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:iron_serum_plasma_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Iron, serum/plasma, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Fe, ug/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:iron",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["ug/dL"],
+      "preferredUnit": "ug/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "2498-4",
+            "display": "Iron SerPl-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/2498-4"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:iron_serum_plasma_substance",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Iron, serum/plasma, molar concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Fe, umol/L"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:iron",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:substance_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "serum"
+          },
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "plasma"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["umol/L"],
+      "preferredUnit": "umol/L",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "14798-3",
+            "display": "Iron SerPl-sCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/14798-3"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:hemoglobin_blood_mass",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Hemoglobin, blood, mass concentration"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Hb, g/dL"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:hemoglobin",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "unspecified"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["g/dL"],
+      "preferredUnit": "g/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "718-7",
+            "display": "Hgb Bld-mCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/718-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:hematocrit_blood_volume_fraction_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Hematocrit, blood, volume fraction, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "Hct, %, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:hematocrit",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:volume_fraction",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["%"],
+      "preferredUnit": "%",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "4544-3",
+            "display": "Hct VFr Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/4544-3"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:erythrocytes_blood_number_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Red blood cells, blood, number concentration, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "RBC, 10*6/uL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:erythrocytes",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["10*6/uL"],
+      "preferredUnit": "10*6/uL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "789-8",
+            "display": "RBC # Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/789-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:leukocytes_blood_number_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "White blood cells, blood, number concentration, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "WBC, 10*3/uL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:leukocytes",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["10*3/uL"],
+      "preferredUnit": "10*3/uL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "6690-2",
+            "display": "WBC # Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/6690-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:platelets_blood_number_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Platelets, blood, number concentration, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "PLT, 10*3/uL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:platelets",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["10*3/uL"],
+      "preferredUnit": "10*3/uL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "777-3",
+            "display": "Platelet # Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/777-3"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:mean_corpuscular_volume_erythrocytes_mean_entity_volume_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Mean corpuscular volume, red blood cells, mean cell volume, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MCV, fL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:mean_corpuscular_volume",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mean_entity_volume",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "erythrocytes"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["fL"],
+      "preferredUnit": "fL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "787-2",
+            "display": "MCV RBC Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/787-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:mean_corpuscular_hemoglobin_erythrocytes_entity_mass_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Mean corpuscular hemoglobin, red blood cells, mass per cell, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MCH, pg, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:mean_corpuscular_hemoglobin",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:entity_mass",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "erythrocytes"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["pg"],
+      "preferredUnit": "pg",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "785-6",
+            "display": "MCH RBC Qn Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/785-6"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:mean_corpuscular_hemoglobin_concentration_erythrocytes_entity_mass_concentration_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Mean corpuscular hemoglobin concentration, red blood cells, cell mass concentration, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MCHC, g/dL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:mean_corpuscular_hemoglobin_concentration",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:entity_mass_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "erythrocytes"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["g/dL"],
+      "preferredUnit": "g/dL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "786-4",
+            "display": "MCHC RBC Auto-EntMCnc"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/786-4"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:red_cell_distribution_width_blood_distribution_width_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Red cell distribution width, blood, distribution width, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "RDW, %, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:red_cell_distribution_width",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:distribution_width",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["%"],
+      "preferredUnit": "%",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "788-0",
+            "display": "Erythrocyte DistWidth Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/788-0"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:mean_platelet_volume_blood_mean_entity_volume_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Mean platelet volume, blood, mean cell volume, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MPV, fL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:mean_platelet_volume",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:mean_entity_volume",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["fL"],
+      "preferredUnit": "fL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "32623-1",
+            "display": "PMV Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/32623-1"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:neutrophils_blood_number_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Neutrophils, blood, number concentration, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "NEUT, 10*3/uL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:neutrophils",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["10*3/uL"],
+      "preferredUnit": "10*3/uL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "751-8",
+            "display": "Neutrophils # Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/751-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:neutrophils_blood_number_fraction_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Neutrophils, blood, number fraction of leukocytes, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "NEUT, %, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:neutrophils",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_fraction",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["%"],
+      "preferredUnit": "%",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "770-8",
+            "display": "Neutrophils NFr Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/770-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:lymphocytes_blood_number_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Lymphocytes, blood, number concentration, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LYMPH, 10*3/uL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:lymphocytes",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["10*3/uL"],
+      "preferredUnit": "10*3/uL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "731-0",
+            "display": "Lymphocytes # Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/731-0"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:lymphocytes_blood_number_fraction_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Lymphocytes, blood, number fraction of leukocytes, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "LYMPH, %, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:lymphocytes",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_fraction",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["%"],
+      "preferredUnit": "%",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "736-9",
+            "display": "Lymphocytes NFr Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/736-9"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:monocytes_blood_number_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Monocytes, blood, number concentration, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MONO, 10*3/uL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:monocytes",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["10*3/uL"],
+      "preferredUnit": "10*3/uL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "742-7",
+            "display": "Monocytes # Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/742-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:monocytes_blood_number_fraction_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Monocytes, blood, number fraction of leukocytes, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "MONO, %, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:monocytes",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_fraction",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["%"],
+      "preferredUnit": "%",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "5905-5",
+            "display": "Monocytes NFr Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/5905-5"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:eosinophils_blood_number_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Eosinophils, blood, number concentration, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "EOS, 10*3/uL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:eosinophils",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["10*3/uL"],
+      "preferredUnit": "10*3/uL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "711-2",
+            "display": "Eosinophil # Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/711-2"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:eosinophils_blood_number_fraction_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Eosinophils, blood, number fraction of leukocytes, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "EOS, %, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:eosinophils",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_fraction",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["%"],
+      "preferredUnit": "%",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "713-8",
+            "display": "Eosinophil NFr Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/713-8"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:basophils_blood_number_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Basophils, blood, number concentration, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "BASO, 10*3/uL, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:basophils",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_concentration",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["10*3/uL"],
+      "preferredUnit": "10*3/uL",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "704-7",
+            "display": "Basophils # Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/704-7"]
+          }
+        }
+      ]
+    },
+    {
+      "kind": "health.lab_test",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "fitdata:basophils_blood_number_fraction_automated",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Basophils, blood, number fraction of leukocytes, automated count"
+        }
+      ],
+      "aliases": [
+        {
+          "language": "en",
+          "text": "BASO, %, automated count"
+        }
+      ],
+      "biomarker": {
+        "id": "fitdata:basophils",
+        "version": "1"
+      },
+      "measurement": {
+        "property": "fitdata:number_fraction",
+        "specimens": [
+          {
+            "system": "urn:fitdata:specimen-type",
+            "code": "blood"
+          }
+        ],
+        "timing": "fitdata:point_in_time",
+        "scale": "quantitative",
+        "method": {
+          "kind": "specified",
+          "code": "fitdata:automated_count"
+        }
+      },
+      "resultKinds": ["quantity"],
+      "supportedUnits": ["%"],
+      "preferredUnit": "%",
+      "externalMappings": [
+        {
+          "coding": {
+            "system": "http://loinc.org",
+            "code": "706-2",
+            "display": "Basophils NFr Bld Auto"
+          },
+          "relationship": "equivalent",
+          "review": {
+            "status": "source_verified",
+            "checkedAt": "2026-11-01",
+            "sources": ["https://loinc.org/706-2"]
+          }
+        }
+      ]
+    }
+  ]
+}

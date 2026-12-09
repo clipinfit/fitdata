@@ -1,0 +1,148 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "profiles": ["fitdata:core", "fitdata:health"],
+  "producer": {
+    "name": "fitdata-examples",
+    "version": "0.1.0-beta.1"
+  },
+  "references": "closed",
+  "records": [
+    {
+      "id": "demo:mass",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "core.measurement",
+      "metric": "fitdata:body_mass",
+      "time": {
+        "kind": "instant",
+        "at": "2026-11-01T07:00:00Z"
+      },
+      "value": {
+        "kind": "quantity",
+        "value": "72.4500",
+        "unit": "kg"
+      },
+      "extensions": {
+        "vendor:future": {
+          "quality": "unreviewed",
+          "precision": 4
+        }
+      }
+    },
+    {
+      "id": "demo:hr",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "core.series",
+      "interval": {
+        "start": "2026-11-01T07:30:00Z",
+        "durationSeconds": 30
+      },
+      "channels": [
+        {
+          "metric": "fitdata:heart_rate",
+          "unit": "/min"
+        }
+      ],
+      "timing": {
+        "kind": "irregular",
+        "offsetsSeconds": [0, 10, 30]
+      },
+      "samples": [[90], [null], [120]],
+      "resolution": "source"
+    },
+    {
+      "id": "demo:hr-mean",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "derived",
+        "source": {
+          "provider": "example"
+        },
+        "algorithm": {
+          "id": "demo:sample_mean",
+          "version": "1"
+        },
+        "inputs": [
+          {
+            "id": "demo:hr",
+            "revision": 1
+          }
+        ]
+      },
+      "kind": "core.summary",
+      "scope": {
+        "kind": "interval"
+      },
+      "time": {
+        "kind": "interval",
+        "start": "2026-11-01T07:30:00Z",
+        "durationSeconds": 30
+      },
+      "statistic": "mean",
+      "weighting": "samples",
+      "metrics": [
+        {
+          "metric": "fitdata:heart_rate",
+          "value": 105,
+          "unit": "/min"
+        }
+      ],
+      "sampleCount": 2,
+      "coverage": 0.6666666666666666
+    },
+    {
+      "id": "demo:sleep",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "health.sleep",
+      "interval": {
+        "start": "2026-10-25T01:30:00+02:00",
+        "durationSeconds": 7200
+      },
+      "isNap": false,
+      "stages": [
+        {
+          "stage": "fitdata:light",
+          "offsetSeconds": 0,
+          "durationSeconds": 1800
+        },
+        {
+          "stage": "fitdata:deep",
+          "offsetSeconds": 1800,
+          "durationSeconds": 1800
+        },
+        {
+          "stage": "fitdata:rem",
+          "offsetSeconds": 5400,
+          "durationSeconds": 1800
+        }
+      ],
+      "metrics": []
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "fitdata-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.19.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build --filter='./packages/*'",
+    "build:web": "turbo run build --filter=@fitdata/web",
+    "dev:web": "npm run dev --workspace=@fitdata/web",
+    "typecheck": "turbo run typecheck --filter='./packages/*'",
+    "test": "turbo run test --filter='./packages/*'",
+    "lint": "biome check apps/web/src apps/web/scripts apps/web/source.config.ts apps/web/next.config.mjs apps/web/postcss.config.mjs packages tools package.json turbo.json tsconfig.base.json biome.json",
+    "format": "biome check --write apps/web/src apps/web/scripts apps/web/source.config.ts apps/web/next.config.mjs apps/web/postcss.config.mjs packages tools package.json turbo.json tsconfig.base.json biome.json",
+    "schema": "turbo run schema",
+    "schema:check": "turbo run schema:check",
+    "smoke": "node tools/smoke.mjs",
+    "vectors": "node tools/vectors.mjs",
+    "pack:check": "node tools/pack-smoke.mjs",
+    "check": "npm run lint && turbo run build typecheck schema:check test --filter='./packages/*' && npm run vectors && npm run smoke && npm run pack:check && npm run check:release",
+    "check:release": "node tools/check-release.mjs"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.4",
+    "@types/node": "^22.0.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.23.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.10",
+    "turbo": "2.11.10"
+  },
+  "version": "0.1.0-beta.1"
+}

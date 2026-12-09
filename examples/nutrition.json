@@ -1,0 +1,404 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "profiles": [
+    "fitdata:core",
+    "fitdata:nutrition"
+  ],
+  "producer": {
+    "name": "fitdata-examples",
+    "version": "0.1.0-beta.1"
+  },
+  "references": "closed",
+  "records": [
+    {
+      "kind": "nutrition.food",
+      "id": "demo:oat_mix",
+      "version": "label-1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Example oat mixture"
+        }
+      ],
+      "foodType": "generic",
+      "identifiers": [],
+      "sources": [
+        {
+          "system": "example:catalogue",
+          "id": "oat-mix",
+          "version": "label-1"
+        }
+      ],
+      "servings": [],
+      "compositions": [
+        {
+          "id": "as-sold",
+          "state": "as_sold",
+          "basis": {
+            "kind": "mass",
+            "amount": 100,
+            "unit": "g"
+          },
+          "nutrients": [
+            {
+              "nutrient": {
+                "id": "fitdata:energy_intake",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": "380.00",
+                "unit": "kcal"
+              },
+              "method": "label"
+            },
+            {
+              "nutrient": {
+                "id": "fitdata:protein",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": "12.5",
+                "unit": "g"
+              },
+              "method": "label"
+            },
+            {
+              "nutrient": {
+                "id": "fitdata:carbohydrate",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 60,
+                "unit": "g"
+              },
+              "method": "label"
+            },
+            {
+              "nutrient": {
+                "id": "fitdata:fat",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 8,
+                "unit": "g"
+              },
+              "method": "label"
+            },
+            {
+              "nutrient": {
+                "id": "fitdata:fibre",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 9,
+                "unit": "g"
+              },
+              "method": "label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "nutrition.food",
+      "id": "demo:oat_mix",
+      "version": "label-2",
+      "names": [
+        {
+          "language": "en",
+          "text": "Example oat mixture"
+        }
+      ],
+      "foodType": "generic",
+      "identifiers": [],
+      "sources": [
+        {
+          "system": "example:catalogue",
+          "id": "oat-mix",
+          "version": "label-2"
+        }
+      ],
+      "servings": [],
+      "compositions": [
+        {
+          "id": "as-sold",
+          "state": "as_sold",
+          "basis": {
+            "kind": "mass",
+            "amount": 100,
+            "unit": "g"
+          },
+          "nutrients": [
+            {
+              "nutrient": {
+                "id": "fitdata:energy_intake",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 375,
+                "unit": "kcal"
+              },
+              "method": "label"
+            },
+            {
+              "nutrient": {
+                "id": "fitdata:protein",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 13,
+                "unit": "g"
+              },
+              "method": "label"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demo:breakfast",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "nutrition.intake",
+      "time": {
+        "kind": "date",
+        "date": "2026-11-01",
+        "timezone": "Europe/Madrid"
+      },
+      "meal": "custom:morning_meal",
+      "intake": {
+        "kind": "food",
+        "snapshot": {
+          "kind": "nutrition.food",
+          "id": "demo:oat_mix",
+          "version": "label-1",
+          "names": [
+            {
+              "language": "en",
+              "text": "Example oat mixture"
+            }
+          ],
+          "foodType": "generic",
+          "identifiers": [],
+          "sources": [
+            {
+              "system": "example:catalogue",
+              "id": "oat-mix",
+              "version": "label-1"
+            }
+          ],
+          "servings": [],
+          "compositions": [
+            {
+              "id": "as-sold",
+              "state": "as_sold",
+              "basis": {
+                "kind": "mass",
+                "amount": 100,
+                "unit": "g"
+              },
+              "nutrients": [
+                {
+                  "nutrient": {
+                    "id": "fitdata:energy_intake",
+                    "version": "1"
+                  },
+                  "value": {
+                    "kind": "quantity",
+                    "comparator": "=",
+                    "value": "380.00",
+                    "unit": "kcal"
+                  },
+                  "method": "label"
+                },
+                {
+                  "nutrient": {
+                    "id": "fitdata:protein",
+                    "version": "1"
+                  },
+                  "value": {
+                    "kind": "quantity",
+                    "comparator": "=",
+                    "value": "12.5",
+                    "unit": "g"
+                  },
+                  "method": "label"
+                },
+                {
+                  "nutrient": {
+                    "id": "fitdata:carbohydrate",
+                    "version": "1"
+                  },
+                  "value": {
+                    "kind": "quantity",
+                    "comparator": "=",
+                    "value": 60,
+                    "unit": "g"
+                  },
+                  "method": "label"
+                },
+                {
+                  "nutrient": {
+                    "id": "fitdata:fat",
+                    "version": "1"
+                  },
+                  "value": {
+                    "kind": "quantity",
+                    "comparator": "=",
+                    "value": 8,
+                    "unit": "g"
+                  },
+                  "method": "label"
+                },
+                {
+                  "nutrient": {
+                    "id": "fitdata:fibre",
+                    "version": "1"
+                  },
+                  "value": {
+                    "kind": "quantity",
+                    "comparator": "=",
+                    "value": 9,
+                    "unit": "g"
+                  },
+                  "method": "label"
+                }
+              ]
+            }
+          ]
+        },
+        "compositionId": "as-sold",
+        "consumed": {
+          "kind": "mass",
+          "amount": 60,
+          "unit": "g"
+        },
+        "nutrition": {
+          "kind": "calculated",
+          "method": "fitdata:food_scaling@1",
+          "resolvedAmount": {
+            "kind": "mass",
+            "amount": 60,
+            "unit": "g"
+          },
+          "totals": [
+            {
+              "nutrient": {
+                "id": "fitdata:energy_intake",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 228,
+                "unit": "kcal"
+              },
+              "method": "calculated"
+            },
+            {
+              "nutrient": {
+                "id": "fitdata:protein",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 7.5,
+                "unit": "g"
+              },
+              "method": "calculated"
+            },
+            {
+              "nutrient": {
+                "id": "fitdata:carbohydrate",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 36,
+                "unit": "g"
+              },
+              "method": "calculated"
+            },
+            {
+              "nutrient": {
+                "id": "fitdata:fat",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 4.8,
+                "unit": "g"
+              },
+              "method": "calculated"
+            },
+            {
+              "nutrient": {
+                "id": "fitdata:fibre",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": 5.4,
+                "unit": "g"
+              },
+              "method": "calculated"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "demo:nutrition-goal",
+      "revision": 1,
+      "subject": "demo:athlete",
+      "recordedAt": "2026-11-01T10:00:00Z",
+      "provenance": {
+        "kind": "manual",
+        "source": {
+          "provider": "example"
+        }
+      },
+      "kind": "nutrition.goal",
+      "effectiveDate": "2026-11-01",
+      "timezone": "Europe/Madrid",
+      "targets": [
+        {
+          "metric": "fitdata:energy_intake",
+          "value": 2300,
+          "unit": "kcal"
+        },
+        {
+          "metric": "fitdata:protein",
+          "value": 130,
+          "unit": "g"
+        }
+      ]
+    }
+  ]
+}

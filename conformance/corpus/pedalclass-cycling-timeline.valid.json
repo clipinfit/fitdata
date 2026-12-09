@@ -1,0 +1,80 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "domainVersions": { "core": "0.1.0-beta.1", "fitness": "0.1.0-beta.1" },
+  "profiles": ["fitdata:core", "fitdata:fitness"],
+  "requiredProfiles": ["fitdata:profile.closed_graph"],
+  "references": "closed",
+  "records": [
+    {
+      "kind": "fitness.routine",
+      "id": "pedalclass:alpine-climb-45",
+      "version": "1",
+      "name": "Alpine Climb 45",
+      "sport": "fitdata:indoor_cycling",
+      "level": "fitdata:intermediate",
+      "intent": "train",
+      "qualities": ["fitdata:aerobic_threshold", "fitdata:muscular_endurance"],
+      "zones": {
+        "metric": "fitdata:heart_rate",
+        "unit": "%",
+        "basis": "fitdata:max_hr",
+        "zones": [
+          { "id": "z2", "label": "Endurance", "min": 65, "max": 75 },
+          { "id": "z3", "label": "Tempo", "min": 76, "max": 84 },
+          { "id": "z4", "label": "Threshold", "min": 85, "max": 92 }
+        ]
+      },
+      "structure": {
+        "kind": "timeline",
+        "durationSeconds": 1200,
+        "segments": [
+          {
+            "id": "seg-warm",
+            "startSeconds": 0,
+            "endSeconds": 300,
+            "label": "Spin Warmup",
+            "blockLabel": "Warmup",
+            "isBlockBoundary": true,
+            "targets": [
+              { "metric": "fitdata:heart_rate", "target": { "kind": "zone", "zoneId": "z2", "label": "Endurance" } },
+              { "metric": "fitdata:cadence", "target": { "kind": "range", "min": 85, "max": 95, "unit": "/min" } }
+            ]
+          },
+          {
+            "id": "seg-climb",
+            "startSeconds": 300,
+            "endSeconds": 1020,
+            "label": "Threshold Climb",
+            "blockLabel": "Main Climb",
+            "isBlockBoundary": true,
+            "intervalBoundary": "both",
+            "showCountdown": true,
+            "targets": [
+              { "metric": "fitdata:heart_rate", "target": { "kind": "ramp", "start": 76, "end": 90, "unit": "%", "basis": "fitdata:max_hr", "interpolation": "linear" } },
+              { "metric": "fitdata:power", "target": { "kind": "relative_range", "minFraction": 0.88, "maxFraction": 0.94, "basis": "fitdata:ftp" } }
+            ]
+          },
+          {
+            "id": "seg-cool",
+            "startSeconds": 1020,
+            "endSeconds": 1200,
+            "label": "Cooldown",
+            "blockLabel": "Cooldown",
+            "isBlockBoundary": true,
+            "targets": [
+              { "metric": "fitdata:heart_rate", "target": { "kind": "zone", "zoneId": "z2", "label": "Endurance" } }
+            ]
+          }
+        ],
+        "cues": [
+          { "atSeconds": 300, "endSeconds": 660, "segmentId": "seg-climb", "title": "Seated Climb", "posture": "seated", "resistance": "medium-heavy", "text": "Keep shoulders relaxed and pedal smooth circles." },
+          { "atSeconds": 660, "endSeconds": 1020, "segmentId": "seg-climb", "title": "Standing Surge", "posture": "standing", "resistance": "heavy", "text": "Rise out of the saddle and drive through the heels." }
+        ]
+      },
+      "extensions": {
+        "pedalclass:presentation": { "visualPreset": "editorial", "audioClipCount": 4 }
+      }
+    }
+  ]
+}

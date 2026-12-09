@@ -1,0 +1,133 @@
+---
+title: Fitness
+description: Fitness routines (step-based, block-based, and timed timelines), performed workouts, thresholds, programs, assignments, athlete profiles, targets, ramps, and load bases.
+---
+
+`@fitdata/fitness` defines portable fitness contracts independently of any application or database. It covers planned and performed workouts, strength and circuit blocks, timed indoor classes, wearable activities, multi-session programs, assignments, athlete profiles, and personal performance thresholds. Raw vitals, daily steps, and body composition stay in `@fitdata/core`, while sleep, physiological status periods, check-ins, and lab records stay in `@fitdata/health`.
+
+## Record kinds
+
+| Kind | Lifecycle | Required fitness fields | Optional fields |
+| --- | --- | --- | --- |
+| `fitness.routine` | `version` | `name`, namespaced `sport`, `structure` (`steps` or `timeline`) | `description`, `scheduled` |
+| `fitness.workout` | `revision` | Namespaced `sport`, `interval` | `name`, `movingSeconds`, `routine`, `status`, `metrics`, `steps`, `sessionRpe` |
+| `fitness.threshold` | `revision` | `metric`, `quantity`, `effectiveAt`, `method` (`tested` or `estimated`) | `basis`, `exercise` |
+| `fitness.program` | `version` | `name` | `description`, `sport`, `disciplines`, `level`, `goal`, `qualities`, `routines`, `phases`, `recurrence`, `progression` |
+| `fitness.assignment` | `revision` | `routine` (definition reference), `status` (`pending`, `started`, `completed`, `archived`, `cancelled`) | `program`, `eligibleDate`, `scheduled`, `reason`, `workout`, `overrideStructure` |
+| `fitness.profile` | `revision` | None | `primaryGoal`, `experienceLevel`, `preferredSessionDurationMinutes`, `primarySetupKey`, `setups`, `preferredExercises`, `excludedExercises`, `limitations` |
+
+- **`fitness.workout`** unifies wearable activity summaries (`metrics`, `movingSeconds`) and structured exercise logs (`steps`). `movingSeconds` cannot exceed `interval.durationSeconds`.
+- **`fitness.routine`** unifies reusable class blueprints (no `subject`, no `scheduled`) and athlete-assigned sessions (optional `subject` and `scheduled`).
+
+## Routine structures
+
+A `fitness.routine` declares one of two execution layouts in `structure`:
+
+### Step-based (`structure.kind: "steps"`)
+
+Built for strength, mobility, and circuit training where duration follows execution pace:
+
+- `steps`: `1–1,000` ordered planned steps.
+- Each step has a local `id`, `exercise` (`{ id, name? }`), `1–20` metric `targets`, and optional `role`, `load`, `restSeconds`, and `side`.
+
+### Timeline-based (`structure.kind: "timeline"`)
+
+Built for indoor cycling classes, erg workouts, and timed audio sessions running on an elapsed clock:
+
+- `durationSeconds`: total class duration.
+- `segments`: ordered, non-overlapping windows with `id`, `startSeconds`, `endSeconds`, `1–20` `targets`, and optional `label` and `role`.
+- `cues` (optional): timed cues with `atSeconds` and at least one of `posture`, `resistance`, or `text`.
+
+Presentation concerns (music playlists, video overlays, player themes) stay outside FitData or under namespaced `extensions`.
+
+```json
+{
+  "kind": "fitness.routine",
+  "id": "example:five-minute-climb",
+  "version": "1",
+  "sport": "fitdata:indoor_cycling",
+  "name": "Five-minute climb",
+  "structure": {
+    "kind": "timeline",
+    "durationSeconds": 300,
+    "segments": [
+      {
+        "id": "climb",
+        "startSeconds": 0,
+        "endSeconds": 300,
+        "targets": [
+          {
+            "metric": "fitdata:power",
+            "target": {
+              "kind": "ramp",
+              "basis": "fitdata:ftp",
+              "unit": "%",
+              "start": 70,
+              "end": 85,
+              "interpolation": "linear"
+            }
+          },
+          {
+            "metric": "fitdata:cadence",
+            "target": {
+              "kind": "range",
+              "unit": "/min",
+              "min": 75,
+              "max": 85
+            }
+          }
+        ]
+      }
+    ],
+    "cues": [
+      { "atSeconds": 0, "posture": "seated", "text": "Start seated." },
+      { "atSeconds": 180, "posture": "standing", "text": "Stand for the final two minutes." }
+    ]
+  }
+}
+```
+
+## Performed steps and results
+
+Performed steps inside `fitness.workout` carry local `id`, `exercise`, tagged `result`, and optional `plannedStepId`, `role`, and `side`.
+
+- `completed` or `partial` results carry `1–20` metric amounts plus optional `load` and `rpe` (`0–10`).
+- `skipped` results require a `reason`.
+- Setting `plannedStepId` requires a `routine` reference (`{ id, version }`) on the workout, and document validation verifies that `plannedStepId` exists in that routine version's steps or segments.
+
+## Targets and loads
+
+Every target pairs a namespaced `metric` with a tagged `target`:
+
+| Target `kind` | Fields and rules |
+| --- | --- |
+| `exact` | Quantity `value` and `unit` |
+| `range` | `min`, `max`, and `unit`; `min <= max` |
+| `relative` | Non-negative `fraction` plus `basis` code (e.g. `fitdata:ftp`), pinned `threshold` reference, or both |
+| `ramp` | `start`, `end`, `unit`, optional `interpolation` (`linear` or `step`), plus optional `basis` or pinned `threshold` (relative ramps require `%` or `1`) |
+
+Using a `basis` code without a pinned `threshold` lets one routine be shared across athletes and resolved dynamically against each athlete's active `fitness.threshold`. When a `threshold` reference is pinned, its metric must match the target metric.
+
+Loads separate magnitude from mechanical meaning:
+
+| `basis` | Meaning | Allowed units |
+| --- | --- | --- |
+| `external_total` | Total external load | `kg`, `[lb_av]` |
+| `external_per_hand` | External load per hand | `kg`, `[lb_av]` |
+| `added` | Load added to bodyweight | `kg`, `[lb_av]` |
+| `assisted` | Positive assistance magnitude | `kg`, `[lb_av]` |
+| `bodyweight_fraction` | Fraction of bodyweight | `1` |
+
+## Validation entry points
+
+```ts
+import { validateFitnessRecord, type Workout } from "@fitdata/fitness";
+
+const result = validateFitnessRecord(input);
+if (result.ok && result.value.kind === "fitness.workout") {
+  const workout: Workout = result.value;
+  console.log(workout.sport, result.issues);
+}
+```
+
+`validateFitnessRecord` checks local structure, quantities, loads, ramps, segment windows, cues, local step IDs, and scheduled timezones. Run `validateDocument` from `fitdata` to verify cross-record routine and threshold references.

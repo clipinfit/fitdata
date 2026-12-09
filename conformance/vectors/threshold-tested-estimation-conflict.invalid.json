@@ -1,0 +1,17 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "fitness.threshold",
+      "id": "vec:thr-bad",
+      "revision": 1,
+      "metric": "fitdata:power",
+      "quantity": { "value": 250, "unit": "W" },
+      "effectiveAt": "2026-11-01T08:00:00Z",
+      "method": "tested",
+      "estimationFormula": "fitdata:epley"
+    }
+  ]
+}

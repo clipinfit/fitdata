@@ -1,0 +1,47 @@
+---
+title: Vitals & Body
+description: How heart rate, HRV, blood pressure, body composition, and other physiological metrics use core measurement, series, and summary records.
+---
+
+Vitals and body metrics do not need their own record kind. A resting heart rate, a blood pressure reading, and a body mass weigh-in all have the same shape: a metric, a time, and a value. FitData records them with the domain-neutral [core records](/docs/spec/core):
+
+| Need | Record | Example |
+| --- | --- | --- |
+| One reading | `core.measurement` | Morning resting heart rate, a blood pressure cuff reading, a weigh-in |
+| A sampled stream | `core.series` | Overnight heart rate or SpO₂ at a fixed sample period |
+| A daily or interval rollup | `core.summary` | Daily mean HRV, minimum overnight SpO₂ |
+
+## Health metrics
+
+The core metric registry validates units and bounds for these codes:
+
+| Group | Metrics |
+| --- | --- |
+| Heart | `fitdata:heart_rate`, `fitdata:heart_rate_resting`, `fitdata:heart_rate_mean`, `fitdata:heart_rate_min`, `fitdata:heart_rate_max`, `fitdata:heart_rate_walking_mean`, `fitdata:heart_rate_recovery_1min` |
+| Heart rate variability | `fitdata:hrv_sdnn`, `fitdata:hrv_rmssd` |
+| Blood pressure and perfusion | `fitdata:blood_pressure_systolic`, `fitdata:blood_pressure_diastolic`, `fitdata:peripheral_perfusion_index` |
+| Respiratory | `fitdata:oxygen_saturation`, `fitdata:respiratory_rate`, `fitdata:breathing_disturbances`, `fitdata:forced_vital_capacity`, `fitdata:fev1`, `fitdata:peak_expiratory_flow` |
+| Blood | `fitdata:blood_glucose`, `fitdata:blood_alcohol` |
+| Body composition | `fitdata:height`, `fitdata:body_mass`, `fitdata:body_fat`, `fitdata:body_fat_mass`, `fitdata:lean_body_mass`, `fitdata:skeletal_muscle_mass`, `fitdata:bmi` |
+| Temperature | `fitdata:body_temperature`, `fitdata:skin_temperature` |
+| Circumferences | `fitdata:waist_circumference`, `fitdata:hip_circumference`, `fitdata:chest_circumference`, `fitdata:bicep_circumference`, `fitdata:thigh_circumference`, `fitdata:calf_circumference`, `fitdata:neck_circumference` |
+| Fitness | `fitdata:vo2_max`, `fitdata:six_minute_walk_distance` |
+
+Circumference measurements can set `laterality` (`left`, `right`, `bilateral`).
+
+## Example
+
+```json
+{
+  "kind": "core.measurement",
+  "id": "example:bp-2026-11-01",
+  "revision": 1,
+  "metric": "fitdata:blood_pressure_systolic",
+  "time": { "kind": "instant", "at": "2026-11-01T07:30:00Z" },
+  "value": { "kind": "quantity", "value": 118, "unit": "mm[Hg]" }
+}
+```
+
+## Finger-stick glucose versus lab glucose
+
+`fitdata:blood_glucose` on a `core.measurement` fits a glucometer or CGM reading. A glucose value from a laboratory report belongs in a [`health.lab_result`](/docs/spec/health/lab), which keeps the source text, the LOINC-mapped test definition, the specimen, and the laboratory's own reference range.

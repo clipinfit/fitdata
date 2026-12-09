@@ -1,0 +1,28 @@
+[
+  {
+    "provider": "garmin",
+    "dataSourceId": "source-watch-1",
+    "seriesType": "heart_rate",
+    "point": {
+      "timestamp": 1793518200000,
+      "value": 110,
+      "resolution": "raw"
+    }
+  },
+  {
+    "provider": "garmin",
+    "dataSourceId": "source-watch-1",
+    "seriesType": "heart_rate",
+    "point": {
+      "timestamp": 1793521800000,
+      "value": 106,
+      "resolution": "rollup",
+      "bucketMinutes": 15,
+      "avg": 106,
+      "min": 80,
+      "max": 140,
+      "last": 99,
+      "count": 30
+    }
+  }
+]

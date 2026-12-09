@@ -1,0 +1,66 @@
+{
+  "name": "@fitdata/health",
+  "version": "0.1.0-beta.1",
+  "description": "FitData health records: sleep, status periods, check-ins, and laboratory biomarkers, tests, specimens, results, and reports with a LOINC-mapped canonical lab registry",
+  "license": "Apache-2.0",
+  "author": "CLIPIN FIT",
+  "keywords": [
+    "fitdata",
+    "health",
+    "sleep",
+    "biomarkers",
+    "loinc",
+    "lab-results",
+    "json-schema"
+  ],
+  "homepage": "https://fitdata.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clipinfit/fitdata.git",
+    "directory": "packages/health"
+  },
+  "bugs": {
+    "url": "https://github.com/clipinfit/fitdata/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md",
+    "SPEC.md",
+    "LICENSE",
+    "NOTICE",
+    "LOINC_short_license.txt"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema.json": "./schemas/health.schema.json",
+    "./lab-registry": {
+      "types": "./dist/lab-registry.d.ts",
+      "import": "./dist/lab-registry.js"
+    },
+    "./lab-registry.json": "./dist/lab-registry/data.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.7",
+    "@fitdata/core": "0.1.0-beta.1"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "biome check src tests package.json tsconfig.json tsconfig.build.json",
+    "schema": "tsx ../../tools/domain-schemas.ts health",
+    "schema:check": "tsx ../../tools/domain-schemas.ts health --check"
+  }
+}

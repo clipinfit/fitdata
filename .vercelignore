@@ -1,0 +1,8 @@
+.local/
+.turbo/
+dist/
+coverage/
+.next/
+.source/
+*.tsbuildinfo
+apps/web/public/schemas/

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 56" fill="none">
+  <g transform="translate(0 0) scale(0.875)">
+    <path fill="#059669" d="M32 8L56 32L50 38L32 20L25 27L19 21Z M32 56L8 32L14 26L32 44L39 37L45 43Z"/>
+  </g>
+  <text x="60" y="38.5" fill="#0A0A0A" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="600" letter-spacing="-0.03em">FitData</text>
+</svg>

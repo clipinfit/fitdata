@@ -1,0 +1,126 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "subject": "corpus:athlete-2",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "health.status",
+      "id": "corpus:cycle-1",
+      "revision": 1,
+      "statusType": "fitdata:menstrual_phase",
+      "start": {
+        "kind": "date",
+        "date": "2026-11-01"
+      },
+      "certainty": "observed",
+      "phase": "fitdata:follicular",
+      "cycleDay": 6,
+      "cycleLengthDays": 28,
+      "periodLengthDays": 5
+    },
+    {
+      "kind": "nutrition.intake",
+      "id": "corpus:lunch-1",
+      "revision": 1,
+      "time": {
+        "kind": "instant",
+        "at": "2026-11-06T13:00:00Z"
+      },
+      "intake": {
+        "kind": "nutrients",
+        "name": "Lentil pasta bowl",
+        "totals": [
+          {
+            "nutrient": {
+              "id": "fitdata:energy_intake",
+              "version": "1"
+            },
+            "value": {
+              "kind": "quantity",
+              "comparator": "=",
+              "value": 540,
+              "unit": "kcal"
+            },
+            "method": "estimated"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "health.checkin",
+      "id": "corpus:readiness-1",
+      "revision": 1,
+      "category": "fitdata:readiness",
+      "time": {
+        "kind": "date",
+        "date": "2026-11-06",
+        "timezone": "Europe/Madrid"
+      },
+      "instrument": {
+        "id": "clipin:readiness_v1",
+        "version": "1"
+      },
+      "responses": [
+        {
+          "item": "fitdata:sleep_quality",
+          "value": {
+            "kind": "scale",
+            "value": 4,
+            "min": 1,
+            "max": 5,
+            "higherIsBetter": true
+          }
+        },
+        {
+          "item": "fitdata:energy",
+          "value": {
+            "kind": "scale",
+            "value": 4,
+            "min": 1,
+            "max": 5,
+            "higherIsBetter": true
+          }
+        }
+      ],
+      "score": {
+        "value": 4.0,
+        "min": 1,
+        "max": 5,
+        "answeredCount": 2
+      }
+    },
+    {
+      "kind": "health.checkin",
+      "id": "corpus:gut-1",
+      "revision": 1,
+      "category": "fitdata:gut_symptom",
+      "time": {
+        "kind": "instant",
+        "at": "2026-11-06T14:30:00Z"
+      },
+      "responses": [
+        {
+          "item": "fitdata:bloating",
+          "value": {
+            "kind": "scale",
+            "value": 2,
+            "min": 1,
+            "max": 5,
+            "higherIsBetter": false
+          },
+          "durationSeconds": 2400
+        }
+      ],
+      "links": [
+        {
+          "relation": "triggered_by",
+          "target": {
+            "id": "corpus:lunch-1",
+            "revision": 1
+          }
+        }
+      ]
+    }
+  ]
+}

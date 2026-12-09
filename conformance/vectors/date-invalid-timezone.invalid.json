@@ -1,0 +1,19 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "core.measurement",
+      "id": "m-bad-tz",
+      "revision": 1,
+      "metric": "fitdata:body_mass",
+      "time": {
+        "kind": "date",
+        "date": "2026-11-01",
+        "timezone": "Mars/Olympus_Mons"
+      },
+      "value": { "kind": "quantity", "value": "70.50", "unit": "kg" }
+    }
+  ]
+}

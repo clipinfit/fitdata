@@ -1,0 +1,45 @@
+---
+title: Calculations & Unit Conversion
+description: Reviewed UCUM unit conversions, nutrient scaling, and immutable food intake snapshot calculations.
+---
+
+FitData provides pure, deterministic calculation helpers that never guess missing values, assume density, or make network requests.
+
+## Unit conversion (`convertQuantity`)
+
+Exported from both `@fitdata/core` and `fitdata`:
+
+```ts
+import { convertQuantity } from "@fitdata/core";
+
+const result = convertQuantity({
+  value: 150,
+  from: "[lb_av]",
+  to: "kg",
+});
+// { ok: true, value: { value: 68.0388555, unit: "kg" }, method: "fitdata:unit_conversion@1" }
+```
+
+- Covers reviewed mass, volume, energy, length, time, and temperature UCUM codes.
+- Fails explicitly for unknown codes, ambiguous non-UCUM spellings (`oz`, `cup`), or cross-dimension requests (mass ↔ volume).
+- Uses IEEE-754 floating-point arithmetic; retain original source quantities beside derived values.
+
+## Food intake snapshots (`createFoodIntake`)
+
+Exported from `@fitdata/nutrition` and `@fitdata/nutrition/calculations`:
+
+```ts
+import { createFoodIntake } from "@fitdata/nutrition";
+
+const scaled = createFoodIntake({
+  food: yogurtFood,
+  compositionId: "as-sold",
+  consumed: { kind: "serving", servingId: "small-pot", amount: 1.5 },
+});
+```
+
+`createFoodIntake` validates the food and serving references, resolves serving equivalents, applies `composition.massVolumeEquivalent` only when mass/volume dimensions differ, scales each quantitative nutrient with method `fitdata:food_scaling@1`, preserves comparators and absent values unchanged, and embeds an immutable copy of the food definition snapshot.
+
+## Direct nutrient scaling (`scaleNutrients`)
+
+Exported from `fitdata` for scaling known nutrient totals between two positive portions sharing the same unit without inventing missing nutrients or inferring density.

@@ -1,0 +1,1530 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "profiles": [
+    "fitdata:core",
+    "fitdata:health"
+  ],
+  "producer": {
+    "name": "fitdata-examples",
+    "version": "0.1.0-beta.1"
+  },
+  "references": "closed",
+  "records": [
+    {
+      "kind": "health.lab_report",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:report-001",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "laboratory": {
+        "id": "example:laboratory",
+        "name": "Example laboratory"
+      },
+      "status": "final",
+      "specimens": [
+        {
+          "id": "example:specimen-blood",
+          "revision": 1
+        },
+        {
+          "id": "example:specimen-serum",
+          "revision": 1
+        },
+        {
+          "id": "example:specimen-urine",
+          "revision": 1
+        }
+      ],
+      "panels": [
+        {
+          "id": "blood-count",
+          "name": "Blood Count",
+          "results": [
+            {
+              "id": "example:hemoglobin",
+              "revision": 1
+            },
+            {
+              "id": "example:hematocrit",
+              "revision": 1
+            },
+            {
+              "id": "example:wbc",
+              "revision": 1
+            },
+            {
+              "id": "example:platelets",
+              "revision": 1
+            },
+            {
+              "id": "example:mcv",
+              "revision": 1
+            }
+          ]
+        },
+        {
+          "id": "lipids",
+          "name": "Lipids",
+          "results": [
+            {
+              "id": "example:cholesterol",
+              "revision": 1
+            },
+            {
+              "id": "example:hdl",
+              "revision": 1
+            },
+            {
+              "id": "example:ldl",
+              "revision": 1
+            },
+            {
+              "id": "example:triglycerides",
+              "revision": 1
+            }
+          ]
+        },
+        {
+          "id": "kidney",
+          "name": "Kidney",
+          "results": [
+            {
+              "id": "example:creatinine",
+              "revision": 1
+            },
+            {
+              "id": "example:urea",
+              "revision": 1
+            }
+          ]
+        },
+        {
+          "id": "liver",
+          "name": "Liver",
+          "results": [
+            {
+              "id": "example:alt",
+              "revision": 1
+            },
+            {
+              "id": "example:ast",
+              "revision": 1
+            }
+          ]
+        },
+        {
+          "id": "thyroid",
+          "name": "Thyroid",
+          "results": [
+            {
+              "id": "example:tsh",
+              "revision": 1
+            },
+            {
+              "id": "example:free-t4",
+              "revision": 1
+            }
+          ]
+        },
+        {
+          "id": "vitamins",
+          "name": "Vitamins",
+          "results": [
+            {
+              "id": "example:vitamin-d",
+              "revision": 1
+            },
+            {
+              "id": "example:vitamin-b12",
+              "revision": 1
+            },
+            {
+              "id": "example:folate",
+              "revision": 1
+            }
+          ]
+        },
+        {
+          "id": "inflammation",
+          "name": "Inflammation",
+          "results": [
+            {
+              "id": "example:crp",
+              "revision": 1
+            }
+          ]
+        },
+        {
+          "id": "urinalysis",
+          "name": "Urinalysis",
+          "results": [
+            {
+              "id": "example:urine-glucose",
+              "revision": 1
+            },
+            {
+              "id": "example:urine-protein",
+              "revision": 1
+            },
+            {
+              "id": "example:urine-ph",
+              "revision": 1
+            }
+          ]
+        }
+      ],
+      "issued": {
+        "kind": "instant",
+        "at": "2026-11-01T12:00:00Z"
+      },
+      "results": [
+        {
+          "id": "example:hemoglobin",
+          "revision": 1
+        },
+        {
+          "id": "example:hematocrit",
+          "revision": 1
+        },
+        {
+          "id": "example:wbc",
+          "revision": 1
+        },
+        {
+          "id": "example:platelets",
+          "revision": 1
+        },
+        {
+          "id": "example:mcv",
+          "revision": 1
+        },
+        {
+          "id": "example:cholesterol",
+          "revision": 1
+        },
+        {
+          "id": "example:hdl",
+          "revision": 1
+        },
+        {
+          "id": "example:ldl",
+          "revision": 1
+        },
+        {
+          "id": "example:triglycerides",
+          "revision": 1
+        },
+        {
+          "id": "example:creatinine",
+          "revision": 1
+        },
+        {
+          "id": "example:urea",
+          "revision": 1
+        },
+        {
+          "id": "example:alt",
+          "revision": 1
+        },
+        {
+          "id": "example:ast",
+          "revision": 1
+        },
+        {
+          "id": "example:tsh",
+          "revision": 1
+        },
+        {
+          "id": "example:free-t4",
+          "revision": 1
+        },
+        {
+          "id": "example:vitamin-d",
+          "revision": 1
+        },
+        {
+          "id": "example:vitamin-b12",
+          "revision": 1
+        },
+        {
+          "id": "example:folate",
+          "revision": 1
+        },
+        {
+          "id": "example:crp",
+          "revision": 1
+        },
+        {
+          "id": "example:urine-glucose",
+          "revision": 1
+        },
+        {
+          "id": "example:urine-protein",
+          "revision": 1
+        },
+        {
+          "id": "example:urine-ph",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "kind": "health.specimen",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:specimen-blood",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "type": {
+        "system": "urn:fitdata:specimen-type",
+        "code": "blood",
+        "display": "EDTA blood"
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      }
+    },
+    {
+      "kind": "health.specimen",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:specimen-serum",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "type": {
+        "system": "urn:fitdata:specimen-type",
+        "code": "serum",
+        "display": "Serum"
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      }
+    },
+    {
+      "kind": "health.specimen",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:specimen-urine",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "type": {
+        "system": "urn:fitdata:specimen-type",
+        "code": "urine",
+        "display": "Urine"
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:hemoglobin",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:hemoglobin_blood_mass",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-blood",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Hemoglobin, blood, mass concentration",
+        "value": "14.8",
+        "unit": "g/dL",
+        "reference": "12.5–17.2"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "g/dL",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "12.5",
+          "high": "17.2"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "14.8",
+        "unit": "g/dL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:hematocrit",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:hematocrit_blood_volume_fraction_automated",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-blood",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Hematocrit, blood, volume fraction, automated count",
+        "value": "44.0",
+        "unit": "%",
+        "reference": "38–52"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "%",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "38",
+          "high": "52"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "44.0",
+        "unit": "%"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:wbc",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:leukocytes_blood_number_automated",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-blood",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "White blood cells, blood, number concentration, automated count",
+        "value": "5.7",
+        "unit": "10*3/uL",
+        "reference": "4.0–10.5"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "10*3/uL",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "4.0",
+          "high": "10.5"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "5.7",
+        "unit": "10*3/uL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:platelets",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:platelets_blood_number_automated",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-blood",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Platelets, blood, number concentration, automated count",
+        "value": "235",
+        "unit": "10*3/uL",
+        "reference": "145–410"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "10*3/uL",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "145",
+          "high": "410"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "235",
+        "unit": "10*3/uL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:mcv",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:mean_corpuscular_volume_erythrocytes_mean_entity_volume_automated",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-blood",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Mean corpuscular volume, red blood cells, mean cell volume, automated count",
+        "value": "88",
+        "unit": "fL",
+        "reference": "80–100"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "fL",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "80",
+          "high": "100"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "88",
+        "unit": "fL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:cholesterol",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:cholesterol_total_serum_plasma_mass",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Total cholesterol, serum/plasma, mass concentration",
+        "value": "172",
+        "unit": "mg/dL",
+        "reference": "<200"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "mg/dL",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "high": "200",
+          "highInclusive": false
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "172",
+        "unit": "mg/dL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:hdl",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:hdl_cholesterol_serum_plasma_mass",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "HDL cholesterol, serum/plasma, mass concentration",
+        "value": "52",
+        "unit": "mg/dL",
+        "reference": ">40"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "mg/dL",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "40",
+          "lowInclusive": false
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "52",
+        "unit": "mg/dL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:ldl",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:ldl_cholesterol_serum_plasma_mass_calculated",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "LDL cholesterol, serum/plasma, mass concentration, calculated",
+        "value": "94",
+        "unit": "mg/dL"
+      },
+      "referenceRanges": [],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "94",
+        "unit": "mg/dL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:triglycerides",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:triglycerides_serum_plasma_mass",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Triglycerides, serum/plasma, mass concentration",
+        "value": "128",
+        "unit": "mg/dL",
+        "reference": "<150"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "mg/dL",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "high": "150",
+          "highInclusive": false
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "128",
+        "unit": "mg/dL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:creatinine",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:creatinine_serum_plasma_mass",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Serum/plasma creatinine, mass concentration",
+        "value": "0.98",
+        "unit": "mg/dL",
+        "reference": "0.65–1.25"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "mg/dL",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "0.65",
+          "high": "1.25"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "0.98",
+        "unit": "mg/dL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:urea",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:urea_serum_plasma_mass",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Urea, serum/plasma, mass concentration",
+        "value": "31",
+        "unit": "mg/dL",
+        "reference": "18–48"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "mg/dL",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "18",
+          "high": "48"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "31",
+        "unit": "mg/dL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:alt",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:alanine_aminotransferase_serum_plasma_catalytic",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Alanine aminotransferase, serum/plasma, catalytic concentration",
+        "value": "24",
+        "unit": "U/L",
+        "reference": "8–45"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "U/L",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "8",
+          "high": "45"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "24",
+        "unit": "U/L"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:ast",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:aspartate_aminotransferase_serum_plasma_catalytic",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Aspartate aminotransferase, serum/plasma, catalytic concentration",
+        "value": "21",
+        "unit": "U/L",
+        "reference": "<35"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "U/L",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "high": "35",
+          "highInclusive": false
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "21",
+        "unit": "U/L"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:tsh",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:thyrotropin_serum_plasma_arbitrary",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Thyrotropin, serum/plasma, arbitrary concentration",
+        "value": "1.7",
+        "unit": "m[IU]/L",
+        "reference": "0.4–4.5"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "m[IU]/L",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "0.4",
+          "high": "4.5"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "1.7",
+        "unit": "m[IU]/L"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:free-t4",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:thyroxine_free_serum_plasma_substance",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Free thyroxine, serum/plasma, molar concentration",
+        "value": "15.2",
+        "unit": "pmol/L",
+        "reference": "10–22"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "pmol/L",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "10",
+          "high": "22"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "15.2",
+        "unit": "pmol/L"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:vitamin-d",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:vitamin_d_25_hydroxy_total_serum_plasma_mass",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "25-hydroxyvitamin D total (D2 + D3), serum/plasma, mass concentration",
+        "value": "32",
+        "unit": "ng/mL",
+        "reference": "25–95"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "ng/mL",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "25",
+          "high": "95"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "32",
+        "unit": "ng/mL"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:vitamin-b12",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:vitamin_b12_serum_plasma_mass",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "cancelled",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Vitamin B12 (cobalamins), serum/plasma, mass concentration",
+        "value": "Not performed: insufficient sample",
+        "unit": "pg/mL"
+      },
+      "referenceRanges": [],
+      "value": {
+        "kind": "absent",
+        "reason": "fitdata:insufficient_sample"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:folate",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:folate_serum_plasma_mass",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Folate, serum/plasma, mass concentration",
+        "value": "",
+        "unit": "ng/mL"
+      },
+      "referenceRanges": [],
+      "value": {
+        "kind": "absent",
+        "reason": "fitdata:not_reported"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:crp",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "identified",
+        "definition": {
+          "id": "fitdata:crp_serum_plasma_mass",
+          "version": "1"
+        }
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-serum",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Serum/plasma CRP, mass concentration",
+        "value": "<0.10",
+        "unit": "mg/L",
+        "reference": "<5"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "mg/L",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "high": "5",
+          "highInclusive": false
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "<",
+        "value": "0.10",
+        "unit": "mg/L"
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:urine-glucose",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "unresolved",
+        "label": "Glucose, urine dipstick"
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-urine",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Glucose, urine dipstick",
+        "value": "Negative",
+        "reference": "Negative"
+      },
+      "referenceRanges": [
+        {
+          "kind": "text",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "text": "Negative"
+        }
+      ],
+      "value": {
+        "kind": "category",
+        "coding": {
+          "system": "urn:fitdata:qualitative-result",
+          "code": "negative",
+          "display": "Negative"
+        }
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:urine-protein",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "unresolved",
+        "label": "Protein, urine dipstick"
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-urine",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "Protein, urine dipstick",
+        "value": "Negative",
+        "reference": "Negative"
+      },
+      "referenceRanges": [
+        {
+          "kind": "text",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "text": "Negative"
+        }
+      ],
+      "value": {
+        "kind": "category",
+        "coding": {
+          "system": "urn:fitdata:qualitative-result",
+          "code": "negative",
+          "display": "Negative"
+        }
+      }
+    },
+    {
+      "kind": "health.lab_result",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:urine-ph",
+      "revision": 1,
+      "subject": "example:person",
+      "source": {
+        "system": "example:laboratory",
+        "id": "report-001",
+        "version": "source-copy-1"
+      },
+      "test": {
+        "kind": "unresolved",
+        "label": "pH, urine"
+      },
+      "collected": {
+        "kind": "instant",
+        "at": "2026-11-01T08:00:00+01:00"
+      },
+      "specimen": {
+        "id": "example:specimen-urine",
+        "revision": 1
+      },
+      "status": "final",
+      "review": "unreviewed",
+      "raw": {
+        "label": "pH, urine",
+        "value": "6.5",
+        "unit": "[pH]",
+        "reference": "5.0–8.0"
+      },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": {
+            "system": "example:laboratory",
+            "id": "report-001",
+            "version": "source-copy-1"
+          },
+          "unit": "[pH]",
+          "applicability": "Invented laboratory reference for a synthetic format example.",
+          "low": "5.0",
+          "high": "8.0"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "comparator": "=",
+        "value": "6.5",
+        "unit": "[pH]"
+      }
+    }
+  ]
+}

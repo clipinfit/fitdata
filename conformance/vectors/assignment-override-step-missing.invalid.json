@@ -1,0 +1,72 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "fitness.routine",
+      "id": "demo:rt-base",
+      "version": "1",
+      "name": "Base",
+      "sport": "fitdata:strength",
+      "structure": {
+        "kind": "steps",
+        "steps": [
+          {
+            "id": "base-step",
+            "exercise": { "opaque": "Back Squat" },
+            "targets": [
+              {
+                "metric": "fitdata:repetitions",
+                "target": { "kind": "exact", "value": 5, "unit": "1" }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "fitness.assignment",
+      "id": "demo:asg-override",
+      "revision": 1,
+      "routine": { "id": "demo:rt-base", "version": "1" },
+      "status": "completed",
+      "overrideStructure": {
+        "kind": "steps",
+        "steps": [
+          {
+            "id": "override-step",
+            "exercise": { "opaque": "Front Squat" },
+            "targets": [
+              {
+                "metric": "fitdata:repetitions",
+                "target": { "kind": "exact", "value": 8, "unit": "1" }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "kind": "fitness.workout",
+      "id": "demo:wk-bad-step",
+      "revision": 1,
+      "routine": { "id": "demo:rt-base", "version": "1" },
+      "assignment": { "id": "demo:asg-override", "revision": 1 },
+      "sport": "fitdata:strength",
+      "interval": { "start": "2026-11-01T08:00:00Z", "durationSeconds": 1800 },
+      "status": "completed",
+      "steps": [
+        {
+          "id": "s-1",
+          "plannedStepId": "base-step",
+          "exercise": { "opaque": "Back Squat" },
+          "result": {
+            "kind": "completed",
+            "metrics": [{ "metric": "fitdata:repetitions", "value": 5, "unit": "1" }]
+          }
+        }
+      ]
+    }
+  ]
+}

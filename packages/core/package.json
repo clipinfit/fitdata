@@ -1,0 +1,59 @@
+{
+  "name": "@fitdata/core",
+  "version": "0.1.0-beta.1",
+  "description": "Shared primitives, UCUM unit conversions, envelopes, and core records for the FitData specification",
+  "license": "Apache-2.0",
+  "author": "CLIPIN FIT",
+  "keywords": [
+    "fitdata",
+    "health-data",
+    "fitness-data",
+    "nutrition-data",
+    "ucum",
+    "json-schema",
+    "open-spec"
+  ],
+  "homepage": "https://fitdata.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clipinfit/fitdata.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/clipinfit/fitdata/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md",
+    "SPEC.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema.json": "./schemas/core.schema.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "biome check src tests package.json tsconfig.json tsconfig.build.json",
+    "schema": "tsx ../../tools/domain-schemas.ts core",
+    "schema:check": "tsx ../../tools/domain-schemas.ts core --check"
+  }
+}

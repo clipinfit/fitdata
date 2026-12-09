@@ -1,0 +1,263 @@
+{
+  "kind": "nutrition.intake",
+  "schemaVersion": "0.1.0-beta.1",
+  "revision": 1,
+  "subject": "example:person",
+  "time": {
+    "kind": "instant",
+    "at": "2026-11-01T08:30:00+01:00"
+  },
+  "recordedAt": "2026-11-01T08:35:00+01:00",
+  "source": {
+    "system": "example:diary",
+    "id": "breakfast-1"
+  },
+  "id": "example:intake-yogurt",
+  "intake": {
+    "kind": "food",
+    "snapshot": {
+      "kind": "nutrition.food",
+      "schemaVersion": "0.1.0-beta.1",
+      "id": "example:yogurt",
+      "version": "1",
+      "names": [
+        {
+          "language": "en",
+          "text": "Example plain yogurt"
+        }
+      ],
+      "foodType": "branded",
+      "brand": "Example",
+      "identifiers": [
+        {
+          "system": "example:barcode",
+          "code": "synthetic-001"
+        }
+      ],
+      "sources": [
+        {
+          "system": "example:catalogue",
+          "id": "yogurt-1",
+          "version": "1"
+        }
+      ],
+      "servings": [
+        {
+          "id": "small-pot",
+          "names": [
+            {
+              "language": "en",
+              "text": "Small pot"
+            }
+          ],
+          "amount": 1,
+          "compositionIds": [
+            "as-sold"
+          ],
+          "equivalent": {
+            "kind": "mass",
+            "amount": 125,
+            "unit": "g"
+          }
+        },
+        {
+          "id": "large-pot",
+          "names": [
+            {
+              "language": "en",
+              "text": "Large pot"
+            }
+          ],
+          "amount": 1,
+          "compositionIds": [
+            "as-sold"
+          ],
+          "equivalent": {
+            "kind": "mass",
+            "amount": 200,
+            "unit": "g"
+          }
+        },
+        {
+          "id": "spoonful",
+          "names": [
+            {
+              "language": "en",
+              "text": "Spoonful"
+            }
+          ],
+          "amount": 2,
+          "compositionIds": [
+            "as-sold"
+          ],
+          "equivalent": {
+            "kind": "mass",
+            "amount": 30,
+            "unit": "g"
+          }
+        }
+      ],
+      "compositions": [
+        {
+          "id": "as-sold",
+          "state": "as_sold",
+          "basis": {
+            "kind": "mass",
+            "amount": 100,
+            "unit": "g"
+          },
+          "nutrients": [
+            {
+              "nutrient": {
+                "id": "example:energy",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": "60",
+                "unit": "kcal"
+              },
+              "method": "label"
+            },
+            {
+              "nutrient": {
+                "id": "example:protein",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": "10",
+                "unit": "g"
+              },
+              "method": "label"
+            },
+            {
+              "nutrient": {
+                "id": "example:calcium",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "=",
+                "value": "120",
+                "unit": "mg"
+              },
+              "method": "label"
+            },
+            {
+              "nutrient": {
+                "id": "example:salt",
+                "version": "1"
+              },
+              "value": {
+                "kind": "quantity",
+                "comparator": "<",
+                "value": "0.1",
+                "unit": "g"
+              },
+              "method": "label"
+            },
+            {
+              "nutrient": {
+                "id": "example:fibre",
+                "version": "1"
+              },
+              "value": {
+                "kind": "absent",
+                "reason": "fitdata:not_reported"
+              },
+              "method": "label"
+            }
+          ]
+        }
+      ]
+    },
+    "compositionId": "as-sold",
+    "consumed": {
+      "kind": "serving",
+      "amount": 1.5,
+      "servingId": "small-pot"
+    },
+    "nutrition": {
+      "kind": "calculated",
+      "method": "fitdata:food_scaling@1",
+      "resolvedAmount": {
+        "kind": "mass",
+        "amount": 187.5,
+        "unit": "g"
+      },
+      "totals": [
+        {
+          "nutrient": {
+            "id": "example:energy",
+            "version": "1"
+          },
+          "value": {
+            "kind": "quantity",
+            "comparator": "=",
+            "value": 112.5,
+            "unit": "kcal"
+          },
+          "method": "calculated"
+        },
+        {
+          "nutrient": {
+            "id": "example:protein",
+            "version": "1"
+          },
+          "value": {
+            "kind": "quantity",
+            "comparator": "=",
+            "value": 18.75,
+            "unit": "g"
+          },
+          "method": "calculated"
+        },
+        {
+          "nutrient": {
+            "id": "example:calcium",
+            "version": "1"
+          },
+          "value": {
+            "kind": "quantity",
+            "comparator": "=",
+            "value": 225,
+            "unit": "mg"
+          },
+          "method": "calculated"
+        },
+        {
+          "nutrient": {
+            "id": "example:salt",
+            "version": "1"
+          },
+          "value": {
+            "kind": "quantity",
+            "comparator": "<",
+            "value": 0.1875,
+            "unit": "g"
+          },
+          "method": "calculated"
+        },
+        {
+          "nutrient": {
+            "id": "example:fibre",
+            "version": "1"
+          },
+          "value": {
+            "kind": "absent",
+            "reason": "fitdata:not_reported"
+          },
+          "method": "label"
+        }
+      ]
+    }
+  },
+  "capture": {
+    "method": "fitdata:manual",
+    "evidence": [],
+    "review": "confirmed"
+  }
+}

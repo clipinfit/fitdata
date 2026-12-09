@@ -1,0 +1,67 @@
+---
+title: Status & Check-ins
+description: health.status periods for injury, illness, cycle phase, and pregnancy, and health.checkin answer sets for readiness and symptoms.
+---
+
+Two record kinds capture state that a sensor cannot measure directly. Both use the `revision` lifecycle.
+
+## `health.status`
+
+A physiological state that holds over a period.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `statusType` | Yes | Namespaced code: `fitdata:injury`, `fitdata:illness`, `fitdata:menstrual_phase`, `fitdata:pregnancy` |
+| `start` | Yes | Time variant (`instant`, `interval`, or `date`) |
+| `end` | No | Omit for an ongoing state |
+| `certainty` | No | `observed`, `inferred`, or `predicted` |
+| `phase` | No | Sub-state code, such as `fitdata:follicular` |
+| `severity` | No | 0–10 |
+| `bodySite` | No | Body site code for an injury |
+| `cycleDay`, `cycleLengthDays`, `periodLengthDays` | No | Menstrual cycle position and lengths |
+| `fertileWindowStartDay`, `fertileWindowLengthDays` | No | Fertile window within the cycle |
+| `dueDate` | No | ISO calendar date for a pregnancy |
+
+The end cannot precede the start when both use comparable time variants.
+
+Fitness context such as a deload week belongs to [fitness](/docs/spec/fitness) records, not to `health.status`.
+
+## `health.checkin`
+
+A subjective answer set at one point in time.
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `category` | Yes | Namespaced code, such as `fitdata:readiness` or `fitdata:gut_symptom` |
+| `time` | Yes | Time variant |
+| `responses` | Yes | 1–200 `{ item, value, durationSeconds? }` answers |
+| `instrument` | No | `{ id, version }` of the questionnaire |
+| `score` | No | Aggregate `{ value, min?, max?, answeredCount?, method? }` |
+
+A response `value` is one of `scale` (`value`, `min`, `max`, optional `higherIsBetter`), `category`, `boolean`, or `text`.
+
+Validation checks that:
+
+- Item codes are unique within one check-in.
+- Scale values lie within `[min, max]`, and `min` is less than `max`.
+- The score lies within its declared range, and `answeredCount` does not exceed the number of responses.
+
+## Example
+
+```json
+{
+  "kind": "health.checkin",
+  "id": "example:readiness-2026-11-06",
+  "revision": 1,
+  "category": "fitdata:readiness",
+  "time": { "kind": "date", "date": "2026-11-06", "timezone": "Europe/Madrid" },
+  "instrument": { "id": "example:readiness_v1", "version": "1" },
+  "responses": [
+    { "item": "fitdata:sleep_quality", "value": { "kind": "scale", "value": 4, "min": 1, "max": 5, "higherIsBetter": true } },
+    { "item": "fitdata:energy", "value": { "kind": "scale", "value": 4, "min": 1, "max": 5, "higherIsBetter": true } }
+  ],
+  "score": { "value": 4, "min": 1, "max": 5, "answeredCount": 2 }
+}
+```
+
+A check-in can link to the record that triggered it, such as a meal before a gut symptom, with a `triggered_by` link.

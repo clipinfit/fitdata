@@ -1,0 +1,67 @@
+{
+  "name": "fitdata",
+  "version": "0.1.0-beta.1",
+  "description": "Portable health, fitness, and nutrition data specification SDK, validators, JSON/JSONL I/O, and offline mappers",
+  "license": "Apache-2.0",
+  "author": "CLIPIN FIT",
+  "keywords": [
+    "fitdata",
+    "health",
+    "fitness",
+    "nutrition",
+    "wearables",
+    "jsonl",
+    "json-schema",
+    "open-spec"
+  ],
+  "homepage": "https://fitdata.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clipinfit/fitdata.git",
+    "directory": "packages/sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/clipinfit/fitdata/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mappers": {
+      "types": "./dist/mappers/index.d.ts",
+      "import": "./dist/mappers/index.js"
+    },
+    "./schema.json": "./schemas/fitdata.schema.json"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "dependencies": {
+    "zod": "^4.6.7",
+    "@fitdata/core": "0.1.0-beta.1",
+    "@fitdata/health": "0.1.0-beta.1",
+    "@fitdata/fitness": "0.1.0-beta.1",
+    "@fitdata/nutrition": "0.1.0-beta.1"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "biome check src tests package.json tsconfig.json tsconfig.build.json",
+    "schema": "tsx tools/schema.ts",
+    "schema:check": "tsx tools/schema.ts --check"
+  }
+}

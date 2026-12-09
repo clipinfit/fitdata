@@ -1,0 +1,84 @@
+---
+title: Entity Model & Naming
+description: Uniform domain.noun entity kinds, optional ownership metadata, and distinct version vs revision lifecycles.
+---
+
+FitData describes portable domain entities rather than user-owned database rows. Every top-level record follows one naming convention, one envelope model, and one explicit lifecycle.
+
+## Core design principles
+
+### 1. Entities first, ownership optional
+
+- `kind` and `id` are required on every entity.
+- `subject`, `recordedAt`, `provenance`, `links`, and `extensions` are **optional** on standalone entities.
+- A document can declare a default `subject` for single-person exports so individual records do not repeat it.
+- Multi-user platforms, clinical stores, and audit pipelines enforce mandatory `subject`, `recordedAt`, `provenance`, or `producer` through **document profiles** rather than baking account ownership into core entity schemas.
+
+### 2. Distinct `version` and `revision` lifecycles
+
+Versioning stays separate from ownership:
+
+- **`version`** (string) identifies a release of a reusable entity or catalogue concept (`health.biomarker`, `health.lab_test`, `fitness.routine`, `nutrition.food`, `nutrition.nutrient`). Updating a food or routine creates a new version without rewriting historical references.
+- **`revision`** (positive integer) identifies a correction to a recorded event or personal state (`core.measurement`, `health.lab_result`, `health.lab_report`, `fitness.workout`, `nutrition.intake`).
+
+References pin either `{ id, version }` (definition reference) or `{ id, revision }` (record reference).
+
+### 3. Uniform `domain.noun` kind syntax
+
+Every top-level entity `kind` matches `^[a-z]+\.[a-z]+(?:_[a-z]+)*$`:
+
+- `<domain>` is one of `core`, `health`, `fitness`, or `nutrition`.
+- `<noun>` is a lowercase English noun. A snake_case qualifier is allowed only when the bare noun would be ambiguous inside its domain (`health.lab_result`, `health.lab_report`, `health.lab_test`).
+- No camelCase compounds, no nouns that repeat the domain (`nutrition.nutrition_goal` is invalid), and no wrapper suffixes (`Entry`, `Definition`, `Concept`, `Bundle`).
+- Nested discriminated unions inside an entity use short single-word tags such as `exact`, `range`, `relative`, `ramp`, `completed`, `partial`, and `skipped`.
+
+### 4. One canonical entity per concept
+
+FitData merges concepts that previously differed only by source dialect or ownership:
+
+- **`core.summary`** unifies daily summaries, interval aggregates, and meal rollups under one `scope` (`day`, `interval`, `meal`).
+- **Closed lab reports** use a standard FitData document with `references: "closed"` instead of a separate bundle wrapper kind.
+- **`fitness.workout`** covers both wearable activity summaries (`metrics`, `movingSeconds`) and structured sessions (`steps`), or both together.
+- **`fitness.routine`** covers both reusable class blueprints (without `subject` or `scheduled`) and coach-assigned sessions (with optional `subject` and `scheduled`).
+
+## Canonical `kind` catalog
+
+All 25 top-level record kinds implemented in `0.1.0-beta.1`:
+
+| Kind | Package | Lifecycle | Purpose |
+| --- | --- | --- | --- |
+| `core.measurement` | `@fitdata/core` | `revision` | Point-in-time reading (body mass, resting HR, HRV, blood pressure, temperature) |
+| `core.series` | `@fitdata/core` | `revision` | Sampled time-series stream (HR, power, cadence, speed, GPS) |
+| `core.summary` | `@fitdata/core` | `revision` | Rolled-up totals or statistics for a day, meal, or interval |
+| `core.tombstone` | `@fitdata/core` | `revision` | Deletion marker for an exact `{ id, revision }` |
+| `health.sleep` | `@fitdata/health` | `revision` | Sleep interval, nap flag, stages, and sleep metrics |
+| `health.status` | `@fitdata/health` | `revision` | Physiological state over a period (injury, illness, cycle phase, pregnancy) |
+| `health.checkin` | `@fitdata/health` | `revision` | Subjective check-in (readiness, soreness, stress, energy, symptoms) |
+| `health.biomarker` | `@fitdata/health` | `version` | Analyte or biomarker concept |
+| `health.lab_test` | `@fitdata/health` | `version` | Measurable lab assay (biomarker, specimen, property, scale, method, units, LOINC) |
+| `health.specimen` | `@fitdata/health` | `revision` | Biological sample metadata and collection time |
+| `health.lab_result` | `@fitdata/health` | `revision` | Single laboratory test result with raw text, typed value, status, review, and ranges |
+| `health.lab_report` | `@fitdata/health` | `revision` | Laboratory report grouping panels, specimens, and results |
+| `fitness.routine` | `@fitdata/fitness` | `version` | Reusable or scheduled session blueprint (steps, blocks, or timed segments, targets, cues) |
+| `fitness.workout` | `@fitdata/fitness` | `revision` | Performed exercise session (sport, interval, status, summary metrics, optional steps) |
+| `fitness.threshold` | `@fitdata/fitness` | `revision` | Reference performance value (FTP, max HR, 1RM) |
+| `fitness.program` | `@fitdata/fitness` | `version` | Multi-session training plan referencing `fitness.routine` versions |
+| `fitness.assignment` | `@fitdata/fitness` | `revision` | Scheduled assignment of a routine or program to a subject |
+| `fitness.profile` | `@fitdata/fitness` | `revision` | Athlete training preferences, zones, and equipment profile |
+| `nutrition.food` | `@fitdata/nutrition` | `version` | Food item, servings, allergens, and nutrient compositions |
+| `nutrition.nutrient` | `@fitdata/nutrition` | `version` | Nutrient concept, preferred unit, and external codes |
+| `nutrition.recipe` | `@fitdata/nutrition` | `version` | Multi-ingredient recipe with yields and composition |
+| `nutrition.intake` | `@fitdata/nutrition` | `revision` | Logged consumption of a food snapshot or direct nutrients |
+| `nutrition.meal` | `@fitdata/nutrition` | `revision` | Named group of exact `nutrition.intake` revisions |
+| `nutrition.goal` | `@fitdata/nutrition` | `revision` | Target nutrient amounts starting on an effective calendar date |
+| `nutrition.profile` | `@fitdata/nutrition` | `revision` | Dietary preferences, restrictions, and targets |
+
+## Versioning boundaries
+
+FitData keeps five version concepts strictly separate:
+
+1. **Package version** identifies executable code and public TypeScript APIs.
+2. **Schema version** identifies the serialized domain contract.
+3. **Definition version** identifies a specific food, nutrient, routine, biomarker, or lab test definition.
+4. **Record revision** identifies a correction to a person's recorded event or result.
+5. **Mapper / calculation version** identifies transformation behavior.

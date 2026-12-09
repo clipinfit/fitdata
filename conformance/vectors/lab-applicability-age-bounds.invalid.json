@@ -1,0 +1,30 @@
+{
+  "format": "fitdata",
+  "version": "0.1.0-beta.1",
+  "references": "closed",
+  "records": [
+    {
+      "kind": "health.lab_result",
+      "id": "vec:lab-bad",
+      "revision": 1,
+      "test": { "kind": "unresolved", "label": "Glucose" },
+      "collected": { "kind": "date", "date": "2026-11-01" },
+      "status": "final",
+      "review": "accepted",
+      "raw": { "label": "Glucose", "value": "90" },
+      "value": { "kind": "quantity", "comparator": "=", "value": 90, "unit": "mg/dL" },
+      "referenceRanges": [
+        {
+          "kind": "numeric",
+          "purpose": "reference",
+          "sourceKind": "laboratory",
+          "source": { "system": "vec:lab", "id": "lab-1" },
+          "applicability": { "ageMinYears": 50, "ageMaxYears": 20 },
+          "low": 70,
+          "high": 99,
+          "unit": "mg/dL"
+        }
+      ]
+    }
+  ]
+}

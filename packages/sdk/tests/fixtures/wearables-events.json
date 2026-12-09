@@ -1,0 +1,38 @@
+[
+  {
+    "provider": "garmin",
+    "dataSourceId": "source-watch-1",
+    "event": {
+      "_id": "event-1",
+      "category": "workout",
+      "type": "running",
+      "startDatetime": 1793518200000,
+      "endDatetime": 1793518500000,
+      "distance": 1000,
+      "energyBurned": 80,
+      "externalId": "garmin-82001"
+    }
+  },
+  {
+    "provider": "apple",
+    "dataSourceId": "source-phone-1",
+    "event": {
+      "_id": "event-2",
+      "category": "sleep",
+      "startDatetime": 1793518200000,
+      "endDatetime": 1793519400000,
+      "sleepStages": [
+        {
+          "stage": "light",
+          "startTime": 1793518200000,
+          "endTime": 1793518800000
+        },
+        {
+          "stage": "deep",
+          "startTime": 1793518800000,
+          "endTime": 1793519400000
+        }
+      ]
+    }
+  }
+]

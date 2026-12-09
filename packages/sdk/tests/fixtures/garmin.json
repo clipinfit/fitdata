@@ -1,0 +1,40 @@
+[
+  {
+    "activityId": 82001,
+    "activityName": "Synthetic run",
+    "activityType": "RUNNING",
+    "startTimeInSeconds": 1793518200,
+    "startTimeOffsetInSeconds": 3600,
+    "durationInSeconds": 300,
+    "distanceInMeters": 1000,
+    "activeKilocalories": 80,
+    "deviceName": "Synthetic watch"
+  },
+  {
+    "activityId": "82002",
+    "summary": {
+      "activityId": "82002",
+      "activityType": "CYCLING",
+      "startTimeInSeconds": 1793518200,
+      "durationInSeconds": 840,
+      "elapsedDurationInSeconds": 900,
+      "movingDurationInSeconds": 800,
+      "averagePowerInWatts": 150
+    },
+    "samples": [
+      {
+        "startTimeInSeconds": 1793518200,
+        "heartRate": 101,
+        "powerInWatts": 0,
+        "latitudeInDegree": 40.41,
+        "longitudeInDegree": -3.7
+      },
+      {
+        "startTimeInSeconds": 1793518230,
+        "powerInWatts": 180,
+        "latitudeInDegree": 40.411,
+        "longitudeInDegree": -3.701
+      }
+    ]
+  }
+]

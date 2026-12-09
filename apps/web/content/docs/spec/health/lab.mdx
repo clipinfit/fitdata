@@ -1,0 +1,68 @@
+---
+title: Lab & Biomarkers
+description: Biomarkers, tests, specimens, results, reports, result-owned reference ranges, and the 55-biomarker / 87-test LOINC registry.
+---
+
+The lab records in `@fitdata/health` model biomarkers, assays, specimens, individual results, and multi-panel reports. The package ships with a reviewed registry of **55 biomarkers** and **87 source-verified tests** with aliases, supported units, and LOINC mappings.
+
+## Record kinds
+
+| Kind | Lifecycle | Meaning |
+| --- | --- | --- |
+| `health.biomarker` | `version` | Analyte or biomarker concept with localized names, aliases, and description |
+| `health.lab_test` | `version` | Measurable lab assay specifying biomarker, specimen types, property, scale, method, supported units, and external code mappings |
+| `health.specimen` | `revision` | Biological sample metadata (`type` coding, collection time, optional collection method and body site) |
+| `health.lab_result` | `revision` | Single test result with raw source text, typed value, status, review state, optional specimen ref, and result-specific reference ranges |
+| `health.lab_report` | `revision` | Laboratory report grouping optional presentation `panels`, `specimens`, and exact `results` revisions |
+
+## Result values and missing data
+
+Lab reports contain censored readings, qualitative outcomes, blank cells, and unrecognized local test codes. FitData represents each explicitly instead of inventing zeros or dropping data:
+
+| Source case | FitData representation |
+| --- | --- |
+| Numeric reading (e.g. `92 mg/dL`) | `value: { kind: "quantity", comparator: "=", value: "92", unit: "mg/dL" }` |
+| Below detection limit (e.g. `<0.5 mg/L`) | `value: { kind: "quantity", comparator: "<", value: "0.5", unit: "mg/L" }` |
+| Qualitative result (e.g. urine glucose negative) | `value: { kind: "category", code: "..." }` |
+| Narrative comment | `value: { kind: "text", text: "..." }` |
+| Test not performed or blank cell | `value: { kind: "absent", reason: "..." }` with `raw.value` preserved |
+| Unrecognized assay | `test: { kind: "unresolved", label: "..." }` — measured value stays intact |
+
+## Result-owned reference ranges
+
+Reference ranges belong on each `health.lab_result`, never on canonical test definitions:
+
+- `canonicalLabRegistry` intentionally contains **no default ranges**.
+- A `numeric` range carries `purpose` (`reference`, `decision_limit`, `target`), `sourceKind` (`laboratory` or `external`), `source`, `unit`, optional `low` / `high`, and optional `lowInclusive` / `highInclusive`.
+- Omitted inclusivity means unknown; plain interval notation does not invent strict bounds.
+- A `text` range preserves narrative or population-stratified ranges verbatim.
+
+## Closed report graphs
+
+Reports compose natively inside a standard FitData document with `references: "closed"`, or validate directly via `validateLabReportGraph`:
+
+```ts
+import {
+  findLabTestsByLoinc,
+  validateHealthRecord,
+  validateLabReportGraph,
+} from "@fitdata/health";
+import { canonicalLabRegistry } from "@fitdata/health/lab-registry";
+
+const labRegistry = canonicalLabRegistry;
+const glucoseTests = findLabTestsByLoinc("2345-7", labRegistry);
+const checked = validateHealthRecord(resultInput, { labRegistry });
+const report = validateLabReportGraph(graphInput, { labRegistry });
+```
+
+Graph validation verifies exact `{ id, revision }` references for specimens and results, unique panel IDs, report membership, subject consistency, and specimen-to-test compatibility (including whole blood supplying erythrocyte material for corpuscular indices).
+
+## Canonical LOINC registry
+
+Browse all 55 biomarkers and 87 reviewed tests shipped in `@fitdata/health/lab-registry` (raw JSON available at [/schemas/lab-registry.json](/schemas/lab-registry.json)):
+
+<LabRegistryTable />
+
+<Callout type="info" title="LOINC attribution">
+  This registry includes source-verified LOINC code mappings. LOINC® is a registered trademark of Regenstrief Institute, Inc. See `packages/health/LOINC_short_license.txt` in the repository for required attribution notices.
+</Callout>
