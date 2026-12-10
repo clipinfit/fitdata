@@ -1,9 +1,9 @@
 {
   "format": "fitdata",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "producer": {
     "name": "fitdata-examples",
-    "version": "0.1.0-beta.1"
+    "version": "0.1.0-beta.2"
   },
   "references": "external",
   "records": [

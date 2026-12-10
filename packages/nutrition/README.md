@@ -16,7 +16,7 @@ registry via `@fitdata/nutrition/registry`. Shared unit conversion lives in
 Structural JSON Schema is exported as `@fitdata/nutrition/schema.json` with an
 immutable `$id`. All nutrition records compose directly into `fitdata` documents.
 
-Schema version: `0.1.0-beta.1`. Canonical nutrient definitions carry independent
+Schema version: `0.1.0-beta.2`. Canonical nutrient definitions carry independent
 content version `"1"`. See the [nutrition specification](SPEC.md),
 [entity model RFC](../../docs/design/entity-model-and-naming.md), and
 [executable examples](../../examples/domains/nutrition).

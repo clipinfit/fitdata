@@ -1,6 +1,6 @@
 {
   "name": "@fitdata/fitness",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "FitData fitness routines, timelines, workouts, programs, assignments, and thresholds",
   "license": "Apache-2.0",
   "author": "CLIPIN FIT",
@@ -47,7 +47,7 @@
   },
   "dependencies": {
     "zod": "^4.6.7",
-    "@fitdata/core": "0.1.0-beta.1"
+    "@fitdata/core": "0.1.0-beta.2"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

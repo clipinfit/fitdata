@@ -99,8 +99,26 @@ assert.ok(
   !Object.keys(wearablesMapperBundle.metafile.inputs).some((path) =>
     path.includes("lab-registry"),
   ),
-  "The fitdata/mappers wearable entry point must not load the clinical lab registry.",
+  "The @fitdata/sdk/mappers wearable entry point must not load the clinical lab registry.",
+);
+const sdkCoreBundle = await build({
+  stdin: {
+    contents: 'export * from "@fitdata/sdk/core";',
+    resolveDir: process.cwd(),
+  },
+  bundle: true,
+  minify: true,
+  write: false,
+  platform: "browser",
+  format: "esm",
+  metafile: true,
+});
+assert.ok(
+  !Object.keys(sdkCoreBundle.metafile.inputs).some((path) =>
+    path.includes("lab-registry"),
+  ),
+  "The @fitdata/sdk/core entry point must not load the clinical lab registry.",
 );
 process.stdout.write(
-  "Built-package imports, JSONL round trip, browser bundle, isolated fitness bundle, registry-free health bundle, and registry-free wearables mapper passed.\n",
+  "Built-package imports, JSONL round trip, browser bundle, isolated fitness bundle, registry-free health bundle, registry-free wearables mapper, and registry-free @fitdata/sdk/core bundle passed.\n",
 );

@@ -1,7 +1,7 @@
 # Biomarker concepts, tests, and canonical registry
 
-Decision and source review: 2026-11-01. Schema version: `0.1.0-beta.1`.
-Package version: `0.1.0-beta.1`. Registry version: `0.1.0-beta.1` (individual
+Decision and source review: 2026-11-01. Schema version: `0.1.0-beta.2`.
+Package version: `0.1.0-beta.2`. Registry version: `0.1.0-beta.2` (individual
 biomarker definitions carry independent content version `"1"`).
 The first registry draft contained three concepts and six definitions.
 The [expanded common blood-test registry](common-blood-registry.md) now contains

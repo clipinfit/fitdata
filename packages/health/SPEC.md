@@ -1,6 +1,6 @@
 # FitData Health Specification
 
-Status: implemented draft (`0.1.0-beta.1`).
+Status: implemented draft (`0.1.0-beta.2`).
 
 `@fitdata/health` models physiological state over time: sleep, status periods,
 subjective check-ins, and laboratory analytes, LOINC-mapped test assays,

@@ -1,6 +1,6 @@
 # Entity model and kind naming
 
-Status: implemented draft (`0.1.0-beta.1`). See [SPEC.md](../../SPEC.md) and
+Status: implemented draft (`0.1.0-beta.2`). See [SPEC.md](../../SPEC.md) and
 [GOVERNANCE.md](../../GOVERNANCE.md) for current versioning and release policy.
 
 ## Problem
@@ -237,10 +237,10 @@ If a multi-user platform stores this workout, it attaches `subject` and `provena
 ```json
 {
   "format": "fitdata",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "profiles": ["fitdata:core", "fitdata:fitness"],
   "subject": "example:athlete",
-  "producer": { "name": "example-app", "version": "0.1.0-beta.1" },
+  "producer": { "name": "example-app", "version": "0.1.0-beta.2" },
   "references": "closed",
   "records": []
 }

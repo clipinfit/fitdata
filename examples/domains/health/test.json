@@ -1,6 +1,6 @@
 {
   "kind": "health.lab_test",
-  "schemaVersion": "0.1.0-beta.1",
+  "schemaVersion": "0.1.0-beta.2",
   "id": "fitdata:glucose_serum_plasma_mass",
   "version": "1",
   "names": [

@@ -1,19 +1,19 @@
 {
   "format": "fitdata",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "profiles": [
     "fitdata:core",
     "fitdata:health"
   ],
   "producer": {
     "name": "fitdata-examples",
-    "version": "0.1.0-beta.1"
+    "version": "0.1.0-beta.2"
   },
   "references": "closed",
   "records": [
     {
       "kind": "health.lab_report",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:report-001",
       "revision": 1,
       "subject": "example:person",
@@ -276,7 +276,7 @@
     },
     {
       "kind": "health.specimen",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:specimen-blood",
       "revision": 1,
       "subject": "example:person",
@@ -297,7 +297,7 @@
     },
     {
       "kind": "health.specimen",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:specimen-serum",
       "revision": 1,
       "subject": "example:person",
@@ -318,7 +318,7 @@
     },
     {
       "kind": "health.specimen",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:specimen-urine",
       "revision": 1,
       "subject": "example:person",
@@ -339,7 +339,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:hemoglobin",
       "revision": 1,
       "subject": "example:person",
@@ -396,7 +396,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:hematocrit",
       "revision": 1,
       "subject": "example:person",
@@ -453,7 +453,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:wbc",
       "revision": 1,
       "subject": "example:person",
@@ -510,7 +510,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:platelets",
       "revision": 1,
       "subject": "example:person",
@@ -567,7 +567,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:mcv",
       "revision": 1,
       "subject": "example:person",
@@ -624,7 +624,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:cholesterol",
       "revision": 1,
       "subject": "example:person",
@@ -681,7 +681,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:hdl",
       "revision": 1,
       "subject": "example:person",
@@ -738,7 +738,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:ldl",
       "revision": 1,
       "subject": "example:person",
@@ -779,7 +779,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:triglycerides",
       "revision": 1,
       "subject": "example:person",
@@ -836,7 +836,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:creatinine",
       "revision": 1,
       "subject": "example:person",
@@ -893,7 +893,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:urea",
       "revision": 1,
       "subject": "example:person",
@@ -950,7 +950,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:alt",
       "revision": 1,
       "subject": "example:person",
@@ -1007,7 +1007,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:ast",
       "revision": 1,
       "subject": "example:person",
@@ -1064,7 +1064,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:tsh",
       "revision": 1,
       "subject": "example:person",
@@ -1121,7 +1121,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:free-t4",
       "revision": 1,
       "subject": "example:person",
@@ -1178,7 +1178,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:vitamin-d",
       "revision": 1,
       "subject": "example:person",
@@ -1235,7 +1235,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:vitamin-b12",
       "revision": 1,
       "subject": "example:person",
@@ -1274,7 +1274,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:folate",
       "revision": 1,
       "subject": "example:person",
@@ -1313,7 +1313,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:crp",
       "revision": 1,
       "subject": "example:person",
@@ -1370,7 +1370,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:urine-glucose",
       "revision": 1,
       "subject": "example:person",
@@ -1422,7 +1422,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:urine-protein",
       "revision": 1,
       "subject": "example:person",
@@ -1474,7 +1474,7 @@
     },
     {
       "kind": "health.lab_result",
-      "schemaVersion": "0.1.0-beta.1",
+      "schemaVersion": "0.1.0-beta.2",
       "id": "example:urine-ph",
       "revision": 1,
       "subject": "example:person",

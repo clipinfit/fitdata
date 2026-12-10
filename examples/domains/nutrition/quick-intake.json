@@ -1,6 +1,6 @@
 {
   "kind": "nutrition.intake",
-  "schemaVersion": "0.1.0-beta.1",
+  "schemaVersion": "0.1.0-beta.2",
   "revision": 1,
   "subject": "example:person",
   "time": {

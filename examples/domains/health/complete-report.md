@@ -11,7 +11,7 @@ Folate was listed with a blank value. LDL has no supplied range.
 Urine negatives and CRP below a reported limit are present results.
 Urine tests retain unresolved identities because they have no reviewed registry definition yet.
 
-The common release placeholder is `0.1.0-beta.1`. Definition references use their own data versions.
+The common release placeholder is `0.1.0-beta.2`. Definition references use their own data versions.
 
 ## Blood Count
 

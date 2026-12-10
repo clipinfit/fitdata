@@ -1,6 +1,6 @@
 {
   "name": "@fitdata/health",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "FitData health records: sleep, status periods, check-ins, and laboratory biomarkers, tests, specimens, results, and reports with a LOINC-mapped canonical lab registry",
   "license": "Apache-2.0",
   "author": "CLIPIN FIT",
@@ -53,7 +53,7 @@
   },
   "dependencies": {
     "zod": "^4.6.7",
-    "@fitdata/core": "0.1.0-beta.1"
+    "@fitdata/core": "0.1.0-beta.2"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

@@ -1,6 +1,6 @@
 {
   "kind": "health.lab_result",
-  "schemaVersion": "0.1.0-beta.1",
+  "schemaVersion": "0.1.0-beta.2",
   "id": "example:glucose-result",
   "revision": 1,
   "subject": "example:person",

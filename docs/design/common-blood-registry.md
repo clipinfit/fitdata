@@ -1,7 +1,7 @@
 # Common blood-test registry coverage
 
-Reviewed: 2026-11-01. Registry version: `0.1.0-beta.1`. Package version:
-`0.1.0-beta.1`. Health schema version: `0.1.0-beta.1` (individual biomarker
+Reviewed: 2026-11-01. Registry version: `0.1.0-beta.2`. Package version:
+`0.1.0-beta.2`. Health schema version: `0.1.0-beta.2` (individual biomarker
 definitions carry independent content version `"1"`).
 
 The registry contains 55 concepts and 87 test definitions.

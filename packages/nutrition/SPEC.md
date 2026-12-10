@@ -1,6 +1,6 @@
 # Nutrition draft specification
 
-Schema version: `0.1.0-beta.1`. Status: public beta.
+Schema version: `0.1.0-beta.2`. Status: public beta.
 This package defines portable nutrition data. It does not require a particular
 food provider, application, database, or subject identifier format.
 

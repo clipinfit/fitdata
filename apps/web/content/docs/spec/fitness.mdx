@@ -35,8 +35,10 @@ Built for strength, mobility, and circuit training where duration follows execut
 Built for indoor cycling classes, erg workouts, and timed audio sessions running on an elapsed clock:
 
 - `durationSeconds`: total class duration.
-- `segments`: ordered, non-overlapping windows with `id`, `startSeconds`, `endSeconds`, `1–20` `targets`, and optional `label` and `role`.
-- `cues` (optional): timed cues with `atSeconds` and at least one of `posture`, `resistance`, or `text`.
+- `segments`: ordered, non-overlapping windows with `id`, `startSeconds`, `endSeconds`, `1–20` `targets`, and optional `label`, `role`, `blockLabel`, `isBlockBoundary`, `intervalBoundary`, and `showCountdown`.
+- `cues` (optional): timed cues with optional unique `id`, `atSeconds`, optional `endSeconds` and `segmentId`, and at least one of `title`, `posture`, `resistance`, or `text` (up to `2,000` characters).
+
+Standalone structure schemas (`stepsStructureSchema`, `blocksStructureSchema`, and non-recursive `timelineStructureSchema`), pure timeline evaluation helpers (`getActiveSegmentAt`, `getActiveCuesAt`, `interpolateRampTarget`, `evaluateSegmentTargetAt`, `resolveZoneForValue`, `resolveTargetWithThreshold`), and canonical code constants (`FITNESS_SPORTS`, `FITNESS_TARGET_BASES`, `FITNESS_METRICS`, `FITNESS_LEVELS`) are exported directly from `@fitdata/fitness`.
 
 Presentation concerns (music playlists, video overlays, player themes) stay outside FitData or under namespaced `extensions`.
 

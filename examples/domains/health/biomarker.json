@@ -1,6 +1,6 @@
 {
   "kind": "health.biomarker",
-  "schemaVersion": "0.1.0-beta.1",
+  "schemaVersion": "0.1.0-beta.2",
   "id": "fitdata:glucose",
   "version": "1",
   "names": [

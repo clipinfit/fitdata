@@ -1,5 +1,5 @@
 {
-  "$id": "https://fitdata.dev/schemas/0.1.0-beta.1/health.schema.json",
+  "$id": "https://fitdata.dev/schemas/0.1.0-beta.2/health.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "oneOf": [
     {
@@ -1374,7 +1374,7 @@
     },
     "__schema21": {
       "type": "string",
-      "const": "0.1.0-beta.1"
+      "const": "0.1.0-beta.2"
     },
     "__schema22": {
       "type": "number",
@@ -1602,7 +1602,7 @@
     },
     "__schema28": {
       "type": "string",
-      "const": "0.1.0-beta.1"
+      "const": "0.1.0-beta.2"
     },
     "__schema29": {
       "minItems": 1,

@@ -19,13 +19,13 @@ Domains never import each other or the SDK, and no package depends on a database
 
 | Package | Main entry | Subpath exports |
 | --- | --- | --- |
-| `@fitdata/core` | Primitives, `core.*` schemas, `validateCoreRecord`, `convertQuantity` | — |
+| `@fitdata/core` | Primitives, `core.*` schemas, `validateCoreRecord`, `convertQuantity`, `stripUndefined` | — |
 | `@fitdata/health` | `health.*` schemas, `validateHealthRecord`, `validateLabReportGraph`, `findLabTestsByLoinc`, `convertLabConcentration` | `@fitdata/health/lab-registry` (`canonicalLabRegistry`), `@fitdata/health/lab-registry.json`, `@fitdata/health/schema.json` |
-| `@fitdata/fitness` | `fitness.*` schemas, `validateFitnessRecord`, `fitnessMetrics` | `@fitdata/fitness/schema.json` |
+| `@fitdata/fitness` | `fitness.*` schemas, `stepsStructureSchema`, `blocksStructureSchema`, `timelineStructureSchema`, `validateFitnessRecord`, timeline helpers, `FITNESS_*` code constants | `@fitdata/fitness/schema.json` |
 | `@fitdata/nutrition` | `nutrition.*` schemas, `validateNutritionRecord`, `validateMealEntries`, `createFoodIntake` | `@fitdata/nutrition/calculations`, `@fitdata/nutrition/schema.json` |
-| `@fitdata/sdk` | `validateDocument`, `parseDocument`, `parseJsonLines`, `serializeDocument`, `serializeJsonLines`, `currentRecords`, `convertQuantity`, `scaleNutrients` | `@fitdata/sdk/mappers`, `@fitdata/sdk/schema.json` |
+| `@fitdata/sdk` | `validateDocument`, `parseDocument`, `parseJsonLines`, `serializeDocument`, `serializeJsonLines`, `currentRecords`, `convertQuantity`, `scaleNutrients`, `stripUndefined` | `@fitdata/sdk/core` (registry-free I/O), `@fitdata/sdk/mappers`, `@fitdata/sdk/schema.json` |
 
 ## Runtime compatibility
 
-- Targets Node.js 22+ and modern browsers (verified by `npm run smoke`, which bundles both `@fitdata/sdk` and standalone `@fitdata/fitness` for browsers with esbuild).
+- Targets Node.js 22+ and modern browsers (verified by `npm run smoke`, which bundles `@fitdata/sdk`, registry-free `@fitdata/sdk/core`, and standalone `@fitdata/fitness` for browsers with esbuild).
 - All packages ship ESM with generated `.d.ts` TypeScript declarations and JSON Schema Draft 2020-12 files.

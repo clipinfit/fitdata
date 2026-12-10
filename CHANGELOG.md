@@ -7,6 +7,31 @@ and FitData adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.1.0-beta.2] - 2026-12-10
+
+### Added
+- Lightweight `@fitdata/sdk/core` subpath backed by `validateDocumentCore` and
+  `validateRecordCore` with core JSON/JSONL parse and serialize helpers and zero
+  `@fitdata/health/lab-registry` bundle dependency.
+- Pure, cycle-safe `stripUndefined` helper in `@fitdata/core` (re-exported from
+  `@fitdata/sdk` and `@fitdata/sdk/core`) while keeping `inspectJson` strict by default.
+- Standalone routine structure schemas and types in `@fitdata/fitness`:
+  `stepsStructureSchema`, `blocksStructureSchema`, and non-recursive
+  `timelineStructureSchema` (`StepsStructure`, `BlocksStructure`, `TimelineStructure`).
+- Optional portable `id` on `routineCueSchema` with `"duplicate_cue"` uniqueness
+  validation in `@fitdata/fitness`.
+- Pure timeline and target evaluation helpers in `@fitdata/fitness`:
+  `getActiveSegmentAt`, `getActiveCuesAt`, `interpolateRampTarget`,
+  `evaluateSegmentTargetAt`, `resolveZoneForValue`, and `resolveTargetWithThreshold`.
+- Canonical fitness code constant maps in `@fitdata/fitness`:
+  `FITNESS_SPORTS`, `FITNESS_TARGET_BASES`, `FITNESS_METRICS`, and `FITNESS_LEVELS`.
+- Wire backwards compatibility: `SUPPORTED_FORMAT_VERSIONS` accepts both
+  `"0.1.0-beta.1"` and `"0.1.0-beta.2"` documents.
+
+### Changed
+- Raised maximum length of `routineCueSchema.text`, `fitnessRoutineSchema.description`,
+  and `fitnessProgramSchema.description` from `512` to `2000` characters (keeping `.min(1)`).
+
 ## [0.1.0-beta.1] - 2026-12-09
 
 ### Added

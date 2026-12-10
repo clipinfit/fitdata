@@ -409,7 +409,7 @@ describe("pre-launch P0 and P1 audit regressions", () => {
   it("enforces subject identity regardless of record order and rejects tombstones on versioned definitions", () => {
     const baseHeader = {
       format: "fitdata" as const,
-      version: "0.1.0-beta.1" as const,
+      version: "0.1.0-beta.2" as const,
       references: "closed" as const,
     };
     const rec = (revision: number, subject?: string) => ({
@@ -465,7 +465,7 @@ describe("pre-launch P0 and P1 audit regressions", () => {
   it("enforces food derivedFrom closure, nutrient units, and streaming profile checks", async () => {
     const missingDerived = validateDocument({
       format: "fitdata",
-      version: "0.1.0-beta.1",
+      version: "0.1.0-beta.2",
       references: "closed",
       records: [
         {
@@ -510,13 +510,13 @@ describe("pre-launch P0 and P1 audit regressions", () => {
     const strictLines = [
       JSON.stringify({
         format: "fitdata",
-        version: "0.1.0-beta.1",
+        version: "0.1.0-beta.2",
         requiredProfiles: [
           "fitdata:profile.audit",
           "fitdata:profile.multi_subject",
           "fitdata:profile.closed_graph",
         ],
-        producer: { name: "test", version: "0.1.0-beta.1" },
+        producer: { name: "test", version: "0.1.0-beta.2" },
         references: "closed",
       }),
       JSON.stringify({
@@ -627,7 +627,7 @@ describe("pre-launch P0 and P1 audit regressions", () => {
   it("supports custom required profile validators and assignment override plannedStepId resolution", () => {
     const doc = {
       format: "fitdata",
-      version: "0.1.0-beta.1",
+      version: "0.1.0-beta.2",
       requiredProfiles: ["clipin:profile.custom_check"],
       references: "closed",
       records: [

@@ -1,5 +1,5 @@
 export { compareDecimal } from "./decimal.js";
-export { error, inspectJson, JSON_LIMITS } from "./json.js";
+export { error, inspectJson, JSON_LIMITS, stripUndefined } from "./json.js";
 export type {
   MetricDefinition,
   MetricRegistry,

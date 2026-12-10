@@ -1,5 +1,5 @@
 {
-  "$id": "https://fitdata.dev/schemas/0.1.0-beta.1/nutrition.schema.json",
+  "$id": "https://fitdata.dev/schemas/0.1.0-beta.2/nutrition.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "oneOf": [
     {
@@ -44,7 +44,7 @@
         },
         "schemaVersion": {
           "type": "string",
-          "const": "0.1.0-beta.1"
+          "const": "0.1.0-beta.2"
         },
         "names": {
           "$ref": "#/$defs/__schema21"
@@ -124,7 +124,7 @@
         },
         "schemaVersion": {
           "type": "string",
-          "const": "0.1.0-beta.1"
+          "const": "0.1.0-beta.2"
         },
         "time": {
           "$ref": "#/$defs/__schema35"
@@ -354,7 +354,7 @@
         },
         "schemaVersion": {
           "type": "string",
-          "const": "0.1.0-beta.1"
+          "const": "0.1.0-beta.2"
         },
         "time": {
           "$ref": "#/$defs/__schema35"
@@ -426,7 +426,7 @@
         },
         "schemaVersion": {
           "type": "string",
-          "const": "0.1.0-beta.1"
+          "const": "0.1.0-beta.2"
         },
         "effectiveDate": {
           "type": "string",
@@ -521,7 +521,7 @@
         },
         "schemaVersion": {
           "type": "string",
-          "const": "0.1.0-beta.1"
+          "const": "0.1.0-beta.2"
         },
         "names": {
           "$ref": "#/$defs/__schema21"
@@ -609,7 +609,7 @@
         },
         "schemaVersion": {
           "type": "string",
-          "const": "0.1.0-beta.1"
+          "const": "0.1.0-beta.2"
         },
         "dietPattern": {
           "type": "string",
@@ -686,7 +686,7 @@
         },
         "schemaVersion": {
           "type": "string",
-          "const": "0.1.0-beta.1"
+          "const": "0.1.0-beta.2"
         },
         "names": {
           "$ref": "#/$defs/__schema21"

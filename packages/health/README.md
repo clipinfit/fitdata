@@ -37,7 +37,7 @@ Structural JSON Schema is exported as `@fitdata/health/schema.json`. Closed lab
 reports also validate natively inside a `fitdata` document (`references: "closed"`).
 `subject`, `recordedAt`, and `provenance` are optional on standalone records.
 
-Schema, package, and registry versions are fixed at `0.1.0-beta.1`.
+Schema, package, and registry versions are fixed at `0.1.0-beta.2`.
 
 See the [health specification](SPEC.md),
 [entity model RFC](../../docs/design/entity-model-and-naming.md),

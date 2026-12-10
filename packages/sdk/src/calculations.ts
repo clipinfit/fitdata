@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { metricAmountSchema } from "./schema.js";
-import { error, type Result } from "./validate.js";
+import { error, type Result } from "./validate-document.js";
 
 export { convertQuantity } from "@fitdata/core";
 

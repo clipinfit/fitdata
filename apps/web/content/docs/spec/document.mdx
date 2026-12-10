@@ -10,12 +10,12 @@ A FitData document wraps any combination of the 25 canonical record kinds into a
 ```json
 {
   "format": "fitdata",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "profiles": ["fitdata:core", "fitdata:fitness"],
   "subject": "example:athlete",
   "producer": {
     "name": "example-app",
-    "version": "0.1.0-beta.1"
+    "version": "0.1.0-beta.2"
   },
   "references": "closed",
   "records": []
@@ -25,7 +25,7 @@ A FitData document wraps any combination of the 25 canonical record kinds into a
 | Field | Required | Description |
 | --- | --- | --- |
 | `format` | Yes | Literal `"fitdata"`. |
-| `version` | Yes | Wire format version (`"0.1.0-beta.1"`). |
+| `version` | Yes | Wire format version (`"0.1.0-beta.2"`; readers also accept `"0.1.0-beta.1"`). |
 | `domainVersions` | No | Optional map of domain schema versions (`core`, `health`, `fitness`, `nutrition`). |
 | `profiles` | No | Up to 50 advisory profile codes declaring domain contracts and policy rules. |
 | `requiredProfiles` | No | Strict profile codes; validators reject documents with unknown required profiles. |

@@ -1,6 +1,6 @@
 # Complete laboratory reports
 
-Status: implemented in `@fitdata/health` (`0.1.0-beta.1`).
+Status: implemented in `@fitdata/health` (`0.1.0-beta.2`).
 
 The [complete report example](../../examples/domains/health/complete-report.md)
 has 22 observations in eight panels. It includes whole blood, serum, and urine.

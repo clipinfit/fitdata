@@ -17,7 +17,7 @@ import {
 } from "@fitdata/core";
 import { z } from "zod";
 
-export const HEALTH_SCHEMA_VERSION = "0.1.0-beta.1";
+export const HEALTH_SCHEMA_VERSION = "0.1.0-beta.2";
 
 const record = {
   ...recordEnvelopeSchema.shape,

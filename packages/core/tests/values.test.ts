@@ -1,8 +1,10 @@
 import { expect, it } from "vitest";
 import {
   compareDecimal,
+  inspectJson,
   qualifiedQuantitySchema,
   recordEnvelopeSchema,
+  stripUndefined,
   timeSchema,
   validateCoreRecord,
   versionedEnvelopeSchema,
@@ -68,4 +70,41 @@ it("validates standalone core measurement and summary records", () => {
     metrics: [{ metric: "fitdata:steps", value: 9200, unit: "1" }],
   });
   expect(badSummary.ok).toBe(false);
+});
+
+it("stripUndefined omits undefined object fields recursively while keeping inspectJson strict", () => {
+  const input = {
+    a: 1,
+    b: undefined,
+    nested: { c: "ok", d: undefined, arr: [{ x: 1, y: undefined }, null] },
+  };
+  expect(inspectJson(input)).toEqual([
+    expect.objectContaining({ code: "not_json" }),
+  ]);
+  const cleaned = stripUndefined(input);
+  expect(cleaned).toEqual({
+    a: 1,
+    nested: { c: "ok", arr: [{ x: 1 }, null] },
+  });
+  expect("b" in cleaned).toBe(false);
+  expect("d" in cleaned.nested).toBe(false);
+  expect(inspectJson(cleaned)).toEqual([]);
+
+  // Preserves invalid undefined array slots so inspectJson still rejects them.
+  const withUndefinedSlot = { items: [1, undefined, 3] };
+  const cleanedArray = stripUndefined(withUndefinedSlot);
+  expect(cleanedArray.items).toHaveLength(3);
+  expect(cleanedArray.items[1]).toBeUndefined();
+  expect(inspectJson(cleanedArray)).toEqual([
+    expect.objectContaining({ code: "not_json" }),
+  ]);
+
+  // Cycle-safe: does not stack-overflow and preserves cycle for inspectJson.
+  const cyclic: Record<string, unknown> = { a: 1, b: undefined };
+  cyclic.self = cyclic;
+  const cleanedCycle = stripUndefined(cyclic);
+  expect("b" in cleanedCycle).toBe(false);
+  expect(inspectJson(cleanedCycle)).toEqual([
+    expect.objectContaining({ code: "cyclic_input" }),
+  ]);
 });

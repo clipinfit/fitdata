@@ -40,7 +40,7 @@ export const timeSchema = z.discriminatedUnion("kind", [
   }),
 ]);
 
-export const FITDATA_VERSION = "0.1.0-beta.1";
+export const FITDATA_VERSION = "0.1.0-beta.2";
 export const CORE_SCHEMA_VERSION = FITDATA_VERSION;
 export const definitionReferenceSchema = z.strictObject({
   id: codeSchema,

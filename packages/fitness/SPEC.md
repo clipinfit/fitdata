@@ -1,6 +1,6 @@
 # FitData fitness specification
 
-Status: implemented draft. Schema version: `0.1.0-beta.1`.
+Status: implemented draft. Schema version: `0.1.0-beta.2`.
 
 This specification defines fitness records independently of an application or
 database. It covers planned and performed workouts, nested blocks/circuits/ladders,
@@ -28,6 +28,10 @@ schemas.
 
 ## Routine structures
 
+Each structure variant is exported both as a standalone schema
+(`stepsStructureSchema`, `blocksStructureSchema`, non-recursive
+`timelineStructureSchema`) and as the `routineStructureSchema` union:
+
 1. **`steps`** — Flat ordered planned steps (`1–1,000`).
 2. **`blocks`** — Recursive blocks (bounded to depth `6`) supporting `phase`
    (`warmup`, `main`, `cooldown`), `grouping` (`superset`, `circuit`, `drop_set`,
@@ -36,8 +40,15 @@ schemas.
    `emom`, `tabata`, `send_off`, `rounds`).
 3. **`timeline`** — Fixed-duration class or erg blueprint (`durationSeconds`,
    ordered non-overlapping `segments` with optional block/interval/countdown
-   markers, and point or durational segment-linked `cues` with `atSeconds`,
-   `endSeconds`, `segmentId`, `title`, `posture`, `resistance`, `text`).
+   markers, and point or durational segment-linked `cues` with optional unique
+   `id`, `atSeconds`, `endSeconds`, `segmentId`, `title`, `posture`, `resistance`,
+   and up to 2,000-character `text`).
+
+Pure timeline evaluation helpers (`getActiveSegmentAt`, `getActiveCuesAt`,
+`interpolateRampTarget`, `evaluateSegmentTargetAt`, `resolveZoneForValue`,
+`resolveTargetWithThreshold`) and canonical code constants (`FITNESS_SPORTS`,
+`FITNESS_TARGET_BASES`, `FITNESS_METRICS`, `FITNESS_LEVELS`) ship alongside the
+schemas. Routine and program `description` fields allow up to 2,000 characters.
 
 ## Targets, exercise identity, and loads
 

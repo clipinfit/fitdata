@@ -65,7 +65,7 @@ describe("optional ownership and document profiles", () => {
   it("accepts minimal documents and entities without subject, producer, recordedAt, or provenance", () => {
     const minimal = {
       format: "fitdata",
-      version: "0.1.0-beta.1",
+      version: "0.1.0-beta.2",
       references: "closed",
       records: [
         {
@@ -83,7 +83,7 @@ describe("optional ownership and document profiles", () => {
   it("enforces subject, producer, recordedAt, and provenance when profiles require them", () => {
     const minimal = {
       format: "fitdata",
-      version: "0.1.0-beta.1",
+      version: "0.1.0-beta.2",
       profiles: ["fitdata:profile.multi_subject", "fitdata:profile.audit"],
       references: "closed",
       records: [

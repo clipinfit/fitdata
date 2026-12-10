@@ -359,8 +359,18 @@ export function checkFitnessRecord(
       previousEnd = Math.max(previousEnd, segment.endSeconds);
       checkTargets(segment.targets, `${at}/targets`, zoneIds);
     }
+    const seenCueIds = new Set<string>();
     for (const [j, cue] of (cues ?? []).entries()) {
       const at = `${prefix}/cues/${j}`;
+      if (cue.id !== undefined) {
+        if (seenCueIds.has(cue.id))
+          add(
+            "duplicate_cue",
+            `${at}/id`,
+            "Cue IDs must be unique within a routine.",
+          );
+        seenCueIds.add(cue.id);
+      }
       if (cue.atSeconds > durationSeconds)
         add("cue_window", at, "Cue lies beyond the routine duration.");
       if (cue.endSeconds !== undefined) {

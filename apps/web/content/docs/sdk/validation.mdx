@@ -42,12 +42,12 @@ type ValidationResult<T> =
 
 ## Layer 2: Full document graph validation
 
-Call `validateDocument(input, options?)` from `@fitdata/sdk` at every import or API boundary:
+Call `validateDocument(input, options?)` from `@fitdata/sdk` at every import or API boundary (or import `validateDocumentCore`, `parseDocument`, and `stripUndefined` from `@fitdata/sdk/core` when you want zero `@fitdata/health/lab-registry` bundle overhead):
 
 ```ts
-import { validateDocument } from "@fitdata/sdk";
+import { stripUndefined, validateDocument } from "@fitdata/sdk";
 
-const checked = validateDocument(rawDocument);
+const checked = validateDocument(stripUndefined(rawDocument));
 if (!checked.ok) {
   for (const issue of checked.issues) {
     console.error(`[${issue.severity}] ${issue.code} at ${issue.path}: ${issue.message}`);

@@ -1,6 +1,6 @@
 # FitData Conformance Suite
 
-Language-agnostic JSON test vectors for validating FitData `0.1.0-beta.1`
+Language-agnostic JSON test vectors for validating FitData `0.1.0-beta.2`
 implementations. Any implementation in TypeScript, Python, Go, Swift, or Rust
 can run these fixtures against the manifest in [index.json](index.json).
 

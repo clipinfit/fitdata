@@ -67,7 +67,7 @@ it("allows any rider's workout to reference a subject-free routine", () => {
   expect(
     validateDocument({
       format: "fitdata",
-      version: "0.1.0-beta.1",
+      version: "0.1.0-beta.2",
       references: "closed",
       records: [timelineRoutine, workout],
     }).ok,

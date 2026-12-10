@@ -39,9 +39,12 @@ import {
 } from "@fitdata/nutrition";
 import { z } from "zod";
 
-export const FORMAT_VERSION = "0.1.0-beta.1";
+export const FORMAT_VERSION = "0.1.0-beta.2";
 /** Wire format versions accepted by this SDK reader. */
-export const SUPPORTED_FORMAT_VERSIONS = [FORMAT_VERSION] as const;
+export const SUPPORTED_FORMAT_VERSIONS = [
+  "0.1.0-beta.1",
+  FORMAT_VERSION,
+] as const;
 const supportedVersionSchema = z.enum(SUPPORTED_FORMAT_VERSIONS);
 export const LIMITS = {
   ...CORE_LIMITS,

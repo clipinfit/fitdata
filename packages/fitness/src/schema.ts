@@ -15,7 +15,7 @@ import {
 } from "@fitdata/core";
 import { z } from "zod";
 
-export const FITNESS_SCHEMA_VERSION = "0.1.0-beta.1";
+export const FITNESS_SCHEMA_VERSION = "0.1.0-beta.2";
 export const MAX_BLOCK_DEPTH = 6;
 
 export const targetSchema = z.discriminatedUnion("kind", [
@@ -272,31 +272,40 @@ export const routineSegmentSchema = z.strictObject({
   targets: z.array(targetEntrySchema).min(1).max(20),
 });
 
+const longText = z.string().min(1).max(2000);
+
 export const routineCueSchema = z.strictObject({
+  id: text.optional(),
   atSeconds: z.number().nonnegative(),
   endSeconds: z.number().positive().optional(),
   segmentId: text.optional(),
   title: text.optional(),
   posture: text.optional(),
   resistance: text.optional(),
-  text: text.optional(),
+  text: longText.optional(),
+});
+
+export const stepsStructureSchema = z.strictObject({
+  kind: z.literal("steps"),
+  steps: z.array(plannedStepSchema).min(1).max(1000),
+});
+
+export const blocksStructureSchema = z.strictObject({
+  kind: z.literal("blocks"),
+  blocks: z.array(routineBlockSchema).min(1).max(200),
+});
+
+export const timelineStructureSchema = z.strictObject({
+  kind: z.literal("timeline"),
+  durationSeconds: z.number().positive().max(31_536_000),
+  segments: z.array(routineSegmentSchema).min(1).max(1000),
+  cues: z.array(routineCueSchema).max(2000).optional(),
 });
 
 export const routineStructureSchema = z.discriminatedUnion("kind", [
-  z.strictObject({
-    kind: z.literal("steps"),
-    steps: z.array(plannedStepSchema).min(1).max(1000),
-  }),
-  z.strictObject({
-    kind: z.literal("blocks"),
-    blocks: z.array(routineBlockSchema).min(1).max(200),
-  }),
-  z.strictObject({
-    kind: z.literal("timeline"),
-    durationSeconds: z.number().positive().max(31_536_000),
-    segments: z.array(routineSegmentSchema).min(1).max(1000),
-    cues: z.array(routineCueSchema).max(2000).optional(),
-  }),
+  stepsStructureSchema,
+  blocksStructureSchema,
+  timelineStructureSchema,
 ]);
 
 export const completedStepSchema = z.strictObject({
@@ -360,7 +369,7 @@ export const fitnessRoutineSchema = z.strictObject({
   name: text,
   sport: codeSchema,
   disciplines: z.array(codeSchema).max(20).optional(),
-  description: text.optional(),
+  description: longText.optional(),
   level: codeSchema.optional(),
   intent: sessionIntentSchema.optional(),
   qualities: z.array(codeSchema).max(20).optional(),
@@ -435,7 +444,7 @@ export const fitnessProgramSchema = z.strictObject({
   ...versionedEnvelopeSchema.shape,
   kind: z.literal("fitness.program"),
   name: text,
-  description: text.optional(),
+  description: longText.optional(),
   sport: codeSchema.optional(),
   disciplines: z.array(codeSchema).max(20).optional(),
   level: codeSchema.optional(),
@@ -520,11 +529,15 @@ export type FitnessTarget = z.output<typeof targetSchema>;
 export type FitnessLoad = z.output<typeof loadSchema>;
 export type RoutineSegment = z.output<typeof routineSegmentSchema>;
 export type RoutineCue = z.output<typeof routineCueSchema>;
+export type StepsStructure = z.output<typeof stepsStructureSchema>;
+export type BlocksStructure = z.output<typeof blocksStructureSchema>;
+export type TimelineStructure = z.output<typeof timelineStructureSchema>;
 export type RoutineStructure = z.output<typeof routineStructureSchema>;
 export type PlannedStep = z.output<typeof plannedStepSchema>;
 export type PerformedStep = z.output<typeof performedStepSchema>;
 export type WorkoutSegment = z.output<typeof workoutSegmentSchema>;
 export type WorkoutZone = z.output<typeof workoutZoneSchema>;
+export type ZoneDefinition = z.output<typeof zoneDefinitionSchema>;
 export type ZoneScheme = z.output<typeof zoneSchemeSchema>;
 export type PlannedSet = PlannedStep;
 export type PerformedSet = PerformedStep;

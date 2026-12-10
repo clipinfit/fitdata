@@ -130,7 +130,7 @@ export default function HomePage() {
               <div className="inline-flex w-fit max-w-full items-center gap-2 rounded-full border border-fd-border bg-fd-card px-3 py-1 font-mono text-[11px] text-fd-muted-foreground sm:text-xs">
                 <span className="size-2 shrink-0 rounded-full bg-emerald-500" />
                 <span className="truncate">
-                  0.1.0-beta.1 · Apache-2.0 · Open Specification
+                  0.1.0-beta.2 · Apache-2.0 · Open Specification
                 </span>
               </div>
 
@@ -350,7 +350,7 @@ export default function HomePage() {
             <FitDataMark className="size-4" />
             <span className="font-semibold text-fd-foreground">FitData</span>
             <span>·</span>
-            <span>v0.1.0-beta.1 · Apache-2.0</span>
+            <span>v0.1.0-beta.2 · Apache-2.0</span>
             <span>·</span>
             <span>Maintained by CLIPIN FIT</span>
           </div>

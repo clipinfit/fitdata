@@ -1,6 +1,6 @@
 {
   "name": "@fitdata/nutrition",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "FitData food and nutrient definitions, historical intake snapshots, serving calculations, meals, recipes, and goals",
   "license": "Apache-2.0",
   "author": "CLIPIN FIT",
@@ -55,7 +55,7 @@
   },
   "dependencies": {
     "zod": "^4.6.7",
-    "@fitdata/core": "0.1.0-beta.1"
+    "@fitdata/core": "0.1.0-beta.2"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

@@ -1,6 +1,6 @@
 {
   "name": "@fitdata/core",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Shared primitives, UCUM unit conversions, envelopes, and core records for the FitData specification",
   "license": "Apache-2.0",
   "author": "CLIPIN FIT",

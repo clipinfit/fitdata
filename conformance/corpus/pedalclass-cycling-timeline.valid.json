@@ -1,7 +1,7 @@
 {
   "format": "fitdata",
-  "version": "0.1.0-beta.1",
-  "domainVersions": { "core": "0.1.0-beta.1", "fitness": "0.1.0-beta.1" },
+  "version": "0.1.0-beta.2",
+  "domainVersions": { "core": "0.1.0-beta.2", "fitness": "0.1.0-beta.2" },
   "profiles": ["fitdata:core", "fitdata:fitness"],
   "requiredProfiles": ["fitdata:profile.closed_graph"],
   "references": "closed",

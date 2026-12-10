@@ -1,9 +1,10 @@
 # FitData Core Specification
 
-Status: implemented draft (`0.1.0-beta.1`).
+Status: implemented draft (`0.1.0-beta.2`).
 
 `@fitdata/core` defines shared primitives, UCUM units, the canonical measurement
-vocabulary, optional-ownership envelopes, and four domain-neutral record kinds.
+vocabulary, optional-ownership envelopes, strict JSON preflight (`inspectJson`)
+with an explicit `stripUndefined` helper, and four domain-neutral record kinds.
 Domain records (health, fitness, nutrition) build on these primitives in their
 own packages.
 

@@ -1,13 +1,13 @@
 {
   "format": "fitdata",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "profiles": [
     "fitdata:core",
     "fitdata:nutrition"
   ],
   "producer": {
     "name": "fitdata-examples",
-    "version": "0.1.0-beta.1"
+    "version": "0.1.0-beta.2"
   },
   "references": "closed",
   "records": [

@@ -1,3 +1,4 @@
+export { stripUndefined } from "@fitdata/core";
 export { convertQuantity, scaleNutrients } from "./calculations.js";
 export { currentRecords } from "./history.js";
 export type { JsonLinesStreamEvent, JsonLinesStreamOptions } from "./io.js";

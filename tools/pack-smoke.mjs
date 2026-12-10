@@ -123,10 +123,11 @@ for (const record of JSON.parse(readFileSync('fitness.json', 'utf8')).records) {
   await writeFile(
     join(consumer, "consumer.mts"),
     `import { readFileSync } from 'node:fs';
-import { parseDocument, type FitDataDocument } from '@fitdata/sdk';
+import { parseDocument, stripUndefined, type FitDataDocument } from '@fitdata/sdk';
+import { parseDocument as parseDocumentCore } from '@fitdata/sdk/core';
 import { mapStravaActivities } from '@fitdata/sdk/mappers';
 import { compareDecimal, convertQuantity, recordEnvelopeSchema } from '@fitdata/core';
-import { validateFitnessRecord, plannedSetSchema, performedSetSchema, type Workout } from '@fitdata/fitness';
+import { FITNESS_SPORTS, getActiveSegmentAt, timelineStructureSchema, validateFitnessRecord, plannedSetSchema, performedSetSchema, type Workout } from '@fitdata/fitness';
 import { createRequire } from 'node:module';
 import { validateNutritionRecord, validateMealEntries, type Food, type FoodIntake, type Meal } from '@fitdata/nutrition';
 import { createFoodIntake } from '@fitdata/nutrition/calculations';
@@ -134,8 +135,12 @@ import { validateHealthRecord, findLabTestsByLoinc, getBiomarker, type LabResult
 import { canonicalLabRegistry } from '@fitdata/health/lab-registry';
 const parsed = parseDocument(readFileSync('fitness.json', 'utf8'));
 if (!parsed.ok) throw new Error(JSON.stringify(parsed.issues));
+if (!parseDocumentCore(readFileSync('fitness.json', 'utf8')).ok) throw new Error('@fitdata/sdk/core parseDocument failed');
+if ('x' in stripUndefined({ a: 1, x: undefined })) throw new Error('stripUndefined export failed');
 const document: FitDataDocument = parsed.value;
 if (document.records.length !== 5) throw new Error('Missing fitness records');
+const timelineRoutine = document.records.find(r => r.kind === 'fitness.routine' && r.structure.kind === 'timeline');
+if (!timelineRoutine || timelineRoutine.kind !== 'fitness.routine' || timelineRoutine.structure.kind !== 'timeline' || !timelineStructureSchema.safeParse(timelineRoutine.structure).success || !getActiveSegmentAt(timelineRoutine.structure, 0) || FITNESS_SPORTS.indoor_cycling !== 'fitdata:indoor_cycling') throw new Error('Fitness timeline/codes export failed');
 const workoutRecord = document.records.find(r => r.kind === 'fitness.workout');
 const fitnessResult = validateFitnessRecord(workoutRecord);
 if (!fitnessResult.ok || fitnessResult.value.kind !== 'fitness.workout') throw new Error('Fitness package validation failed');
@@ -169,7 +174,7 @@ if (typedResult.test.kind !== 'identified') throw new Error('Lab result lost its
 const reportDoc = parseDocument(readFileSync('report.json', 'utf8'));
 if (!reportDoc.ok || reportDoc.value.records.filter(r => r.kind === 'health.lab_result').length !== 22) throw new Error('Complete report document export failed');
 const labRegistry = JSON.parse(readFileSync(createRequire(import.meta.url).resolve('@fitdata/health/lab-registry.json'), 'utf8'));
-if (labRegistry.version !== '0.1.0-beta.1' || labRegistry.biomarkers.length !== 55 || labRegistry.tests.length !== 87) throw new Error('Registry JSON export failed');
+if (labRegistry.version !== '0.1.0-beta.2' || labRegistry.biomarkers.length !== 55 || labRegistry.tests.length !== 87) throw new Error('Registry JSON export failed');
 const glucoseTests = findLabTestsByLoinc('2345-7', canonicalLabRegistry);
 if (glucoseTests.length !== 1 || !getBiomarker({ id: 'fitdata:glucose', version: '1' }, canonicalLabRegistry)) throw new Error('Registry lookup exports failed');
 if (compareDecimal('0.10000000000000001', '0.1') !== 1) throw new Error('Lost digits');

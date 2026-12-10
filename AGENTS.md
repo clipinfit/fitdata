@@ -1,6 +1,6 @@
 # Releases and versioning
 
-FitData publishes public beta prereleases (`0.1.0-beta.1`) under the Apache-2.0
+FitData publishes public beta prereleases (`0.1.0-beta.2`) under the Apache-2.0
 license. Keep all FitData-owned package, schema, registry, mapper, and producer
 versions aligned via `npm run check:release`. Keep root workspace and `apps/web`
 private; the five publishable packages under `packages/` declare
@@ -11,7 +11,7 @@ match the FitData release version. Record revisions and definition references
 describe data; they are not project release numbers.
 
 Once a beta or stable version is published to npm, treat that version as
-immutable and increment SemVer (`0.1.0-beta.2`, `0.1.0`, etc.) for subsequent
+immutable and increment SemVer (`0.1.0-beta.3`, `0.1.0`, etc.) for subsequent
 publications.
 
 # Keep everything current

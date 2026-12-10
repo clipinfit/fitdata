@@ -17,7 +17,7 @@ import {
 } from "@fitdata/core";
 import { z } from "zod";
 
-export const NUTRITION_SCHEMA_VERSION = "0.1.0-beta.1";
+export const NUTRITION_SCHEMA_VERSION = "0.1.0-beta.2";
 const names = z.array(localizedTextSchema).min(1).max(100);
 const amount = z.number().positive().max(Number.MAX_SAFE_INTEGER);
 export const massAmountSchema = z.strictObject({

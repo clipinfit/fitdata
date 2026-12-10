@@ -82,7 +82,7 @@ export const sourceIdSchema = z.union([
   z.int().nonnegative().safe(),
 ]);
 export const nullableNumber = z.number().nonnegative().nullable().optional();
-export const mapperVersion = "0.1.0-beta.1";
+export const mapperVersion = "0.1.0-beta.2";
 export const namespacedId = (
   provider: string,
   subject: string,

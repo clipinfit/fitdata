@@ -57,3 +57,39 @@ export function inspectJson(input: unknown): Issue[] {
   const issue = visit(input, "", 0);
   return issue ? [issue] : [];
 }
+
+/**
+ * Recursively omit plain-object properties whose value is `undefined`.
+ * Preserves array indices (including invalid `undefined` elements), non-plain
+ * objects, and cycles so `inspectJson` still enforces strict JSON validation.
+ */
+export function stripUndefined<T>(value: T): T {
+  const seen = new WeakMap<object, object>();
+  function clean(current: unknown): unknown {
+    if (current === null || typeof current !== "object") return current;
+    const existing = seen.get(current);
+    if (existing !== undefined) return existing;
+    if (Array.isArray(current)) {
+      const out: unknown[] = new Array(current.length);
+      seen.set(current, out);
+      for (let i = 0; i < current.length; i++) out[i] = clean(current[i]);
+      return out;
+    }
+    const proto = Object.getPrototypeOf(current);
+    if (proto !== Object.prototype && proto !== null) return current;
+    const out: Record<string, unknown> =
+      proto === null ? Object.create(null) : {};
+    seen.set(current, out);
+    for (const [key, child] of Object.entries(current)) {
+      if (child === undefined) continue;
+      Object.defineProperty(out, key, {
+        value: clean(child),
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+    }
+    return out;
+  }
+  return clean(value) as T;
+}

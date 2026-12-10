@@ -1,6 +1,6 @@
 # FitData Specification
 
-Status: public beta (`0.1.0-beta.1`).
+Status: public beta (`0.1.0-beta.2`).
 
 FitData is an open, vendor-neutral, language-agnostic specification for portable
 health (wearables, sleep, subjective health, and clinical laboratory data),
@@ -54,9 +54,9 @@ fitness (workouts and timed classes), and nutrition data.
 
 A FitData document declares:
 - `format: "fitdata"` and `version` matching an accepted wire format version
-  (`SUPPORTED_FORMAT_VERSIONS`, currently `["0.1.0-beta.1"]`; within a `0.1.x`
-  or `1.x` line, readers may accept prior compatible minor wire versions without
-  breaking exact package-release coupling)
+  (`SUPPORTED_FORMAT_VERSIONS`, currently `["0.1.0-beta.1", "0.1.0-beta.2"]`;
+  within a `0.1.x` or `1.x` line, readers accept prior compatible minor wire
+  versions without breaking exact package-release coupling)
 - Optional `domainVersions` (`core`, `health`, `fitness`, `nutrition`)
 - Optional `profiles` (advisory; unknown optional profiles are ignored) and
   `requiredProfiles` (validators MUST reject unknown required profiles unless

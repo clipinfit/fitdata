@@ -1,6 +1,6 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="brand/fitdata-mark-dark.svg"><img src="brand/fitdata-mark-light.svg" width="36" height="36" alt=""></picture> FitData
 
-FitData is an open beta specification (`0.1.0-beta.1`, Apache-2.0) and library
+FitData is an open beta specification (`0.1.0-beta.2`, Apache-2.0) and library
 for portable health, fitness, and nutrition data. It provides typed records,
 validation, JSON/JSONL import and export, and offline source mappers. The
 implementation is a Turborepo workspace with domain-owned TypeScript packages
@@ -39,7 +39,7 @@ The [complete laboratory report](examples/domains/health/complete-report.md)
 shows blood and urine panels, source ranges, and missing values inside a closed
 FitData document.
 
-Current public beta release: `0.1.0-beta.1` (Apache-2.0). Run `npm run check:release`
+Current public beta release: `0.1.0-beta.2` (Apache-2.0). Run `npm run check:release`
 to verify package, schema, and registry alignment. See
 [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
