@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import {
+  parseDocument,
+  parseJsonLines,
+  serializeJsonLines,
+} from "@fitdata/sdk";
+import { mapStravaActivities } from "@fitdata/sdk/mappers";
 import { build } from "esbuild";
-import { parseDocument, parseJsonLines, serializeJsonLines } from "fitdata";
-import { mapStravaActivities } from "fitdata/mappers";
 
 const source = JSON.parse(
   await readFile(
@@ -31,7 +35,7 @@ assert.equal(
 const bundled = await build({
   stdin: {
     contents:
-      'export * from "fitdata"; export * from "fitdata/mappers"; export * from "@fitdata/core"; export * from "@fitdata/health"; export * from "@fitdata/health/lab-registry"; export * from "@fitdata/fitness"; export * from "@fitdata/nutrition";',
+      'export * from "@fitdata/sdk"; export * from "@fitdata/sdk/mappers"; export * from "@fitdata/core"; export * from "@fitdata/health"; export * from "@fitdata/health/lab-registry"; export * from "@fitdata/fitness"; export * from "@fitdata/nutrition";',
     resolveDir: process.cwd(),
   },
   bundle: true,
@@ -81,7 +85,7 @@ assert.ok(
 );
 const wearablesMapperBundle = await build({
   stdin: {
-    contents: 'export { mapWearablesPoints } from "fitdata/mappers";',
+    contents: 'export { mapWearablesPoints } from "@fitdata/sdk/mappers";',
     resolveDir: process.cwd(),
   },
   bundle: true,

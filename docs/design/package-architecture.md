@@ -10,7 +10,7 @@ or a separate repo.
 
 ```mermaid
 flowchart TD
-  SDK[fitdata: document and import orchestration] --> Core[@fitdata/core]
+  SDK[@fitdata/sdk: document and import orchestration] --> Core[@fitdata/core]
   SDK --> Health[@fitdata/health]
   SDK --> Fitness[@fitdata/fitness]
   SDK --> Nutrition[@fitdata/nutrition]
@@ -114,7 +114,7 @@ contracts that FitData must accommodate permanently. A future migration can
 convert historical data and then retire the old domain models. Any conversion
 needed for that migration belongs in the consumer repository.
 
-All seven existing entry points remain at `fitdata/mappers` for now. The CLIPIN
+All seven existing entry points remain at `@fitdata/sdk/mappers` for now. The CLIPIN
 workout and nutrition mappers are prototypes for the old CLI data. They are not
 planned public domain adapters. The earlier proposal to expose
 `@fitdata/fitness/mappers/clipin` is withdrawn. Review these prototypes for removal
@@ -155,7 +155,7 @@ for every new definition. Do not bundle a food database into the first release.
 | Mapper/algorithm | Transformation behavior recorded in provenance | Change a unit interpretation or a formula |
 
 All five publishable packages (`@fitdata/core`, `@fitdata/health`,
-`@fitdata/fitness`, `@fitdata/nutrition`, `fitdata`) align in lockstep via
+`@fitdata/fitness`, `@fitdata/nutrition`, `@fitdata/sdk`) align in lockstep via
 `npm run check:release` during `0.x`. Record revisions, canonical definition
 versions (`"1"`), and external source versions remain independent data provenance.
 

@@ -21,7 +21,7 @@ if (result.ok && result.value.kind === "fitness.workout") {
 `validateFitnessRecord` checks structure, quantities, loads, targets (including
 ramps and basis-relative targets), segment windows, cues, local step IDs, and
 scheduled timezones. It returns a `references_unchecked` warning when a record
-contains external references. Use `validateDocument` from `fitdata` for full
+contains external references. Use `validateDocument` from `@fitdata/sdk` for full
 document graph validation.
 
 Structural JSON Schema is exported at `@fitdata/fitness/schema.json`. Read the

@@ -98,6 +98,6 @@ Supported built-in profiles:
 
 Run `npm run vectors` to validate the language-agnostic conformance suite under
 [conformance/](conformance/README.md). External adapters live in
-`fitdata/mappers` and include Strava API, Garmin activity/daily, decoded FIT,
+`@fitdata/sdk/mappers` and include Strava API, Garmin activity/daily, decoded FIT,
 Convex Wearables (events, points, rollups, menstrual cycles), Apple HealthKit,
 Android Health Connect, Hevy CSV, Strong CSV, GPX, and Open Food Facts v3.6.

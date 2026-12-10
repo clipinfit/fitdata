@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import {
+  parseJsonLines,
+  serializeJsonLines,
+  validateDocument,
+} from "@fitdata/sdk";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
-import { parseJsonLines, serializeJsonLines, validateDocument } from "fitdata";
 
 const root = new URL("../conformance/", import.meta.url);
 const manifest = JSON.parse(

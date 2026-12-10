@@ -123,8 +123,8 @@ for (const record of JSON.parse(readFileSync('fitness.json', 'utf8')).records) {
   await writeFile(
     join(consumer, "consumer.mts"),
     `import { readFileSync } from 'node:fs';
-import { parseDocument, type FitDataDocument } from 'fitdata';
-import { mapStravaActivities } from 'fitdata/mappers';
+import { parseDocument, type FitDataDocument } from '@fitdata/sdk';
+import { mapStravaActivities } from '@fitdata/sdk/mappers';
 import { compareDecimal, convertQuantity, recordEnvelopeSchema } from '@fitdata/core';
 import { validateFitnessRecord, plannedSetSchema, performedSetSchema, type Workout } from '@fitdata/fitness';
 import { createRequire } from 'node:module';

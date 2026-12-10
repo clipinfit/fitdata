@@ -42,10 +42,10 @@ type ValidationResult<T> =
 
 ## Layer 2: Full document graph validation
 
-Call `validateDocument(input, options?)` from `fitdata` at every import or API boundary:
+Call `validateDocument(input, options?)` from `@fitdata/sdk` at every import or API boundary:
 
 ```ts
-import { validateDocument } from "fitdata";
+import { validateDocument } from "@fitdata/sdk";
 
 const checked = validateDocument(rawDocument);
 if (!checked.ok) {

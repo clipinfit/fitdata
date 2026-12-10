@@ -31,7 +31,7 @@ portable health, fitness, and nutrition data.
 
 - FitData follows [Semantic Versioning 2.0.0](https://semver.org/).
 - All five packages (`@fitdata/core`, `@fitdata/health`, `@fitdata/fitness`,
-  `@fitdata/nutrition`, `fitdata`) publish in lockstep during `0.x`.
+  `@fitdata/nutrition`, `@fitdata/sdk`) publish in lockstep during `0.x`.
 - Once a version is published to npm or tagged as a release, that version is
   immutable.
 - Every generated JSON Schema carries an immutable `$id` URI

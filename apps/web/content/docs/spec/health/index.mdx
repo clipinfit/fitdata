@@ -39,7 +39,7 @@ validateHealthRecord(labResult, { labRegistry: canonicalLabRegistry });
 
 The package root does not load the packaged lab registry. Import it from `@fitdata/health/lab-registry` only when you validate identified lab tests or results. Without a registry, those records fail with `lab_registry_required` instead of passing unchecked.
 
-`validateDocument` and `validateRecord` from `fitdata` use the canonical registry by default.
+`validateDocument` and `validateRecord` from `@fitdata/sdk` use the canonical registry by default.
 
 ## Profile and schema
 

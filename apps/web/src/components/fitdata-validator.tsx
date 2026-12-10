@@ -5,7 +5,7 @@ import { validateFitnessRecord } from "@fitdata/fitness";
 import { validateHealthRecord } from "@fitdata/health";
 import { canonicalLabRegistry } from "@fitdata/health/lab-registry";
 import { validateNutritionRecord } from "@fitdata/nutrition";
-import { currentRecords, validateDocument } from "fitdata";
+import { currentRecords, validateDocument } from "@fitdata/sdk";
 import {
   AlertTriangle,
   CheckCircle2,

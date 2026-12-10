@@ -24,9 +24,9 @@ commercial-food catalogue.
 | `@fitdata/health` | `health.sleep`, `health.status`, `health.checkin`, `health.biomarker`, `health.lab_test`, `health.specimen`, `health.lab_result`, `health.lab_report`, and the 55-biomarker / 87-test LOINC registry |
 | `@fitdata/fitness` | `fitness.routine` (steps and timed class timelines with ramps/cues), `fitness.workout`, `fitness.threshold`, `fitness.program`, `fitness.assignment`, `fitness.profile` |
 | `@fitdata/nutrition` | `nutrition.food`, `nutrition.nutrient`, `nutrition.intake`, `nutrition.meal`, `nutrition.goal`, `nutrition.recipe`, `nutrition.profile`, and serving calculations |
-| `fitdata` | Unified document composition of all four domains, profiles, JSON/JSONL & streaming I/O, history, offline provider mappers |
+| `@fitdata/sdk` | Unified document composition of all four domains, profiles, JSON/JSONL & streaming I/O, history, offline provider mappers |
 
-All four domain packages compose directly into the `fitdata` document schema using
+All four domain packages compose directly into the `@fitdata/sdk` document schema using
 uniform `domain.noun` kinds and optional ownership metadata. See the
 [top-level specification](SPEC.md),
 [entity model and kind naming RFC](docs/design/entity-model-and-naming.md),
@@ -62,8 +62,8 @@ Run `npm run schema` after changing structural schemas.
 After `npm run build`, code inside this package can use its package exports:
 
 ```ts
-import { serializeJsonLines } from "fitdata";
-import { mapStravaActivities } from "fitdata/mappers";
+import { serializeJsonLines } from "@fitdata/sdk";
+import { mapStravaActivities } from "@fitdata/sdk/mappers";
 
 const result = mapStravaActivities([], {
   subject: "example:athlete",
@@ -89,7 +89,7 @@ connect to accounts or call provider APIs.
 - [Nutrition specification](packages/nutrition/SPEC.md): foods, canonical nutrients, intakes, meals, recipes, and goals.
 - [Conformance suite](conformance/README.md), [Contributing](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Governance](GOVERNANCE.md), [Changelog](CHANGELOG.md), and [Security](SECURITY.md).
 
-Offline mappers in `fitdata/mappers` normalize Strava API activities/streams,
+Offline mappers in `@fitdata/sdk/mappers` normalize Strava API activities/streams,
 Garmin activities/dailies, decoded FIT messages, Convex Wearables (events,
 points, rollups, menstrual cycles), Apple HealthKit, Android Health Connect,
 Hevy CSV, Strong CSV, GPX, and Open Food Facts v3.6. Binary FIT decoding,

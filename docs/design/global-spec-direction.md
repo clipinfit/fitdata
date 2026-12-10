@@ -56,7 +56,7 @@ requirements and independent examples.
 | `@fitdata/health` | Sleep, status periods, check-ins, biomarkers, lab tests, specimens, results, reports, reference ranges, LOINC-mapped lab registry | Standalone records with validators, JSON Schema, examples, tests; composed by the `fitdata` document |
 | `@fitdata/fitness` | Workouts, plans, exercise references, sets/steps, targets, loads, thresholds | Extracted with standalone validation and schema; composed by M1 |
 | `@fitdata/nutrition` | Food and nutrient definitions, compositions, servings, historical intake snapshots, meals, aggregates | Experimental standalone records with calculations, record/relationship validators, JSON Schema, examples, tests |
-| `fitdata` in `packages/sdk` | Unified document composition, source mappers, JSON/JSONL, streaming validation, calculations | Composes core, health, fitness, and nutrition |
+| `@fitdata/sdk` in `packages/sdk` | Unified document composition, source mappers, JSON/JSONL, streaming validation, calculations | Composes core, health, fitness, and nutrition |
 
 Fitness owns its domain contract. Keep domain mappers, registries, and
 calculations in that domain package through explicit subpath exports. Extract

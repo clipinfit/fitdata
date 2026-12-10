@@ -279,7 +279,7 @@ per package rather than carrying legacy aliases:
 4. **`@fitdata/nutrition`** — Rename kinds to `nutrition.food`, `nutrition.nutrient`,
    `nutrition.intake`, `nutrition.meal`, and `nutrition.goal`; replace `intakeAggregate`
    with `core.summary`; make `subject` optional on event records.
-5. **`fitdata` (SDK)** — Compose all four domain packages into the unified document
+5. **`@fitdata/sdk` (SDK)** — Compose all four domain packages into the unified document
    schema, make document `producer` optional, update mappers, regenerate all JSON
    Schemas, and update examples and tests.
 

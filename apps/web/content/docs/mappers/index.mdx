@@ -3,10 +3,10 @@ title: Offline Provider Mappers
 description: Normalize external fitness and wearable payloads into validated FitData documents with source preservation.
 ---
 
-Import offline mappers from `fitdata/mappers`. Every mapper accepts an `unknown` input array plus an explicit `MappingContext`:
+Import offline mappers from `@fitdata/sdk/mappers`. Every mapper accepts an `unknown` input array plus an explicit `MappingContext`:
 
 ```ts
-import { mapStravaActivities } from "fitdata/mappers";
+import { mapStravaActivities } from "@fitdata/sdk/mappers";
 
 const result = mapStravaActivities(items, {
   subject: "example:athlete",

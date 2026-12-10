@@ -9,8 +9,8 @@ import {
   canonicalNutrientRegistry,
   NUTRITION_SCHEMA_VERSION,
 } from "@fitdata/nutrition";
-import { documentHeader, FORMAT_VERSION } from "fitdata";
-import { mapperVersion } from "fitdata/mappers";
+import { documentHeader, FORMAT_VERSION } from "@fitdata/sdk";
+import { mapperVersion } from "@fitdata/sdk/mappers";
 
 const root = new URL("../", import.meta.url);
 const rootPkg = JSON.parse(

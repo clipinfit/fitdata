@@ -1,5 +1,5 @@
 {
-  "name": "fitdata",
+  "name": "@fitdata/sdk",
   "version": "0.1.0-beta.1",
   "description": "Portable health, fitness, and nutrition data specification SDK, validators, JSON/JSONL I/O, and offline mappers",
   "license": "Apache-2.0",

@@ -19,7 +19,7 @@ Every domain owns its structural schemas, semantic checks, and generated JSON Sc
 | `@fitdata/health` | `health.sleep`, `health.status`, `health.checkin`, `health.biomarker`, `health.lab_test`, `health.specimen`, `health.lab_result`, `health.lab_report`, and the 55-biomarker / 87-test LOINC registry |
 | `@fitdata/fitness` | `fitness.routine` (step-based and timeline-based), `fitness.workout` (wearable and structured), `fitness.threshold`, `fitness.program`, `fitness.assignment`, `fitness.profile` |
 | `@fitdata/nutrition` | `nutrition.food`, `nutrition.nutrient`, `nutrition.intake`, `nutrition.meal`, `nutrition.goal`, `nutrition.recipe`, `nutrition.profile`, and `createFoodIntake` serving calculations |
-| `fitdata` | Unified document composition of all four domains, profiles, JSON/JSONL, streaming I/O, history, and offline provider mappers |
+| `@fitdata/sdk` | Unified document composition of all four domains, profiles, JSON/JSONL, streaming I/O, history, and offline provider mappers |
 
 ## Quick example
 
@@ -31,8 +31,8 @@ import {
   parseDocument,
   serializeJsonLines,
   validateDocument,
-} from "fitdata";
-import { mapStravaActivities } from "fitdata/mappers";
+} from "@fitdata/sdk";
+import { mapStravaActivities } from "@fitdata/sdk/mappers";
 
 const mapped = mapStravaActivities(stravaPayload, {
   subject: "example:athlete",

@@ -11,7 +11,7 @@ FitData is organized as a Turborepo monorepo of domain-owned TypeScript packages
 - **`@fitdata/health`** → depends only on `@fitdata/core` and `zod`.
 - **`@fitdata/fitness`** → depends only on `@fitdata/core` and `zod`.
 - **`@fitdata/nutrition`** → depends only on `@fitdata/core` and `zod`.
-- **`fitdata`** (SDK) → composes `@fitdata/core`, `@fitdata/health`, `@fitdata/fitness`, and `@fitdata/nutrition`, plus document validation, JSON/JSONL I/O, history, and offline mappers.
+- **`@fitdata/sdk`** (SDK) → composes `@fitdata/core`, `@fitdata/health`, `@fitdata/fitness`, and `@fitdata/nutrition`, plus document validation, JSON/JSONL I/O, history, and offline mappers.
 
 Domains never import each other or the SDK, and no package depends on a database, UI framework, or network client.
 
@@ -23,9 +23,9 @@ Domains never import each other or the SDK, and no package depends on a database
 | `@fitdata/health` | `health.*` schemas, `validateHealthRecord`, `validateLabReportGraph`, `findLabTestsByLoinc`, `convertLabConcentration` | `@fitdata/health/lab-registry` (`canonicalLabRegistry`), `@fitdata/health/lab-registry.json`, `@fitdata/health/schema.json` |
 | `@fitdata/fitness` | `fitness.*` schemas, `validateFitnessRecord`, `fitnessMetrics` | `@fitdata/fitness/schema.json` |
 | `@fitdata/nutrition` | `nutrition.*` schemas, `validateNutritionRecord`, `validateMealEntries`, `createFoodIntake` | `@fitdata/nutrition/calculations`, `@fitdata/nutrition/schema.json` |
-| `fitdata` | `validateDocument`, `parseDocument`, `parseJsonLines`, `serializeDocument`, `serializeJsonLines`, `currentRecords`, `convertQuantity`, `scaleNutrients` | `fitdata/mappers`, `fitdata/schema.json` |
+| `@fitdata/sdk` | `validateDocument`, `parseDocument`, `parseJsonLines`, `serializeDocument`, `serializeJsonLines`, `currentRecords`, `convertQuantity`, `scaleNutrients` | `@fitdata/sdk/mappers`, `@fitdata/sdk/schema.json` |
 
 ## Runtime compatibility
 
-- Targets Node.js 22+ and modern browsers (verified by `npm run smoke`, which bundles both `fitdata` and standalone `@fitdata/fitness` for browsers with esbuild).
+- Targets Node.js 22+ and modern browsers (verified by `npm run smoke`, which bundles both `@fitdata/sdk` and standalone `@fitdata/fitness` for browsers with esbuild).
 - All packages ship ESM with generated `.d.ts` TypeScript declarations and JSON Schema Draft 2020-12 files.

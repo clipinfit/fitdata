@@ -3,12 +3,12 @@ title: Serialization & History
 description: Parse and serialize FitData JSON and JSONL streams, and compute active record views with tombstones.
 ---
 
-`fitdata` provides bounded text parsers, lossless serializers, and deterministic revision resolution.
+`@fitdata/sdk` provides bounded text parsers, lossless serializers, and deterministic revision resolution.
 
 ## JSON documents
 
 ```ts
-import { parseDocument, serializeDocument } from "fitdata";
+import { parseDocument, serializeDocument } from "@fitdata/sdk";
 
 const parsed = parseDocument(jsonText);
 if (parsed.ok) {
@@ -23,7 +23,7 @@ if (parsed.ok) {
 FitData JSONL places the document header on line 1 (all document envelope fields except `records`), followed by one JSON-serialized record per subsequent line:
 
 ```ts
-import { parseJsonLines, serializeJsonLines } from "fitdata";
+import { parseJsonLines, serializeJsonLines } from "@fitdata/sdk";
 
 const jsonl = serializeJsonLines(document);
 const roundTripped = parseJsonLines(jsonl);
@@ -37,7 +37,7 @@ const roundTripped = parseJsonLines(jsonl);
 Because FitData documents can include multiple revisions of the same logical `id` alongside `core.tombstone` deletions, call `currentRecords(document)` to obtain the current active set:
 
 ```ts
-import { currentRecords, parseDocument } from "fitdata";
+import { currentRecords, parseDocument } from "@fitdata/sdk";
 
 const parsed = parseDocument(historyJson);
 if (parsed.ok) {
