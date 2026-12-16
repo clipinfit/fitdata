@@ -16,5 +16,9 @@ export {
   mapWearablesEvents,
   mapWearablesMenstrualCycles,
   mapWearablesPoints,
+  WEARABLES_PROVIDER_SCORE_MAP,
+  WEARABLES_PROVIDER_SCORE_NAMES,
   WEARABLES_SERIES_MAP,
+  WEARABLES_UNMAPPED_SERIES,
+  wearablesProviderNamespace,
 } from "./wearables.js";
