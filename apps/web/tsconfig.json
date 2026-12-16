@@ -20,9 +20,6 @@
     "paths": {
       "@/*": [
         "./src/*"
-      ],
-      "fumadocs-mdx:collections/*": [
-        "./.source/*"
       ]
     },
     "plugins": [
@@ -36,7 +33,6 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".source/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
