@@ -7,6 +7,41 @@ and FitData adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+- Cloud provider DTO mappers in `@fitdata/sdk/mappers`:
+  - Oura API v2: `mapOuraWorkouts`, `mapOuraSleep`, `mapOuraHeartRate`,
+    `mapOuraDailyActivity`, `mapOuraDailyReadiness`, `mapOuraDailySleep`, and
+    `mapOuraDailySpo2`. Deleted sleep documents become `core.tombstone` records.
+  - Ultrahuman Partnership API: `mapUltrahumanMetrics`.
+  - Google Health API v4: `mapGoogleHealthDataPoints`.
+  - Withings API: `mapWithingsMeasureGroups`, `mapWithingsWorkouts`,
+    `mapWithingsSleep`, and `mapWithingsActivity`, plus `withingsDecimal` for
+    exact measure decoding.
+- Core metric codes: `fitdata:heart_rate_walking`, `fitdata:pulse_wave_velocity`,
+  `fitdata:bone_mass`, `fitdata:body_water`, `fitdata:body_water_mass`,
+  `fitdata:basal_body_temperature`, `fitdata:skin_temperature_deviation`,
+  `fitdata:skin_temperature_trend_deviation` (both in `K`),
+  `fitdata:running_stance_time_balance`, and `fitdata:running_vertical_ratio`.
+- Convex Wearables crosswalk for `@clipin/convex-wearables` 2.1.0: 21 new series
+  types mapped, plus `WEARABLES_PROVIDER_SCORE_MAP`,
+  `WEARABLES_PROVIDER_SCORE_NAMES`, `WEARABLES_UNMAPPED_SERIES`, and
+  `wearablesProviderNamespace`. A test checks the crosswalk against a stored
+  copy of the upstream series list.
+
+### Changed
+- `mapWearablesPoints` maps provider-defined scores to the provider namespace
+  with the provider's native name. `recovery_score` no longer maps to
+  `fitdata:recovery_score`: Oura becomes `oura:readiness_score`, Ultrahuman
+  `ultrahuman:recovery_index`, Suunto `suunto:recovery_balance`, and other
+  providers `<provider>:recovery_score`. `cardiovascular_age` and
+  `breathing_disturbance_index` follow the same rule.
+- Unmapped Convex Wearables series types now explain why in the
+  `unsupported_series` issue message.
+
+### Removed
+- `WEARABLES_SERIES_MAP` entries that no Convex Wearables release defines:
+  `polar_nightly_recharge`, `water_intake`, `whoop_recovery`, and `whoop_strain`.
+
 ## [0.1.0-beta.2] - 2026-12-10
 
 ### Added

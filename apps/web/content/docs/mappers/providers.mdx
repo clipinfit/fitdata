@@ -10,6 +10,12 @@ All offline mappers live under `@fitdata/sdk/mappers` and emit canonical `domain
 | `mapStravaActivities` | `{ activity, streams? }` (Strava API + `key_by_type` streams) | `fitness.workout` + optional `core.series` |
 | `mapGarminActivities` | Flat summary or `{ activityId?, summary, samples? }` | `fitness.workout` + optional `core.series` |
 | `mapGarminDailies` | Daily summary with `summaryId`, `calendarDate`, UTC start/duration | `core.summary` (`scope: { kind: "day" }`) |
+| `mapOuraWorkouts`, `mapOuraSleep`, `mapOuraHeartRate` | Oura API v2 `workout`, `sleep`, and `heartrate` collection items | `fitness.workout`, `health.sleep` or `core.tombstone`, `core.measurement` |
+| `mapOuraDailyActivity`, `mapOuraDailyReadiness`, `mapOuraDailySleep`, `mapOuraDailySpo2` | Oura API v2 daily collection items | `core.summary` (`scope: { kind: "day" }`) |
+| `mapUltrahumanMetrics` | Ultrahuman Partnership API `metric_data` items with the requested `date` added | `health.sleep`, `core.series`, `core.summary` |
+| `mapGoogleHealthDataPoints` | `{ dataType, dataPoint }` from Google Health API v4 | `fitness.workout`, `health.sleep`, `core.measurement` |
+| `mapWithingsMeasureGroups` | Withings `getmeas` measure groups | `core.measurement` |
+| `mapWithingsWorkouts`, `mapWithingsSleep`, `mapWithingsActivity` | Withings `getworkouts` items, `{ summary, segments? }` sleep nights, `getactivity` days | `fitness.workout`, `health.sleep`, `core.summary` |
 | `mapFitMessages` | Decoded FIT message objects (sessions, laps, records) | `fitness.workout`, `core.series` |
 | `mapGpx` | GPX track/segment XML strings | `fitness.workout`, `core.series` |
 | `mapWearablesEvents` | `{ provider, dataSourceId, event }` | `health.sleep` or `fitness.workout` |
@@ -34,10 +40,30 @@ All offline mappers live under `@fitdata/sdk/mappers` and emit canonical `domain
 - Converts UTC epoch seconds directly without double-applying `startTimeOffsetInSeconds`. Prefers `elapsedDurationInSeconds`; falls back to `durationInSeconds` with a `duration_assumption` warning.
 - Dailies require an explicit `calendarDate` and do not synthesize total energy or invent a timezone.
 
-## Wearables & Native Health (`mapWearables*`, `mapAppleHealth`, `mapHealthConnect`)
+## Cloud provider APIs (Oura, Ultrahuman, Google Health, Withings)
+
+These mappers read the provider's own API payload. They do not call the provider; your code fetches the data and passes the documents in. Rules that apply to all four:
+
+- Daily values become one `core.summary` for the provider's calendar day. The mapper does not invent a timezone or a midnight timestamp.
+- Nightly vitals reported with a sleep (mean and minimum heart rate, HRV, respiratory rate) stay as metrics on the `health.sleep` record.
+- Sleep stage intervals are merged when adjacent and equal. Gaps stay visible.
+- Provider-defined scores keep the provider namespace, for example `oura:readiness_score`, `ultrahuman:recovery_index`, and `withings:sleep_score`. Values whose meaning is not established, such as Oura workout calories, also stay namespaced (`oura:calories`).
+- Skin temperature deviations use `fitdata:skin_temperature_deviation` in `K`. A difference of 1 Cel equals 1 K; never convert a deviation with an absolute-temperature offset.
+- Unknown metric, data, measure, or sleep-state types produce a warning and no record. They never fail the batch.
+
+Provider notes:
+
+- **Oura.** A sleep document with `type: "deleted"` becomes a `core.tombstone` with the same record ID. `equivalent_walking_distance` is an estimate and stays `oura:equivalent_walking_distance`.
+- **Ultrahuman.** The API returns metrics per requested date, so add `date` to each item. Sample lists (`hr`, `hrv`, `temp`, `spo2`, `glucose`, `steps`) become one irregular `core.series` per item.
+- **Google Health.** This is the cloud API. Android Health Connect records use `mapHealthConnect`. Interval data points (steps, calories) keep their interval. Workout `activeCalories` and `calories` map to active and total energy separately.
+- **Withings.** Measure values are decoded exactly from the integer and exponent (`72300 × 10^-3` becomes `"72.3"`). User objectives (`category: 2`) are skipped. Type 12 (generic temperature that can be environmental) has no mapping, and type 76 (total muscle mass) stays `withings:muscle_mass`. Workout and activity `elevation` can be negative, so it stays `withings:elevation`, not elevation gain. Activity days with `brand: 18` were relayed from another platform and carry a `relayed_source` warning.
+
+## Convex Wearables & Native Health (`mapWearables*`, `mapAppleHealth`, `mapHealthConnect`)
 
 - Events require explicit start and end timestamps. Sleep events map to `health.sleep` with visible stage gaps; menstrual cycles map to `health.status`; activity/workout events map to `fitness.workout`.
 - Raw points emit `core.measurement`; bucketed rollups emit sample-weighted mean `core.summary`.
+- The series crosswalk is reviewed against `@clipin/convex-wearables` 2.1.0. Every upstream series type is in exactly one export: `WEARABLES_SERIES_MAP` (shared codes), `WEARABLES_PROVIDER_SCORE_MAP` (provider-defined scores), or `WEARABLES_UNMAPPED_SERIES` (no mapping yet, with the reason). A test fails when the stored upstream list and these exports disagree.
+- Provider-defined scores take the provider namespace and the provider's native name: `recovery_score` from Oura becomes `oura:readiness_score`, and from WHOOP `whoop:recovery_score`. The direct provider mappers emit the same codes.
 
 ## Strength CSV & Nutrition (`mapHevyCsv`, `mapStrongCsv`, `mapOpenFoodFactsProducts`)
 

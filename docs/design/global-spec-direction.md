@@ -24,6 +24,16 @@ Permanent converters from separate CLIPIN domain models are not the target desig
 External provider mappers normalize formats that do not use FitData. Our products
 can reuse those mappers when they import external data. Temporary conversion of
 existing CLIPIN data belongs to a future migration in the CLIPIN repository.
+
+Provider mappers are pure functions from one provider's API payload to FitData
+records, added one provider at a time with versioned payload schemas and
+synthetic fixtures. They hold the source normalization that Convex Wearables
+currently implements. HTTP, credentials, sync, retries, webhooks, and deletion
+jobs stay in the integration that calls them. A mapper records what the source
+means; it does not copy a host's storage choices. Where an existing integration
+approximates (for example, a lowest sleep heart rate stored as resting heart
+rate), the mapper keeps the source meaning and the integration's adapter can
+derive its own value.
 The current CLIPIN mapper is a prototype. It does not justify a public training
 adapter or make CLIPIN's current schemas authoritative. No product adoption or
 data migration is part of the current specification work.
