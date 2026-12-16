@@ -62,11 +62,10 @@ version bumps.
    PR.
 3. On each push to `main`, the Release Please workflow opens or updates a release
    PR. During `0.1.0-beta.*`, `feat` and `fix` commits and breaking changes bump
-   the prerelease number (`0.1.0-beta.2` to `0.1.0-beta.3`). To choose another
-   version, such as `0.1.0`, add a `Release-As: 0.1.0` footer to a commit on
-   `main`. For the first stable release, also set `"prerelease": false` and
-   remove `"versioning"` and `"prerelease-type"` in
-   `release-please-config.json`.
+   the prerelease number (`0.1.0-beta.2` to `0.1.0-beta.3`). For the first
+   stable release, set `"prerelease": false` in `release-please-config.json`;
+   the next release PR then proposes `0.1.0`. To force a specific version, add a
+   `Release-As: <version>` footer to a commit on `main`.
 4. The workflow runs `npm run version:sync` on the release PR branch. The script
    aligns every package, internal dependency, schema, registry, mapper,
    producer, example, conformance, and documentation version label, keeps the
