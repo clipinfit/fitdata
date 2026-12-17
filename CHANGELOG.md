@@ -22,7 +22,7 @@ and FitData adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   `fitdata:basal_body_temperature`, `fitdata:skin_temperature_deviation`,
   `fitdata:skin_temperature_trend_deviation` (both in `K`),
   `fitdata:running_stance_time_balance`, and `fitdata:running_vertical_ratio`.
-- Convex Wearables crosswalk for `@clipin/convex-wearables` 2.1.0: 21 new series
+- Convex Wearables crosswalk for `@clipin/convex-wearables` 2.1.0: 20 new series
   types mapped, plus `WEARABLES_PROVIDER_SCORE_MAP`,
   `WEARABLES_PROVIDER_SCORE_NAMES`, `WEARABLES_UNMAPPED_SERIES`, and
   `wearablesProviderNamespace`. A test checks the crosswalk against a stored
@@ -36,7 +36,8 @@ and FitData adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   providers `<provider>:recovery_score`. `cardiovascular_age` and
   `breathing_disturbance_index` follow the same rule.
 - Unmapped Convex Wearables series types now explain why in the
-  `unsupported_series` issue message.
+  `unsupported_series` issue message. `withings_metabolic_age` stays unmapped:
+  convex-wearables 2.1.0 stores Withings vascular age (type 155) under it.
 
 ### Removed
 - `WEARABLES_SERIES_MAP` entries that no Convex Wearables release defines:
