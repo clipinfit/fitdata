@@ -28,11 +28,14 @@ if (current === next) {
 }
 console.log(`Syncing FitData versions: ${current} -> ${next}`);
 
-// Files where the previous version is history, not a label to replace.
+// Files where the previous version is history, not a label to replace. The
+// lockfile is updated separately so external packages keep their versions.
 const skip = new Set([
   "CHANGELOG.md",
+  "CONTRIBUTING.md",
   ".release-please-manifest.json",
   "release-please-config.json",
+  "package-lock.json",
   "tools/sync-version.mjs",
 ]);
 const tracked = execFileSync("git", ["ls-files", "-z"], {
@@ -42,16 +45,47 @@ const tracked = execFileSync("git", ["ls-files", "-z"], {
   .split("\0")
   .filter((path) => path && !skip.has(path));
 
+// Match the whole version only: `0.1.0` must not match inside `10.1.0`,
+// `0.1.0-beta.1`, or `0.1.0.1`. A leading `v` (tags) is allowed.
+const escaped = current.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const versionPattern = new RegExp(
+  `(?<![0-9.])${escaped}(?![0-9A-Za-z+-]|\\.[0-9A-Za-z])`,
+  "g",
+);
+
 let changed = 0;
 for (const path of tracked) {
   const buffer = await readFile(new URL(path, root));
   if (buffer.includes(0)) continue; // binary
   const text = buffer.toString("utf8");
-  if (!text.includes(current)) continue;
-  await write(path, text.split(current).join(next));
+  const updated = text.replace(versionPattern, next);
+  if (updated === text) continue;
+  await write(path, updated);
   changed += 1;
 }
 console.log(`Replaced ${current} in ${changed} files.`);
+
+// Lockfile: only the workspace packages and their internal @fitdata/*
+// dependencies. Entries under node_modules/ are external packages.
+const lock = JSON.parse(await read("package-lock.json"));
+lock.version = next;
+for (const [key, entry] of Object.entries(lock.packages ?? {})) {
+  if (key.startsWith("node_modules/") || key.includes("/node_modules/"))
+    continue;
+  if (key === "" || entry.version === current) entry.version = next;
+  for (const field of [
+    "dependencies",
+    "devDependencies",
+    "peerDependencies",
+    "optionalDependencies",
+  ]) {
+    for (const name of Object.keys(entry[field] ?? {})) {
+      if (name.startsWith("@fitdata/") && entry[field][name] === current)
+        entry[field][name] = next;
+    }
+  }
+}
+await write("package-lock.json", `${JSON.stringify(lock, null, 2)}\n`);
 
 // Readers keep accepting every earlier wire version.
 const schemaPath = "packages/sdk/src/schema.ts";
