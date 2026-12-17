@@ -11,8 +11,8 @@ match the FitData release version. Record revisions and definition references
 describe data; they are not project release numbers.
 
 Once a beta or stable version is published to npm, treat that version as
-immutable and increment SemVer (`0.1.0-beta.3`, `0.1.0`, etc.) for subsequent
-publications.
+immutable and increment SemVer (the next `-beta.N`, then stable releases) for
+subsequent publications.
 
 release-please manages version bumps. Do not bump versions by hand. On each
 push to `main`, the Release Please workflow opens or updates a release PR from
