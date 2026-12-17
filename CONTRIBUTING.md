@@ -49,3 +49,32 @@ npm run build:web
    use case, unit semantics (UCUM), and concrete JSON examples before submitting
    a breaking or normative PR. See [GOVERNANCE.md](GOVERNANCE.md).
 5. **Formatting:** run `npm run format` (Biome) before opening a pull request.
+
+## Releases
+
+FitData uses [release-please](https://github.com/googleapis/release-please) for
+version bumps.
+
+1. Use [Conventional Commits](https://www.conventionalcommits.org/) in PR titles
+   and commit messages (`feat:`, `fix:`, `docs:`, `chore:`). Mark breaking
+   changes with `!` or a `BREAKING CHANGE:` footer.
+2. Add curated notes to the `[Unreleased]` section of `CHANGELOG.md` in the same
+   PR.
+3. On each push to `main`, the Release Please workflow opens or updates a release
+   PR. During the beta, `feat` and `fix` commits and breaking changes bump
+   the prerelease number (`-beta.N` to `-beta.N+1`). For the first stable
+   release, set `"prerelease": false` in `release-please-config.json`; the next
+   release PR then proposes the version without the `-beta.N` suffix. To force a specific version, add a
+   `Release-As: <version>` footer to a commit on `main`.
+4. The workflow runs `npm run version:sync` on the release PR branch. The script
+   aligns every package, internal dependency, schema, registry, mapper,
+   producer, example, conformance, and documentation version label, keeps the
+   previous wire version in `SUPPORTED_FORMAT_VERSIONS`, promotes the
+   `[Unreleased]` CHANGELOG section, and regenerates the JSON Schemas. Then it
+   runs `npm run check`.
+5. Merging the release PR creates the `vX.Y.Z` tag and the GitHub prerelease.
+   Publish the packages to npm by hand after the merge.
+
+The release PR is opened and updated with the default `GITHUB_TOKEN`, so the CI
+workflow may not run on it automatically. The Release Please workflow runs
+`npm run check` itself before it pushes the synced files.

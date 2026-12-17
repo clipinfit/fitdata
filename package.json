@@ -24,7 +24,8 @@
     "vectors": "node tools/vectors.mjs",
     "pack:check": "node tools/pack-smoke.mjs",
     "check": "npm run lint && turbo run build typecheck schema:check test --filter='./packages/*' && npm run vectors && npm run smoke && npm run pack:check && npm run check:release",
-    "check:release": "node tools/check-release.mjs"
+    "check:release": "node tools/check-release.mjs",
+    "version:sync": "node tools/sync-version.mjs"
   },
   "license": "Apache-2.0",
   "devDependencies": {
