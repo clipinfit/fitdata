@@ -101,7 +101,7 @@ const PRINCIPLES = [
   {
     icon: FileCode2,
     title: "Offline mappers with source residue",
-    body: "Pure offline adapters normalize Strava, Garmin, FIT, GPX, Apple Health, Health Connect, Hevy, Strong, Open Food Facts, and Convex Wearables while preserving source JSON and stripping known credentials.",
+    body: "Pure offline adapters normalize Strava, Garmin, Oura, Ultrahuman, Google Health, Withings, FIT, GPX, Apple Health, Health Connect, Hevy, Strong, Open Food Facts, and Convex Wearables while preserving source JSON and stripping known credentials.",
   },
 ];
 

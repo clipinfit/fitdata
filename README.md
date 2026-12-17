@@ -90,7 +90,8 @@ connect to accounts or call provider APIs.
 - [Conformance suite](conformance/README.md), [Contributing](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Governance](GOVERNANCE.md), [Changelog](CHANGELOG.md), and [Security](SECURITY.md).
 
 Offline mappers in `@fitdata/sdk/mappers` normalize Strava API activities/streams,
-Garmin activities/dailies, decoded FIT messages, Convex Wearables (events,
+Garmin activities/dailies, Oura API v2, Ultrahuman Partnership API, Google
+Health API v4, Withings API, decoded FIT messages, Convex Wearables (events,
 points, rollups, menstrual cycles), Apple HealthKit, Android Health Connect,
 Hevy CSV, Strong CSV, GPX, and Open Food Facts v3.6. Binary FIT decoding,
 Strava CSV export parsing, and live OAuth account sync remain out of scope for

@@ -17,7 +17,8 @@ projection, and offline provider mappers across all four FitData domains:
   serialization, and `stripUndefined` without bundling the 208 KB LOINC lab
   registry (`@fitdata/health/lab-registry`).
 - `@fitdata/sdk/mappers` — pure offline mappers for Strava API, Garmin
-  activities/dailies, decoded FIT, Convex Wearables (events, points, rollups,
+  activities/dailies, Oura API v2, Ultrahuman Partnership API, Google Health
+  API v4, Withings API, decoded FIT, Convex Wearables (events, points, rollups,
   menstrual cycles), Apple HealthKit, Android Health Connect, Hevy CSV,
   Strong CSV, GPX, and Open Food Facts v3.6, plus composable `mapItem`
   single-item mapping.

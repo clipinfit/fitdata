@@ -295,7 +295,9 @@ const pointInputSchema = z.strictObject({
   point,
 });
 
-// Complete reviewed crosswalk for @clipin/convex-wearables SERIES_TYPES.
+// Reviewed crosswalk for @clipin/convex-wearables 2.1.0 SERIES_TYPES. Every
+// upstream series type is in exactly one of WEARABLES_SERIES_MAP,
+// WEARABLES_PROVIDER_SCORE_MAP, or WEARABLES_UNMAPPED_SERIES.
 export const WEARABLES_SERIES_MAP: Readonly<
   Record<string, readonly [string, string]>
 > = Object.freeze({
@@ -306,7 +308,7 @@ export const WEARABLES_SERIES_MAP: Readonly<
   heart_rate_variability_rmssd: ["fitdata:hrv_rmssd", "ms"],
   heart_rate_recovery_one_minute: ["fitdata:heart_rate_recovery_1min", "/min"],
   walking_heart_rate_average: ["fitdata:heart_rate_walking_mean", "/min"],
-  recovery_score: ["fitdata:recovery_score", "1"],
+  walking_heart_rate: ["fitdata:heart_rate_walking", "/min"],
 
   // Blood & respiratory
   oxygen_saturation: ["fitdata:oxygen_saturation", "%"],
@@ -320,6 +322,7 @@ export const WEARABLES_SERIES_MAP: Readonly<
   forced_vital_capacity: ["fitdata:forced_vital_capacity", "L"],
   forced_expiratory_volume_1: ["fitdata:fev1", "L"],
   peak_expiratory_flow_rate: ["fitdata:peak_expiratory_flow", "L/min"],
+  withings_pulse_wave_velocity: ["fitdata:pulse_wave_velocity", "m/s"],
 
   // Body composition
   height: ["fitdata:height", "cm"],
@@ -328,10 +331,21 @@ export const WEARABLES_SERIES_MAP: Readonly<
   body_mass_index: ["fitdata:bmi", "kg/m2"],
   lean_body_mass: ["fitdata:lean_body_mass", "kg"],
   body_temperature: ["fitdata:body_temperature", "Cel"],
+  basal_body_temperature: ["fitdata:basal_body_temperature", "Cel"],
   skin_temperature: ["fitdata:skin_temperature", "Cel"],
+  // Upstream reports deviations in Cel; a temperature difference of 1 Cel is 1 K.
+  skin_temperature_deviation: ["fitdata:skin_temperature_deviation", "K"],
+  skin_temperature_trend_deviation: [
+    "fitdata:skin_temperature_trend_deviation",
+    "K",
+  ],
   waist_circumference: ["fitdata:waist_circumference", "cm"],
+  hip_circumference: ["fitdata:hip_circumference", "cm"],
   body_fat_mass: ["fitdata:body_fat_mass", "kg"],
   skeletal_muscle_mass: ["fitdata:skeletal_muscle_mass", "kg"],
+  bone_mass: ["fitdata:bone_mass", "kg"],
+  body_water_mass: ["fitdata:body_water_mass", "kg"],
+  body_water_percentage: ["fitdata:body_water", "%"],
 
   // Fitness
   vo2_max: ["fitdata:vo2_max", "mL/min/kg"],
@@ -340,17 +354,20 @@ export const WEARABLES_SERIES_MAP: Readonly<
   // Activity
   steps: ["fitdata:steps", "1"],
   energy: ["fitdata:energy_active", "kcal"],
+  active_energy: ["fitdata:energy_active", "kcal"],
   basal_energy: ["fitdata:energy_basal", "kcal"],
+  total_energy: ["fitdata:energy_total", "kcal"],
   total_calories: ["fitdata:energy_total", "kcal"],
   active_calories: ["fitdata:energy_active", "kcal"],
   stand_time: ["fitdata:stand_time", "min"],
   exercise_time: ["fitdata:exercise_time", "min"],
+  active_time: ["fitdata:active_time", "min"],
   physical_effort: ["fitdata:physical_effort", "1"],
   flights_climbed: ["fitdata:flights_climbed", "1"],
   floors_climbed: ["fitdata:floors_climbed", "1"],
   average_met: ["fitdata:average_met", "[MET]"],
 
-  // Distance
+  // Distance & location
   distance: ["fitdata:distance", "m"],
   distance_walking_running: ["fitdata:distance_walking_running", "m"],
   distance_cycling: ["fitdata:distance_cycling", "m"],
@@ -358,6 +375,9 @@ export const WEARABLES_SERIES_MAP: Readonly<
   distance_downhill_snow_sports: ["fitdata:distance_snow_sports", "m"],
   distance_other: ["fitdata:distance_other", "m"],
   elevation_gain: ["fitdata:elevation_gain", "m"],
+  elevation: ["fitdata:altitude", "m"],
+  latitude: ["fitdata:latitude", "deg"],
+  longitude: ["fitdata:longitude", "deg"],
 
   // Walking kinematics
   walking_step_length: ["fitdata:walking_step_length", "cm"],
@@ -374,6 +394,8 @@ export const WEARABLES_SERIES_MAP: Readonly<
   running_vertical_oscillation: ["fitdata:running_vertical_oscillation", "cm"],
   running_ground_contact_time: ["fitdata:running_ground_contact_time", "ms"],
   running_stride_length: ["fitdata:running_stride_length", "cm"],
+  running_stance_time_balance: ["fitdata:running_stance_time_balance", "%"],
+  running_vertical_ratio: ["fitdata:running_vertical_ratio", "%"],
 
   // Swimming
   swimming_stroke_count: ["fitdata:swimming_strokes", "1"],
@@ -399,6 +421,7 @@ export const WEARABLES_SERIES_MAP: Readonly<
   inhaler_usage: ["fitdata:inhaler_usage", "1"],
   weather_temperature: ["fitdata:air_temperature", "Cel"],
   weather_humidity: ["fitdata:weather_humidity", "%"],
+  air_temperature: ["fitdata:air_temperature", "Cel"],
 
   // Provider-specific scores kept explicitly namespaced
   garmin_stress_level: ["garmin:stress_level", "1"],
@@ -406,11 +429,76 @@ export const WEARABLES_SERIES_MAP: Readonly<
   garmin_skin_temperature: ["fitdata:skin_temperature", "Cel"],
   garmin_fitness_age: ["garmin:fitness_age", "a"],
   hydration: ["fitdata:water_intake", "mL"],
-  water_intake: ["fitdata:water_intake", "mL"],
-  whoop_strain: ["whoop:strain", "1"],
-  whoop_recovery: ["whoop:recovery_score", "%"],
-  polar_nightly_recharge: ["polar:nightly_recharge", "1"],
 });
+
+// Provider-defined scores and estimates that share one upstream series type.
+// Each provider computes them differently, so the metric takes the provider's
+// namespace: `recovery_score` from Oura becomes `oura:recovery_score`.
+export const WEARABLES_PROVIDER_SCORE_MAP: Readonly<
+  Record<string, readonly [string, string]>
+> = Object.freeze({
+  recovery_score: ["recovery_score", "1"],
+  cardiovascular_age: ["cardiovascular_age", "a"],
+  breathing_disturbance_index: ["breathing_disturbance_index", "1"],
+});
+
+// Native score names, so the normalized path and the direct provider mappers
+// emit the same code (for example Oura readiness is `oura:readiness_score`).
+export const WEARABLES_PROVIDER_SCORE_NAMES: Readonly<
+  Record<string, Readonly<Record<string, string>>>
+> = Object.freeze({
+  oura: { recovery_score: "readiness_score" },
+  ultrahuman: { recovery_score: "recovery_index" },
+  suunto: { recovery_score: "recovery_balance" },
+});
+
+// Reviewed upstream series types with no FitData mapping yet, and why.
+export const WEARABLES_UNMAPPED_SERIES: Readonly<Record<string, string>> =
+  Object.freeze({
+    atrial_fibrillation_burden:
+      "Clinical measure; needs a reviewed definition before a shared code.",
+    electrodermal_activity:
+      "Upstream unit is a count; the measured quantity is not established.",
+    insulin_delivery:
+      "Needs basal and bolus semantics and an insulin unit review.",
+    nike_fuel: "Retired proprietary score with no active source.",
+    number_of_alcoholic_beverages:
+      "Intake count; belongs to a reviewed nutrition intake model.",
+    number_of_times_fallen: "Event count; needs a reviewed fall event model.",
+    push_count: "Wheelchair push count; needs a reviewed activity definition.",
+    withings_metabolic_age:
+      "convex-wearables 2.1.0 stores Withings measure type 155 (vascular age) under this series, not metabolic age (227). Map Withings payloads with mapWithingsMeasureGroups instead.",
+  });
+
+// Record codes need a lowercase namespace without underscores.
+export function wearablesProviderNamespace(provider: string): string {
+  const namespace = provider
+    .toLowerCase()
+    .replace(/[^a-z0-9.-]+/g, "-")
+    .replace(/^[^a-z]+/, "")
+    .replace(/-+$/, "");
+  return namespace || "convex-wearables";
+}
+
+function seriesDefinition(seriesType: string, provider: string) {
+  if (Object.hasOwn(WEARABLES_SERIES_MAP, seriesType))
+    return WEARABLES_SERIES_MAP[seriesType];
+  if (Object.hasOwn(WEARABLES_PROVIDER_SCORE_MAP, seriesType)) {
+    const score = WEARABLES_PROVIDER_SCORE_MAP[seriesType];
+    if (score) {
+      const namespace = wearablesProviderNamespace(provider);
+      const names = Object.hasOwn(WEARABLES_PROVIDER_SCORE_NAMES, namespace)
+        ? WEARABLES_PROVIDER_SCORE_NAMES[namespace]
+        : undefined;
+      const name =
+        names && Object.hasOwn(names, seriesType)
+          ? names[seriesType]
+          : score[0];
+      return [`${namespace}:${name}`, score[1]] as const;
+    }
+  }
+  return undefined;
+}
 
 export function mapWearablesPoints(input: unknown, context: MappingContext) {
   return mapBatch({
@@ -424,15 +512,18 @@ export function mapWearablesPoints(input: unknown, context: MappingContext) {
       tools,
       original,
     ) => {
-      const definition = Object.hasOwn(WEARABLES_SERIES_MAP, seriesType)
-        ? WEARABLES_SERIES_MAP[seriesType]
-        : undefined;
+      const definition = seriesDefinition(seriesType, provider);
       if (!definition) {
+        const reason = Object.hasOwn(WEARABLES_UNMAPPED_SERIES, seriesType)
+          ? WEARABLES_UNMAPPED_SERIES[seriesType]
+          : undefined;
         tools.issue(
           error(
             "unsupported_series",
             "/seriesType",
-            "This series needs a reviewed metric/unit mapping.",
+            reason
+              ? `No FitData mapping for this series yet: ${reason}`
+              : "This series needs a reviewed metric/unit mapping.",
           ),
         );
         return [];

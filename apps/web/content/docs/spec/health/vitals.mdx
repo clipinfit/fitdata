@@ -17,17 +17,22 @@ The core metric registry validates units and bounds for these codes:
 
 | Group | Metrics |
 | --- | --- |
-| Heart | `fitdata:heart_rate`, `fitdata:heart_rate_resting`, `fitdata:heart_rate_mean`, `fitdata:heart_rate_min`, `fitdata:heart_rate_max`, `fitdata:heart_rate_walking_mean`, `fitdata:heart_rate_recovery_1min` |
+| Heart | `fitdata:heart_rate`, `fitdata:heart_rate_resting`, `fitdata:heart_rate_mean`, `fitdata:heart_rate_min`, `fitdata:heart_rate_max`, `fitdata:heart_rate_walking`, `fitdata:heart_rate_walking_mean`, `fitdata:heart_rate_recovery_1min` |
 | Heart rate variability | `fitdata:hrv_sdnn`, `fitdata:hrv_rmssd` |
-| Blood pressure and perfusion | `fitdata:blood_pressure_systolic`, `fitdata:blood_pressure_diastolic`, `fitdata:peripheral_perfusion_index` |
+| Blood pressure, perfusion, and arterial stiffness | `fitdata:blood_pressure_systolic`, `fitdata:blood_pressure_diastolic`, `fitdata:peripheral_perfusion_index`, `fitdata:pulse_wave_velocity` |
 | Respiratory | `fitdata:oxygen_saturation`, `fitdata:respiratory_rate`, `fitdata:breathing_disturbances`, `fitdata:forced_vital_capacity`, `fitdata:fev1`, `fitdata:peak_expiratory_flow` |
 | Blood | `fitdata:blood_glucose`, `fitdata:blood_alcohol` |
-| Body composition | `fitdata:height`, `fitdata:body_mass`, `fitdata:body_fat`, `fitdata:body_fat_mass`, `fitdata:lean_body_mass`, `fitdata:skeletal_muscle_mass`, `fitdata:bmi` |
-| Temperature | `fitdata:body_temperature`, `fitdata:skin_temperature` |
+| Body composition | `fitdata:height`, `fitdata:body_mass`, `fitdata:body_fat`, `fitdata:body_fat_mass`, `fitdata:lean_body_mass`, `fitdata:skeletal_muscle_mass`, `fitdata:bone_mass`, `fitdata:body_water`, `fitdata:body_water_mass`, `fitdata:bmi` |
+| Temperature | `fitdata:body_temperature`, `fitdata:basal_body_temperature`, `fitdata:skin_temperature` |
+| Temperature deviation | `fitdata:skin_temperature_deviation`, `fitdata:skin_temperature_trend_deviation` |
 | Circumferences | `fitdata:waist_circumference`, `fitdata:hip_circumference`, `fitdata:chest_circumference`, `fitdata:bicep_circumference`, `fitdata:thigh_circumference`, `fitdata:calf_circumference`, `fitdata:neck_circumference` |
 | Fitness | `fitdata:vo2_max`, `fitdata:six_minute_walk_distance` |
 
 Circumference measurements can set `laterality` (`left`, `right`, `bilateral`).
+
+Temperature deviations are differences from a personal baseline, recorded in `K`. A difference of 1 Cel equals 1 K. Do not convert a deviation with an absolute-temperature offset.
+
+Scores that a provider defines, such as readiness, recovery, or metabolic age, are not shared codes. They use the provider namespace, for example `oura:readiness_score`.
 
 ## Example
 
