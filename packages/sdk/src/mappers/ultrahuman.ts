@@ -186,7 +186,13 @@ export function mapUltrahumanMetrics(input: unknown, context: MappingContext) {
         const last = rows[rows.length - 1];
         if (first && last)
           records.push({
-            ...tools.base(entity, item.date, original, ring),
+            // Glucose comes from a CGM (`cgm_data` scope), not the ring.
+            ...tools.base(
+              entity,
+              item.date,
+              original,
+              item.type === "glucose" ? undefined : ring,
+            ),
             kind: "core.series",
             interval: intervalFromMs(first.at, last.at),
             channels: [{ metric, unit }],
