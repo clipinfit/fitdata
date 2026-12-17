@@ -103,7 +103,8 @@ export function mapOuraWorkouts(input: unknown, context: MappingContext) {
 const sleepSchema = z.looseObject({
   id: z.string().min(1),
   day: day.optional(),
-  type: z.string().optional(),
+  // Oura allows a null type; treat it like an omitted one.
+  type: z.string().nullable().optional(),
   bedtime_start: z.string().min(1),
   bedtime_end: z.string().min(1),
   total_sleep_duration: nonNegative,
