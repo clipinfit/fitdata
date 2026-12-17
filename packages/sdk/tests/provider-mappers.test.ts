@@ -600,6 +600,28 @@ describe("Google Health API v4 mapper", () => {
     expect(replay.map((r) => r.id)).toEqual(out.map((r) => r.id));
   });
 
+  it("uses the fallback ID for an empty name and keeps web clients apart", () => {
+    const weight = (webClientId: string) => ({
+      dataType: "weight",
+      dataPoint: {
+        name: "",
+        dataSource: {
+          platform: "GOOGLE_WEB_API",
+          application: { webClientId },
+        },
+        weight: {
+          sampleTime: sampleTime("2026-11-01T07:00:00Z"),
+          weightGrams: 71_500,
+        },
+      },
+    });
+    const input = [weight("client-a"), weight("client-b")];
+    const out = records(mapGoogleHealthDataPoints(input, context));
+    expect(new Set(out.map((r) => r.id)).size).toBe(2);
+    const replay = records(mapGoogleHealthDataPoints(input, context));
+    expect(replay.map((r) => r.id)).toEqual(out.map((r) => r.id));
+  });
+
   it("reports a data point without its type-specific value", () => {
     const result = mapGoogleHealthDataPoints(
       [{ dataType: "heart-rate", dataPoint: { weight: { weightGrams: 1 } } }],

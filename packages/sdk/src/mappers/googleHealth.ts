@@ -59,7 +59,11 @@ const dataPointSchema = z.looseObject({
       platform: z.string().optional(),
       recordingMethod: z.string().optional(),
       application: z
-        .looseObject({ packageName: z.string().optional() })
+        .looseObject({
+          packageName: z.string().optional(),
+          webClientId: z.string().optional(),
+          googleWebClientId: z.string().optional(),
+        })
         .optional(),
       device: z
         .looseObject({
@@ -244,6 +248,8 @@ function sourceKey(dp: DataSource) {
     d?.platform,
     d?.recordingMethod,
     d?.application?.packageName,
+    d?.application?.webClientId,
+    d?.application?.googleWebClientId,
     d?.device?.manufacturer,
     d?.device?.displayName,
     d?.device?.formFactor,
@@ -443,7 +449,8 @@ export function mapGoogleHealthDataPoints(
       const base = (entity: string, fallbackId: string) => {
         const b = tools.base(
           entity,
-          dp.name ?? `${fallbackId}-${sourceKey(dp)}`,
+          // Google sends an empty name for most data types.
+          dp.name || `${fallbackId}-${sourceKey(dp)}`,
           original,
           device(dp),
         );
