@@ -56,6 +56,8 @@ const dataPointSchema = z.looseObject({
   name: z.string().optional(),
   dataSource: z
     .looseObject({
+      platform: z.string().optional(),
+      recordingMethod: z.string().optional(),
       application: z
         .looseObject({ packageName: z.string().optional() })
         .optional(),
@@ -230,6 +232,26 @@ function device(dp: DataPoint) {
     ...(formFactor ? { deviceType: formFactor } : {}),
   };
 }
+
+/**
+ * Most data points have no `name`. Without one, the record ID combines the
+ * observation time with the data source, so two devices that report the same
+ * interval keep separate records and an exact replay keeps the same ID.
+ */
+function sourceKey(dp: DataSource) {
+  const d = dp.dataSource;
+  return [
+    d?.platform,
+    d?.recordingMethod,
+    d?.application?.packageName,
+    d?.device?.manufacturer,
+    d?.device?.displayName,
+    d?.device?.formFactor,
+  ]
+    .map((part) => part ?? "")
+    .join("|");
+}
+type DataSource = Pick<DataPoint, "dataSource">;
 
 const window = (i: Interval) =>
   [parseTimestamp(i?.startTime), parseTimestamp(i?.endTime)] as const;
@@ -421,7 +443,7 @@ export function mapGoogleHealthDataPoints(
       const base = (entity: string, fallbackId: string) => {
         const b = tools.base(
           entity,
-          dp.name ?? fallbackId,
+          dp.name ?? `${fallbackId}-${sourceKey(dp)}`,
           original,
           device(dp),
         );
@@ -442,7 +464,7 @@ export function mapGoogleHealthDataPoints(
         const raw = e?.exerciseType?.trim().toUpperCase();
         return [
           {
-            ...base("exercise", `exercise-${span[0]}`),
+            ...base("exercise", `exercise-${span[0]}-${span[1]}`),
             kind: "fitness.workout",
             sport: sportCode(
               raw && raw !== "EXERCISE_TYPE_UNSPECIFIED" ? raw : "OTHER",
@@ -503,7 +525,7 @@ export function mapGoogleHealthDataPoints(
         const nap = s?.metadata?.nap;
         return [
           {
-            ...base("sleep", `sleep-${span[0]}`),
+            ...base("sleep", `sleep-${span[0]}-${span[1]}`),
             kind: "health.sleep",
             interval: intervalFromMs(...span),
             ...(nap !== undefined ? { isNap: nap } : {}),
@@ -583,10 +605,13 @@ export function mapGoogleHealthDataPoints(
         );
         return [];
       }
-      const startKey = time.kind === "instant" ? time.at : time.start;
+      const timeKey =
+        time.kind === "instant"
+          ? time.at
+          : `${time.start}-${time.durationSeconds}`;
       return [
         {
-          ...base(dataType, `${dataType}-${startKey}`),
+          ...base(dataType, `${dataType}-${timeKey}`),
           kind: "core.measurement",
           metric,
           time,
