@@ -98,6 +98,26 @@ describe("Oura API v2 mapper", () => {
     expect(s && metric(s, "fitdata:heart_rate_min")?.value).toBe(51);
   });
 
+  it("accepts a sleep with a null type", () => {
+    const [s] = records(
+      mapOuraSleep(
+        [
+          {
+            id: "sl-null",
+            day: "2026-11-02",
+            type: null,
+            bedtime_start: "2026-11-01T23:00:00+00:00",
+            bedtime_end: "2026-11-02T06:00:00+00:00",
+            total_sleep_duration: 23400,
+          },
+        ],
+        context,
+      ),
+    );
+    expect(s?.kind).toBe("health.sleep");
+    expect(s?.isNap).toBeUndefined();
+  });
+
   it("skips periods the user rejected as falsely detected sleep", () => {
     const result = mapOuraSleep(
       [
@@ -324,6 +344,25 @@ describe("Ultrahuman Partnership API mapper", () => {
     expect(result.report.issues[0]?.code).toBe("unsupported_metric_type");
   });
 
+  it("does not attribute CGM glucose readings to the ring", () => {
+    const [glucose] = records(
+      mapUltrahumanMetrics(
+        [
+          {
+            date: "2026-11-01",
+            type: "glucose",
+            object: { values: [{ value: 96, timestamp: 1793574000 }] },
+          },
+        ],
+        context,
+      ),
+    );
+    expect(glucose?.provenance).toMatchObject({
+      source: { provider: "ultrahuman" },
+    });
+    expect(glucose?.provenance).not.toHaveProperty("source.device");
+  });
+
   it("reports an out-of-range sample time without failing the batch", () => {
     const result = mapUltrahumanMetrics(
       [
@@ -540,6 +579,25 @@ describe("Google Health API v4 mapper", () => {
       time: { kind: "date", date: "2026-11-01" },
     });
     expect(rhr && metric(rhr, "fitdata:heart_rate_resting")?.value).toBe(54);
+  });
+
+  it("keeps unnamed data points from two devices for the same interval apart", () => {
+    const steps = (formFactor: string, count: string) => ({
+      dataType: "steps",
+      dataPoint: {
+        dataSource: { device: { manufacturer: "Example", formFactor } },
+        steps: {
+          interval: interval("2026-11-01T08:00:00Z", "2026-11-01T08:01:00Z"),
+          count,
+        },
+      },
+    });
+    const input = [steps("PHONE", "30"), steps("WATCH", "31")];
+    const out = records(mapGoogleHealthDataPoints(input, context));
+    expect(out).toHaveLength(2);
+    expect(new Set(out.map((r) => r.id)).size).toBe(2);
+    const replay = records(mapGoogleHealthDataPoints(input, context));
+    expect(replay.map((r) => r.id)).toEqual(out.map((r) => r.id));
   });
 
   it("reports a data point without its type-specific value", () => {
