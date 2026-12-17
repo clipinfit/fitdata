@@ -24,37 +24,55 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
+      # release-please omits the `pr` output when the release PR did not change,
+      # so a rerun after a failed sync would skip the steps below. Fall back to
+      # the open release PR.
+      - name: Find the release PR branch
+        id: branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_JSON: ${{ steps.release.outputs.pr }}
+        run: |
+          if [ -n "$PR_JSON" ]; then
+            branch=$(jq -r '.headBranchName' <<<"$PR_JSON")
+          else
+            branch=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
+              --label "autorelease: pending" --json headRefName \
+              --jq '.[0].headRefName // empty')
+          fi
+          echo "name=$branch" >> "$GITHUB_OUTPUT"
+
       # release-please bumps only the root package.json and lockfile. Align
       # every other FitData version label on the release PR branch.
       - name: Checkout release PR branch
-        if: ${{ steps.release.outputs.pr }}
+        if: ${{ steps.branch.outputs.name }}
         uses: actions/checkout@v4
         with:
-          ref: ${{ fromJSON(steps.release.outputs.pr).headBranchName }}
+          ref: ${{ steps.branch.outputs.name }}
 
       - name: Setup Node.js
-        if: ${{ steps.release.outputs.pr }}
+        if: ${{ steps.branch.outputs.name }}
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
       - name: Install dependencies
-        if: ${{ steps.release.outputs.pr }}
+        if: ${{ steps.branch.outputs.name }}
         run: npm ci
 
       - name: Sync version labels, wire versions, changelog, and schemas
-        if: ${{ steps.release.outputs.pr }}
+        if: ${{ steps.branch.outputs.name }}
         run: npm run version:sync
 
-      # Pushes made with GITHUB_TOKEN do not start the CI workflow, so verify
+      # Pushes made with GITHUB_TOKEN may not start the CI workflow, so verify
       # the synced release branch here before pushing it.
       - name: Verify release branch
-        if: ${{ steps.release.outputs.pr }}
+        if: ${{ steps.branch.outputs.name }}
         run: npm run check
 
       - name: Commit synced files
-        if: ${{ steps.release.outputs.pr }}
+        if: ${{ steps.branch.outputs.name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
