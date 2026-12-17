@@ -24,9 +24,10 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-      # release-please omits the `pr` output when the release PR did not change,
-      # so a rerun after a failed sync would skip the steps below. Fall back to
-      # the open release PR.
+      # `always-update` rebuilds the release PR from `main` on every run, so
+      # files added by commits that do not change the release notes get synced
+      # too. If release-please still omits the `pr` output, fall back to the
+      # open release PR so a rerun repairs a failed sync.
       - name: Find the release PR branch
         id: branch
         env:

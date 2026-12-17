@@ -8,6 +8,7 @@
   "prerelease-type": "beta",
   "bump-minor-pre-major": true,
   "skip-changelog": true,
+  "always-update": true,
   "bootstrap-sha": "48a0bd30a746110d8f25f2c4b92187cbf8d159f0",
   "packages": {
     ".": {
