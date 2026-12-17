@@ -98,6 +98,24 @@ describe("Oura API v2 mapper", () => {
     expect(s && metric(s, "fitdata:heart_rate_min")?.value).toBe(51);
   });
 
+  it("skips periods the user rejected as falsely detected sleep", () => {
+    const result = mapOuraSleep(
+      [
+        {
+          id: "sl-rest",
+          day: "2026-11-02",
+          type: "rest",
+          bedtime_start: "2026-11-01T15:00:00+00:00",
+          bedtime_end: "2026-11-01T15:40:00+00:00",
+        },
+      ],
+      { ...context, mode: "partial" },
+    );
+    expect(result.report.issues[0]?.code).toBe("skipped_rejected_sleep");
+    if (result.status !== "rejected")
+      expect(result.document.records).toHaveLength(0);
+  });
+
   it("turns a deleted sleep into a tombstone with the same ID", () => {
     const live = records(
       mapOuraSleep(
@@ -228,16 +246,26 @@ describe("Ultrahuman Partnership API mapper", () => {
         [
           {
             date: "2026-11-01",
-            type: "sleep",
+            type: "Sleep",
             object: {
               bedtime_start: 1793574000,
               bedtime_end: 1793599200,
-              total_sleep: { value: 23400 },
+              quick_metrics: [
+                { type: "time_in_bed", value: 25200 },
+                { type: "total_sleep", value: 23400 },
+                { type: "sleep_efic", value: 93 },
+              ],
+              sleep_stages: [
+                { type: "deep_sleep", stage_time: 3600 },
+                { type: "light_sleep", stage_time: 14400 },
+                { type: "rem_sleep", stage_time: 5400 },
+                { type: "awake", stage_time: 1800 },
+              ],
               sleep_graph: {
                 data: [
-                  { type: "light", start: 1793574000, end: 1793575800 },
-                  { type: "light", start: 1793575800, end: 1793577600 },
-                  { type: "deep", start: 1793577600, end: 1793581200 },
+                  { type: "light_sleep", start: 1793574000, end: 1793575800 },
+                  { type: "light_sleep", start: 1793575800, end: 1793577600 },
+                  { type: "deep_sleep", start: 1793577600, end: 1793581200 },
                 ],
               },
             },
@@ -264,6 +292,17 @@ describe("Ultrahuman Partnership API mapper", () => {
       { stage: "fitdata:light", offsetSeconds: 0, durationSeconds: 3600 },
       { stage: "fitdata:deep", offsetSeconds: 3600, durationSeconds: 3600 },
     ]);
+    expect(sleep && metric(sleep, "fitdata:sleep_duration")?.value).toBe(23400);
+    expect(sleep && metric(sleep, "fitdata:sleep_time_in_bed")?.value).toBe(
+      25200,
+    );
+    expect(sleep && metric(sleep, "fitdata:sleep_efficiency")?.value).toBe(93);
+    expect(sleep && metric(sleep, "fitdata:sleep_deep_duration")?.value).toBe(
+      3600,
+    );
+    expect(sleep && metric(sleep, "fitdata:sleep_awake_duration")?.value).toBe(
+      1800,
+    );
     expect(hr).toMatchObject({
       kind: "core.series",
       channels: [{ metric: "fitdata:heart_rate", unit: "/min" }],
@@ -284,36 +323,73 @@ describe("Ultrahuman Partnership API mapper", () => {
     expect(result.status).toBe("complete");
     expect(result.report.issues[0]?.code).toBe("unsupported_metric_type");
   });
+
+  it("reports an out-of-range sample time without failing the batch", () => {
+    const result = mapUltrahumanMetrics(
+      [
+        {
+          date: "2026-11-01",
+          type: "hr",
+          object: { values: [{ value: 60, timestamp: 9007199254740991 }] },
+        },
+        {
+          date: "2026-11-01",
+          type: "hr",
+          object: { values: [{ value: 61, timestamp: 1793574000 }] },
+        },
+      ],
+      { ...context, mode: "partial" },
+    );
+    expect(result.status).not.toBe("rejected");
+    expect(result.report.issues[0]?.code).toBe("no_mapped_values");
+    if (result.status !== "rejected")
+      expect(result.document.records).toHaveLength(1);
+  });
 });
 
 describe("Google Health API v4 mapper", () => {
   const dataSource = {
-    application: {
-      packageName: "com.example.tracker",
-      name: "Example Tracker",
+    application: { packageName: "com.example.tracker" },
+    device: {
+      displayName: "Example Watch",
+      manufacturer: "Example",
+      formFactor: "WATCH",
     },
-    device: { model: "Example Watch", manufacturer: "Example", type: "WATCH" },
   };
+  const sampleTime = (physicalTime: string) => ({
+    physicalTime,
+    utcOffset: "3600s",
+  });
+  const interval = (startTime: string, endTime: string) => ({
+    startTime,
+    endTime,
+    startUtcOffset: "3600s",
+    endUtcOffset: "3600s",
+  });
 
-  it("maps exercise and sleep data points", () => {
+  it("maps exercise and sleep sessions in the v4 shape", () => {
     const [exercise, sleep] = records(
       mapGoogleHealthDataPoints(
         [
           {
             dataType: "exercise",
             dataPoint: {
-              id: "ex-1",
-              interval: {
-                startTime: "2026-11-01T07:00:00Z",
-                endTime: "2026-11-01T07:40:00Z",
-              },
+              name: "users/me/dataTypes/exercise/dataPoints/ex-1",
               dataSource,
               exercise: {
                 exerciseType: "RUNNING",
+                displayName: "Morning run",
+                interval: interval(
+                  "2026-11-01T07:00:00Z",
+                  "2026-11-01T07:40:00Z",
+                ),
+                activeDuration: "2280s",
                 metricsSummary: {
-                  distanceMeters: 7200,
-                  activeCalories: 480,
-                  calories: 560,
+                  distanceMillimeters: 7_200_000,
+                  caloriesKcal: 560,
+                  steps: "6400",
+                  averageHeartRateBeatsPerMinute: "151",
+                  elevationGainMillimeters: 42_000,
                 },
               },
             },
@@ -321,30 +397,34 @@ describe("Google Health API v4 mapper", () => {
           {
             dataType: "sleep",
             dataPoint: {
-              id: "sl-1",
-              interval: {
-                startTime: "2026-11-01T23:00:00Z",
-                endTime: "2026-11-02T00:00:00Z",
-              },
+              name: "users/me/dataTypes/sleep/dataPoints/sl-1",
               sleep: {
+                interval: interval(
+                  "2026-11-01T23:00:00Z",
+                  "2026-11-02T00:00:00Z",
+                ),
                 metadata: { nap: false },
-                summary: { minutesAsleep: 55 },
                 stages: [
                   {
-                    stage: "LIGHT",
-                    interval: {
-                      startTime: "2026-11-01T23:00:00Z",
-                      endTime: "2026-11-01T23:30:00Z",
-                    },
+                    type: "LIGHT",
+                    startTime: "2026-11-01T23:00:00Z",
+                    endTime: "2026-11-01T23:30:00Z",
                   },
                   {
-                    stage: "REM",
-                    interval: {
-                      startTime: "2026-11-01T23:30:00Z",
-                      endTime: "2026-11-02T00:00:00Z",
-                    },
+                    type: "REM",
+                    startTime: "2026-11-01T23:30:00Z",
+                    endTime: "2026-11-02T00:00:00Z",
                   },
                 ],
+                summary: {
+                  minutesAsleep: "55",
+                  minutesAwake: "5",
+                  minutesInSleepPeriod: "60",
+                  stagesSummary: [
+                    { type: "LIGHT", minutes: "30", count: "1" },
+                    { type: "REM", minutes: "25", count: "1" },
+                  ],
+                },
               },
             },
           },
@@ -355,10 +435,12 @@ describe("Google Health API v4 mapper", () => {
     expect(exercise).toMatchObject({
       kind: "fitness.workout",
       sport: "fitdata:running",
+      name: "Morning run",
+      interval: { start: "2026-11-01T07:00:00.000Z", durationSeconds: 2400 },
       provenance: {
         source: {
           provider: "google-health",
-          originalSource: "Example Tracker",
+          originalSource: "com.example.tracker",
           device: {
             manufacturer: "Example",
             model: "Example Watch",
@@ -367,52 +449,105 @@ describe("Google Health API v4 mapper", () => {
         },
       },
     });
-    expect(exercise && metric(exercise, "fitdata:energy_active")?.value).toBe(
-      480,
+    expect(exercise && metric(exercise, "fitdata:distance")?.value).toBe(7200);
+    expect(exercise && metric(exercise, "fitdata:steps")?.value).toBe(6400);
+    expect(exercise && metric(exercise, "fitdata:heart_rate_mean")?.value).toBe(
+      151,
+    );
+    expect(exercise && metric(exercise, "fitdata:elevation_gain")?.value).toBe(
+      42,
+    );
+    expect(exercise && metric(exercise, "fitdata:active_time")?.value).toBe(
+      2280,
     );
     expect(exercise && metric(exercise, "fitdata:energy_total")?.value).toBe(
       560,
     );
     expect(sleep).toMatchObject({ kind: "health.sleep", isNap: false });
-    expect(sleep?.stages).toHaveLength(2);
+    expect(sleep?.stages).toEqual([
+      { stage: "fitdata:light", offsetSeconds: 0, durationSeconds: 1800 },
+      { stage: "fitdata:rem", offsetSeconds: 1800, durationSeconds: 1800 },
+    ]);
+    expect(sleep && metric(sleep, "fitdata:sleep_duration")?.value).toBe(55);
+    expect(sleep && metric(sleep, "fitdata:sleep_rem_duration")?.value).toBe(
+      25,
+    );
   });
 
-  it("keeps the interval of interval data points and the delta meaning of skin temperature", () => {
-    const [steps, temp] = records(
+  it("maps sample, interval, and daily data types with v4 units", () => {
+    const [heartRate, weight, steps, rhr] = records(
       mapGoogleHealthDataPoints(
         [
           {
-            dataType: "steps",
+            dataType: "heart-rate",
             dataPoint: {
-              id: "st-1",
-              interval: {
-                startTime: "2026-11-01T08:00:00Z",
-                endTime: "2026-11-01T08:15:00Z",
+              heartRate: {
+                sampleTime: sampleTime("2026-11-01T08:00:00Z"),
+                beatsPerMinute: "72",
               },
-              steps: { count: 1200 },
             },
           },
           {
-            dataType: "skin-temperature",
+            dataType: "weight",
             dataPoint: {
-              id: "tp-1",
-              instantTime: "2026-11-02T04:00:00Z",
-              skinTemperature: { deltaCelsius: 0.4 },
+              weight: {
+                sampleTime: sampleTime("2026-11-01T07:00:00Z"),
+                weightGrams: 71_500,
+              },
+            },
+          },
+          {
+            dataType: "steps",
+            dataPoint: {
+              steps: {
+                interval: interval(
+                  "2026-11-01T08:00:00Z",
+                  "2026-11-01T08:15:00Z",
+                ),
+                count: "1200",
+              },
+            },
+          },
+          {
+            dataType: "daily-resting-heart-rate",
+            dataPoint: {
+              dailyRestingHeartRate: {
+                date: { year: 2026, month: 11, day: 1 },
+                beatsPerMinute: "54",
+              },
             },
           },
         ],
         context,
       ),
     );
+    expect(heartRate).toMatchObject({
+      metric: "fitdata:heart_rate",
+      time: { kind: "instant", at: "2026-11-01T08:00:00.000Z" },
+      value: { kind: "quantity", value: 72, unit: "/min" },
+    });
+    expect(weight).toMatchObject({
+      metric: "fitdata:body_mass",
+      value: { kind: "quantity", value: 71.5, unit: "kg" },
+    });
     expect(steps?.time).toEqual({
       kind: "interval",
       start: "2026-11-01T08:00:00.000Z",
       durationSeconds: 900,
     });
-    expect(temp).toMatchObject({
-      metric: "fitdata:skin_temperature_deviation",
-      value: { kind: "quantity", value: 0.4, unit: "K" },
+    expect(rhr).toMatchObject({
+      kind: "core.summary",
+      time: { kind: "date", date: "2026-11-01" },
     });
+    expect(rhr && metric(rhr, "fitdata:heart_rate_resting")?.value).toBe(54);
+  });
+
+  it("reports a data point without its type-specific value", () => {
+    const result = mapGoogleHealthDataPoints(
+      [{ dataType: "heart-rate", dataPoint: { weight: { weightGrams: 1 } } }],
+      { ...context, mode: "partial" },
+    );
+    expect(result.report.issues[0]?.code).toBe("no_mapped_values");
   });
 });
 
@@ -464,7 +599,43 @@ describe("Withings API mapper", () => {
     expect(codes).toContain("skipped_objective");
   });
 
-  it("maps workouts with active energy and net elevation", () => {
+  it("keeps the whole measure group as source when the first measure is unsupported", () => {
+    const group = {
+      grpid: 103,
+      date: 1793520000,
+      category: 1,
+      measures: [
+        { value: 215, type: 12, unit: -1 },
+        { value: 72300, type: 1, unit: -3 },
+      ],
+    };
+    const [weight] = records(mapWithingsMeasureGroups([group], context));
+    expect(JSON.stringify(weight?.extensions)).toContain('"type":12');
+    expect(JSON.stringify(weight?.extensions)).toContain('"value":72300');
+  });
+
+  it("rejects an out-of-range exponent without failing the batch", () => {
+    const result = mapWithingsMeasureGroups(
+      [
+        {
+          grpid: 104,
+          date: 1793520000,
+          measures: [{ value: 1, type: 1, unit: 9007199254740991 }],
+        },
+        {
+          grpid: 105,
+          date: 1793520000,
+          measures: [{ value: 70, type: 1, unit: 0 }],
+        },
+      ],
+      { ...context, mode: "partial" },
+    );
+    expect(result.status).toBe("partial");
+    if (result.status !== "rejected")
+      expect(result.document.records).toHaveLength(1);
+  });
+
+  it("maps workouts with active energy and floors climbed", () => {
     const [w] = records(
       mapWithingsWorkouts(
         [
@@ -473,7 +644,7 @@ describe("Withings API mapper", () => {
             category: 28,
             startdate: 1793520000,
             enddate: 1793523600,
-            data: { calories: 180, elevation: -12, hr_average: 96 },
+            data: { calories: 180, elevation: 9, hr_average: 96 },
           },
           {
             id: 9002,
@@ -487,7 +658,11 @@ describe("Withings API mapper", () => {
     );
     expect(w?.sport).toBe("fitdata:yoga");
     expect(w && metric(w, "fitdata:energy_active")?.value).toBe(180);
-    expect(w && metric(w, "withings:elevation")?.value).toBe(-12);
+    expect(w && metric(w, "fitdata:floors_climbed")).toEqual({
+      metric: "fitdata:floors_climbed",
+      value: 9,
+      unit: "1",
+    });
     const other = records(
       mapWithingsWorkouts(
         [
