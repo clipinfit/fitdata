@@ -148,6 +148,16 @@ export function mapOuraSleep(input: unknown, context: MappingContext) {
             recordedAt: base.recordedAt,
           },
         ];
+      // `rest` is a detection the user rejected as not sleep.
+      if (s.type === "rest") {
+        tools.issue({
+          code: "skipped_rejected_sleep",
+          path: "/type",
+          message: "Oura marks this period as falsely detected sleep.",
+          severity: "warning",
+        });
+        return [];
+      }
       const window = requireWindow(
         tools,
         parseTimestamp(s.bedtime_start),
@@ -166,7 +176,7 @@ export function mapOuraSleep(input: unknown, context: MappingContext) {
         }),
       );
       const isNap =
-        s.type === "late_nap" || s.type === "rest"
+        s.type === "late_nap"
           ? true
           : s.type === "long_sleep"
             ? false
