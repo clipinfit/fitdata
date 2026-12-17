@@ -33,11 +33,27 @@ function num(value: unknown): number | undefined {
   return undefined;
 }
 
-/** Unix seconds or milliseconds → milliseconds. */
+// 9999-12-31T23:59:59.999Z, the last instant a FitData timestamp can carry.
+const MAX_EPOCH_MS = 253_402_300_799_999;
+
+/** Unix seconds or milliseconds → milliseconds, or undefined out of range. */
 function epochMs(value: unknown): number | undefined {
   if (typeof value !== "number" || !Number.isFinite(value) || value < 0)
     return undefined;
-  return value < 1e12 ? value * 1000 : value;
+  const ms = value < 1e12 ? value * 1000 : value;
+  return ms <= MAX_EPOCH_MS ? ms : undefined;
+}
+
+/** Find the `value` of the entry with this `type` in a list of tagged objects. */
+function tagged(list: unknown, type: string, field = "value") {
+  if (!Array.isArray(list)) return undefined;
+  for (const entry of list) {
+    if (entry !== null && typeof entry === "object") {
+      const e = entry as Record<string, unknown>;
+      if (e.type === type) return num(e[field]);
+    }
+  }
+  return undefined;
 }
 
 function stageCode(raw: unknown): string | undefined {
@@ -71,7 +87,8 @@ export function mapUltrahumanMetrics(input: unknown, context: MappingContext) {
       const o = item.object ?? {};
       const entity = `${item.type}-${item.date}`;
 
-      if (item.type === "sleep") {
+      // The API sends `Sleep`; accept any case.
+      if (item.type.toLowerCase() === "sleep") {
         const window = requireWindow(
           tools,
           epochMs(o.bedtime_start),
@@ -103,19 +120,44 @@ export function mapUltrahumanMetrics(input: unknown, context: MappingContext) {
             kind: "health.sleep",
             interval: intervalFromMs(startMs, endMs),
             stages: sleepStages(phases, startMs, endMs),
+            // `quick_metrics` and `sleep_stages` are lists tagged by `type`;
+            // durations are in seconds.
             metrics: metricList([
               [
                 "fitdata:sleep_duration",
-                num(o.total_sleep) ?? num(o.sleep_duration),
+                tagged(o.quick_metrics, "total_sleep"),
                 "s",
               ],
-              ["fitdata:sleep_efficiency", num(o.sleep_efficiency), "%"],
-              ["fitdata:sleep_deep_duration", num(o.deep_sleep), "s"],
-              ["fitdata:sleep_light_duration", num(o.light_sleep), "s"],
-              ["fitdata:sleep_rem_duration", num(o.rem_sleep), "s"],
-              ["fitdata:sleep_awake_duration", num(o.awake_time), "s"],
-              ["fitdata:heart_rate_mean", num(o.average_heart_rate), "/min"],
-              ["fitdata:heart_rate_min", num(o.lowest_heart_rate), "/min"],
+              [
+                "fitdata:sleep_time_in_bed",
+                tagged(o.quick_metrics, "time_in_bed"),
+                "s",
+              ],
+              [
+                "fitdata:sleep_efficiency",
+                tagged(o.quick_metrics, "sleep_efic"),
+                "%",
+              ],
+              [
+                "fitdata:sleep_deep_duration",
+                tagged(o.sleep_stages, "deep_sleep", "stage_time"),
+                "s",
+              ],
+              [
+                "fitdata:sleep_light_duration",
+                tagged(o.sleep_stages, "light_sleep", "stage_time"),
+                "s",
+              ],
+              [
+                "fitdata:sleep_rem_duration",
+                tagged(o.sleep_stages, "rem_sleep", "stage_time"),
+                "s",
+              ],
+              [
+                "fitdata:sleep_awake_duration",
+                tagged(o.sleep_stages, "awake", "stage_time"),
+                "s",
+              ],
             ]),
           },
         ];
