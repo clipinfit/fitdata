@@ -12,6 +12,7 @@ import {
 } from "./providerShared.js";
 import {
   type MappingContext,
+  type MappingTools,
   mapBatch,
   metricList,
   sportCode,
@@ -42,6 +43,26 @@ export function withingsDecimal(value: number, exponent: number): string {
   const fraction = digits.slice(digits.length - places).replace(/0+$/, "");
   const text = fraction ? `${whole}.${fraction}` : whole;
   return negative && text !== "0" ? `-${text}` : text;
+}
+
+/**
+ * Withings `elevation` is the number of floors climbed. A negative count is
+ * not valid, so it is reported and dropped.
+ */
+function floorsClimbed(
+  value: number | null | undefined,
+  tools: MappingTools,
+  path: string,
+) {
+  if (value == null) return undefined;
+  if (value >= 0) return value;
+  tools.issue({
+    code: "invalid_value",
+    path,
+    message: "Withings elevation (floors climbed) cannot be negative.",
+    severity: "warning",
+  });
+  return undefined;
 }
 
 // getmeas `meastype` → [metric, unit]. Types left out are reported, not guessed:
@@ -75,7 +96,14 @@ const measureGroupSchema = z.looseObject({
   category: z.int().optional(),
   deviceid: z.string().nullable().optional(),
   measures: z
-    .array(z.looseObject({ value: z.int(), type: z.int(), unit: z.int() }))
+    .array(
+      z.looseObject({
+        value: z.int(),
+        type: z.int(),
+        // Real exponents are small; the bound keeps decoding cheap.
+        unit: z.int().min(-30).max(30),
+      }),
+    )
     .max(500),
 });
 
@@ -118,7 +146,7 @@ export function mapWithingsMeasureGroups(
           ...tools.base(
             "measure",
             `${g.grpid}-${m.type}`,
-            i === 0 ? original : { grpid: g.grpid, type: m.type },
+            original,
             g.deviceid
               ? { manufacturer: "Withings", model: g.deviceid }
               : undefined,
@@ -220,8 +248,11 @@ export function mapWithingsWorkouts(input: unknown, context: MappingContext) {
             ["fitdata:steps", d.steps, "1"],
             // Withings documents workout calories as active energy.
             ["fitdata:energy_active", d.calories, "kcal"],
-            // Net elevation change; it can be negative, so it is not a gain.
-            ["withings:elevation", d.elevation, "m"],
+            [
+              "fitdata:floors_climbed",
+              floorsClimbed(d.elevation, tools, "/data/elevation"),
+              "1",
+            ],
             ["fitdata:heart_rate_min", d.hr_min, "/min"],
             ["fitdata:heart_rate_mean", d.hr_average, "/min"],
             ["fitdata:heart_rate_max", d.hr_max, "/min"],
@@ -392,7 +423,11 @@ export function mapWithingsActivity(input: unknown, context: MappingContext) {
       const records = daySummary(base, a.date, [
         ["fitdata:steps", a.steps, "1"],
         ["fitdata:distance", a.distance, "m"],
-        ["withings:elevation", a.elevation, "m"],
+        [
+          "fitdata:floors_climbed",
+          floorsClimbed(a.elevation, tools, "/elevation"),
+          "1",
+        ],
         ["fitdata:energy_active", a.calories, "kcal"],
         ["fitdata:energy_total", a.totalcalories, "kcal"],
         ["fitdata:heart_rate_min", a.hr_min, "/min"],
