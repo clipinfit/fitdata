@@ -428,7 +428,6 @@ export const WEARABLES_SERIES_MAP: Readonly<
   garmin_body_battery: ["garmin:body_battery", "1"],
   garmin_skin_temperature: ["fitdata:skin_temperature", "Cel"],
   garmin_fitness_age: ["garmin:fitness_age", "a"],
-  withings_metabolic_age: ["withings:metabolic_age", "a"],
   hydration: ["fitdata:water_intake", "mL"],
 });
 
@@ -467,6 +466,8 @@ export const WEARABLES_UNMAPPED_SERIES: Readonly<Record<string, string>> =
       "Intake count; belongs to a reviewed nutrition intake model.",
     number_of_times_fallen: "Event count; needs a reviewed fall event model.",
     push_count: "Wheelchair push count; needs a reviewed activity definition.",
+    withings_metabolic_age:
+      "convex-wearables 2.1.0 stores Withings measure type 155 (vascular age) under this series, not metabolic age (227). Map Withings payloads with mapWithingsMeasureGroups instead.",
   });
 
 // Record codes need a lowercase namespace without underscores.

@@ -69,7 +69,6 @@ describe("convex-wearables series crosswalk", () => {
         "fitdata:pulse_wave_velocity",
         "m/s",
       ],
-      ["withings_metabolic_age", 38, "withings:metabolic_age", "a"],
     ];
     for (const [seriesType, value, metric, unit] of cases) {
       const record = measurement("garmin", seriesType, value);
@@ -102,5 +101,16 @@ describe("convex-wearables series crosswalk", () => {
     });
     expect(result.report.issues[0]?.code).toBe("unsupported_series");
     expect(result.report.issues[0]?.message).toContain("Wheelchair push");
+  });
+
+  it("does not report convex-wearables 2.1.0 vascular age as metabolic age", () => {
+    const result = mapWearablesPoints(
+      [point("withings", "withings_metabolic_age", 41)],
+      { ...context, mode: "partial" },
+    );
+    if (result.status !== "rejected")
+      expect(result.document.records).toHaveLength(0);
+    expect(result.report.issues[0]?.code).toBe("unsupported_series");
+    expect(result.report.issues[0]?.message).toContain("vascular age");
   });
 });
