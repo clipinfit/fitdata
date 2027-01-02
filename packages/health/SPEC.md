@@ -47,7 +47,13 @@ the health domain.
   `ageMinYears`, `ageMaxYears`, `fasting`, `pregnancy`).
 - `convertLabConcentration` performs exact SI scaling and requires an explicit
   `molarMassGPerMol` for mass-to-molar conversions (`ANALYTE_MOLAR_MASS`
-  provides reviewed constants for common clinical analytes).
+  provides reviewed constants for common clinical analytes). It also scales
+  number concentrations such as blood cell counts between `/uL`, `10*3/uL`,
+  `10*6/uL`, `10*9/L`, and `10*12/L`. A number concentration never converts to a
+  mass or molar concentration.
+- A registry test accepts only its reviewed units. When a laboratory reports a
+  different unit, keep the source text in `raw` and convert the `value` to a
+  supported unit.
 
 ## Lab Registry
 

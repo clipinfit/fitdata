@@ -103,4 +103,35 @@ describe("lab extended result metadata and concentration conversions", () => {
     expect(sameKind.ok).toBe(true);
     if (sameKind.ok) expect(sameKind.value.value).toBeCloseTo(15, 6);
   });
+
+  it.each([
+    [6200, "/uL", 6.2, "10*3/uL"],
+    [6.2, "10*9/L", 6.2, "10*3/uL"],
+    [4_920_000, "/uL", 4.92, "10*6/uL"],
+    [4.92, "10*12/L", 4.92, "10*6/uL"],
+    [0.25, "10*6/uL", 250, "10*3/uL"],
+  ])("converts a cell count of %d %s to %d %s", (value, from, expected, to) => {
+    const result = convertLabConcentration({ value, from, to });
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.value.value).toBeCloseTo(expected, 9);
+      expect(result.value.unit).toBe(to);
+    }
+  });
+
+  it("does not convert a cell count to a mass or molar concentration", () => {
+    for (const [from, to] of [
+      ["/uL", "mg/dL"],
+      ["mmol/L", "10*9/L"],
+    ]) {
+      const result = convertLabConcentration({
+        value: 1,
+        from,
+        to,
+        molarMassGPerMol: 180.156,
+      });
+      expect(result.ok).toBe(false);
+      if (!result.ok) expect(result.issues[0]?.code).toBe("incompatible_units");
+    }
+  });
 });
