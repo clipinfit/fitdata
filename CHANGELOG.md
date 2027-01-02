@@ -27,6 +27,9 @@ and FitData adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
   `WEARABLES_PROVIDER_SCORE_NAMES`, `WEARABLES_UNMAPPED_SERIES`, and
   `wearablesProviderNamespace`. A test checks the crosswalk against a stored
   copy of the upstream series list.
+- `convertLabConcentration` scales number concentrations such as blood cell
+  counts between `/uL`, `10*3/uL`, `10*6/uL`, `10*9/L`, and `10*12/L`. A
+  conversion to a mass or molar unit returns `incompatible_units`.
 
 ### Changed
 - `mapWearablesPoints` maps provider-defined scores to the provider namespace

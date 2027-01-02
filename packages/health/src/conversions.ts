@@ -22,8 +22,8 @@ export const ANALYTE_MOLAR_MASS: Readonly<Record<string, number>> =
   });
 
 type ConcentrationUnit = {
-  kind: "mass" | "molar";
-  // Factor to convert to g/L (mass) or mol/L (molar).
+  kind: "mass" | "molar" | "number";
+  // Factor to convert to g/L (mass), mol/L (molar), or entities/L (number).
   toBasePerLiter: number;
 };
 
@@ -42,6 +42,11 @@ const units: Readonly<Record<string, ConcentrationUnit>> = Object.freeze({
   "umol/L": { kind: "molar", toBasePerLiter: 1e-6 },
   "nmol/L": { kind: "molar", toBasePerLiter: 1e-9 },
   "pmol/L": { kind: "molar", toBasePerLiter: 1e-12 },
+  "/uL": { kind: "number", toBasePerLiter: 1e6 },
+  "10*3/uL": { kind: "number", toBasePerLiter: 1e9 },
+  "10*6/uL": { kind: "number", toBasePerLiter: 1e12 },
+  "10*9/L": { kind: "number", toBasePerLiter: 1e9 },
+  "10*12/L": { kind: "number", toBasePerLiter: 1e12 },
 });
 
 const inputSchema = z.strictObject({
@@ -54,6 +59,7 @@ const inputSchema = z.strictObject({
 /**
  * Pure clinical concentration converter.
  * Mass <-> molar conversion requires an explicit molarMassGPerMol (never inferred).
+ * Number concentrations, such as blood cell counts, convert only to each other.
  */
 export function convertLabConcentration(input: unknown): ValidationResult<{
   value: number;
@@ -100,6 +106,17 @@ export function convertLabConcentration(input: unknown): ValidationResult<{
   let out: number;
   if (src.kind === dst.kind) {
     out = (value * src.toBasePerLiter) / dst.toBasePerLiter;
+  } else if (src.kind === "number" || dst.kind === "number") {
+    return {
+      ok: false,
+      issues: [
+        error(
+          "incompatible_units",
+          "",
+          "A number concentration has no conversion to a mass or molar concentration.",
+        ),
+      ],
+    };
   } else {
     if (molarMassGPerMol === undefined)
       return {
